@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea;--ink:#2d2a26;--muted:#7a7268;--line:#e4ddd0;--accent:#3b82f6;--danger:#e0533d;
+  --hand:'Caveat','Kalam','Comic Sans MS',cursive;--hand2:'Kalam','Caveat','Comic Sans MS',cursive;--title:'Patrick Hand','Kalam',cursive;
+  --ui:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--ui);color:var(--ink);background:var(--bg);background-image:radial-gradient(rgba(120,100,70,.09) 1px,transparent 1.3px);background-size:22px 22px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+.btn{border:1px solid #d8d0c2;background:#fff;border-radius:10px;padding:8px 14px;font-weight:500;font-size:14px;box-shadow:0 1px 0 rgba(0,0,0,.04);transition:background .15s,transform .1s;white-space:nowrap}
+.btn:hover{background:#faf7f1}.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:#2f6fe0}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}.btn.danger:hover{background:#c9442f}
+.btn.big{padding:13px 22px;font-size:16px;border-radius:12px}
+.icon-btn{border:0;background:transparent;width:36px;height:36px;border-radius:10px;font-size:18px;display:inline-grid;place-items:center;flex:none}
+.icon-btn:hover{background:rgba(0,0,0,.06)}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 20px;background:rgba(244,241,234,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--title);font-size:25px;white-space:nowrap;cursor:pointer;user-select:none}
+.search{flex:1;max-width:520px;margin:0 auto;position:relative}
+.search input{width:100%;border:1px solid #ddd5c7;background:#fff;border-radius:12px;padding:9px 14px 9px 36px;font-size:15px;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.search::before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.6}
+.badge{font-size:12.5px;padding:5px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent;cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.badge.ok{background:#e7f6ec;color:#22763b;border-color:#c5e8d0}
+.badge.warn{background:#fff4dc;color:#9a6200;border-color:#f3dca6}
+.badge.info{background:#eaf1ff;color:#2a5bb8;border-color:#cddcfb}
+.banner{max-width:1240px;margin:12px auto 0;padding:10px 14px;border-radius:12px;background:#fff4dc;border:1px solid #f3dca6;color:#7a5200;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner.info{background:#eef4ff;border-color:#cddcfb;color:#2a4f8f}
+.banner span{flex:1;min-width:220px}
+main{padding:18px 20px 70px;max-width:1280px;margin:0 auto}
+.section-head{display:flex;align-items:center;gap:12px;margin:6px 0 20px;flex-wrap:wrap}
+.section-head h2{font-family:var(--title);font-weight:400;font-size:30px;margin:0;flex:1}
+.crumbs{font-family:var(--title);font-size:27px;flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.crumbs a{color:var(--muted);text-decoration:none;cursor:pointer}.crumbs a:hover{color:var(--accent)}
+.crumbs .cur{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:7px 10px;font-size:14px}
+/* folders */
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 18px}
+.folder{border:0;background:transparent;padding:14px 6px 10px;border-radius:14px;text-align:center;position:relative;transition:background .15s;animation:pop .35s backwards;cursor:pointer;outline:none}
+.folder:hover,.folder:focus-visible{background:rgba(0,0,0,.045)}
+.fi{position:relative;width:118px;height:92px;margin:0 auto;transition:transform .25s}
+.folder:hover .fi{transform:translateY(-3px)}
+.fi .back{position:absolute;left:0;right:0;top:10px;bottom:0;background:linear-gradient(180deg,var(--fd),color-mix(in srgb,var(--fd) 82%,#000));border-radius:5px 9px 8px 8px}
+.fi .back::before{content:"";position:absolute;left:0;top:-9px;width:46px;height:16px;background:var(--fd);border-radius:6px 10px 0 0}
+.fi .sheet{position:absolute;left:10px;right:10px;top:16px;height:34px;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.12);transition:transform .25s}
+.fi .sheet.s2{left:14px;right:6px;top:14px;transform:rotate(4deg);background:#f7f4ee}
+.folder:hover .fi .sheet:not(.s2){transform:translateY(-5px)}
+.fi .front{position:absolute;left:0;right:0;bottom:0;height:70px;border-radius:6px 6px 8px 8px;background:linear-gradient(180deg,color-mix(in srgb,var(--fl) 65%,#fff),var(--fl) 45%,var(--fd) 150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 7px 14px -5px rgba(0,0,0,.28);transform-origin:bottom center;transition:transform .35s cubic-bezier(.3,.7,.3,1)}
+.fi .count{position:absolute;right:8px;bottom:7px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.16);padding:1px 7px;border-radius:999px}
+.folder.opening .fi{transform:scale(1.14)}
+.folder.opening .fi .front{transform:perspective(420px) rotateX(-40deg)}
+.folder .fname{margin-top:10px;font-size:14px;font-weight:500;line-height:1.3;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.folder .more{position:absolute;top:4px;right:4px;opacity:0;width:28px;height:28px;font-size:16px}
+.folder:hover .more,.folder:focus-within .more{opacity:1}
+.new-folder .fi .back,.new-folder .fi .back::before{background:#e6e0d5}
+.new-folder .fi .front{background:rgba(255,255,255,.5);border:2px dashed #c9bfae;box-shadow:none;display:grid;place-items:center;font-size:30px;color:#a99d88}
+.new-folder .fname{color:var(--muted)}
+/* cards */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 22px;padding:8px 4px}
+.card{--tilt:0deg;position:relative;background:var(--cc,#fff4bf);border-radius:3px 3px 7px 7px;padding:20px 16px 12px;min-height:180px;display:flex;flex-direction:column;box-shadow:0 1px 1px rgba(0,0,0,.06),0 9px 16px -7px rgba(70,50,20,.3);transform:rotate(var(--tilt));transition:transform .22s cubic-bezier(.3,.7,.3,1),box-shadow .22s;cursor:pointer;animation:cardIn .4s backwards;content-visibility:auto;contain-intrinsic-size:auto 190px;outline:none}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 35%),var(--noise);pointer-events:none}
+.card::after{content:"";position:absolute;top:-9px;left:50%;width:76px;height:20px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,255,255,.6);box-shadow:0 1px 2px rgba(0,0,0,.08);pointer-events:none}
+.card:hover,.card:focus-visible{transform:rotate(0) translateY(-5px);box-shadow:0 2px 3px rgba(0,0,0,.06),0 20px 28px -12px rgba(70,50,20,.38)}
+.card h3{position:relative;font-family:var(--title);font-weight:400;font-size:23px;line-height:1.15;margin:0 26px 6px 0;word-break:break-word}
+.card .pv{position:relative;font-family:var(--hand2);font-size:15px;line-height:1.45;color:#4b463f;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;word-break:break-word}
+.card .meta{position:relative;display:flex;align-items:center;gap:6px 8px;margin-top:10px;font-size:12px;color:#6d665c;flex-wrap:wrap;padding-right:26px}
+.card .chk{background:rgba(255,255,255,.65);padding:1px 7px;border-radius:999px;font-weight:600}
+.card .chk.done{color:#22763b}
+.card .fl{background:rgba(0,0,0,.06);padding:1px 7px;border-radius:999px}
+.card .pin{position:absolute;top:8px;right:8px;border:0;background:transparent;font-size:16px;opacity:.22;filter:grayscale(1);transition:.15s;width:28px;height:28px;border-radius:8px;padding:0}
+.card .pin:hover{opacity:.85;background:rgba(255,255,255,.5)}
+.card.pinned .pin{opacity:1;filter:none}
+.card .menu-btn{position:absolute;bottom:6px;right:6px;width:28px;height:28px;font-size:16px;opacity:0}
+.card:hover .menu-btn,.card:focus-within .menu-btn{opacity:1}
+.card.just-saved{animation:savedPop .6s cubic-bezier(.2,.8,.3,1.2) backwards}
+.empty{font-family:var(--hand);font-size:32px;color:#8c8273;text-align:center;padding:60px 20px}
+.empty small{display:block;font-family:var(--ui);font-size:14px;margin-top:8px;color:#a0978a}
+.empty.sm{font-size:26px;padding:24px 10px}
+/* overlays */
+.welcome{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;background:var(--bg);background-image:radial-gradient(rgba(120,100,70,.1) 1px,transparent 1.3px);background-size:22px 22px;overflow:auto}
+.wcard{max-width:560px;width:100%;background-color:#fffdf5;background-image:var(--noise),repeating-linear-gradient(180deg,transparent 0 31px,#d5e4f3 31px 32px);border-radius:6px;padding:34px 34px 28px;box-shadow:0 2px 4px rgba(0,0,0,.05),0 24px 50px -12px rgba(80,55,25,.35);text-align:center;animation:pageIn .55s cubic-bezier(.2,.7,.2,1) backwards}
+.wcard .wicon{font-size:46px}
+.wcard h1{font-family:var(--title);font-weight:400;font-size:40px;margin:4px 0 6px}
+.wcard p{font-family:var(--hand2);font-size:17px;line-height:1.6;color:#4b463f;margin:8px 0}
+.wcard .tip{font-size:13.5px;background:#eef5ff;border-radius:10px;padding:10px 12px;color:#2a4f8f;text-align:left;margin:16px 0 20px;line-height:1.5}
+.wcard .link{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;margin-top:16px}
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(40,32,20,.3);display:grid;place-items:center;padding:16px;animation:fade .15s}
+.modal{background:#fffdf8;border-radius:16px;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:22px;animation:pop .2s}
+.modal.wide{max-width:620px}
+.modal h3{margin:0 0 12px;font-family:var(--title);font-weight:400;font-size:27px}
+.modal h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#8a8174}
+.modal p{margin:0 0 10px;color:#555;line-height:1.5;font-size:14.5px}
+.modal .small{font-size:13.5px;color:#6b6358}
+.modal label{display:block;font-size:13px;font-weight:600;color:#6b6358;margin:12px 0 6px}
+.modal input[type=text],.modal textarea,.modal select{width:100%;border:1px solid #ddd5c7;border-radius:10px;padding:9px 12px;font-size:15px;outline:none;font-family:inherit;background:#fff}
+.modal input[type=text]:focus,.modal textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.modal .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.modal .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.set-sec{border-top:1px solid #eee5d8;padding-top:14px;margin-top:14px}
+.kv{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#f6f2ea;border-radius:10px;padding:10px 12px;margin-bottom:10px;flex-wrap:wrap}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid rgba(0,0,0,.08);cursor:pointer;padding:0;flex:none}
+.sw.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)}
+.trash-item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--cc);margin-bottom:8px}
+.trash-item .ti{flex:1;min-width:0}
+.trash-item b{font-family:var(--title);font-weight:400;font-size:19px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trash-item small{color:#6d665c}
+.move-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px;border-radius:10px;font-size:15px;text-align:left}
+.move-item:hover{background:#f1ede5}
+.mini-folder{width:26px;height:20px;border-radius:3px 4px 4px 4px;background:linear-gradient(var(--fl),var(--fd));position:relative;flex:none}
+.mini-folder::before{content:"";position:absolute;left:0;top:-4px;width:11px;height:6px;border-radius:3px 3px 0 0;background:var(--fd)}
+.ctx{position:fixed;z-index:300;min-width:200px;background:#fff;border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.05);padding:6px;animation:pop .12s}
+.ctx>button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:8px 10px;border-radius:8px;font-size:14px;text-align:left}
+.ctx>button:hover{background:#f1ede5}
+.ctx>button.danger{color:var(--danger)}
+.ctx>button span{width:20px;text-align:center}
+.ctx hr{border:0;border-top:1px solid #eee;margin:4px 0}
+.ctx .sws{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px;max-width:230px}
+.ctx .sws .sw{width:22px;height:22px}
+.ctx .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#9a9184;padding:6px 10px 0}
+.toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:400;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 24px)}
+.toast{background:#2d2a26;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:pop .2s;text-align:center}
+.toast.warn{background:#8a5a00}
+/* editor desk + paper */
+.desk{position:fixed;inset:0;z-index:50;overflow-y:auto;background-color:#e8d7b9;background-image:var(--noise),repeating-linear-gradient(91deg,rgba(140,100,55,.07) 0 2px,transparent 2px 11px,rgba(140,100,55,.05) 11px 12px,transparent 12px 29px,rgba(255,255,255,.07) 29px 33px,transparent 33px 47px),linear-gradient(90deg,rgba(255,255,255,.18),rgba(0,0,0,.04) 50%,rgba(255,255,255,.12))}
+.ed-chrome{position:sticky;top:0;z-index:5;background:rgba(232,215,185,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(120,90,50,.15)}
+.ed-top{display:flex;align-items:center;gap:10px;padding:8px 16px;max-width:900px;margin:0 auto}
+.ed-top #edBack{max-width:40%;overflow:hidden;text-overflow:ellipsis}
+.ed-status{font-size:13px;color:#6b5a40;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ed-status.ok{color:#2a7a3f}.ed-status.warn{color:#9a6200}
+.toolbar{display:flex;gap:3px;padding:2px 16px 8px;max-width:900px;margin:0 auto;overflow-x:auto;scrollbar-width:thin}
+.toolbar button{flex:none;border:0;background:rgba(255,255,255,.55);min-width:34px;height:32px;border-radius:8px;font-size:14px;padding:0 8px;color:#3b3226}
+.toolbar button:hover{background:#fff}
+.toolbar button.on{background:#fff;box-shadow:inset 0 0 0 1.5px #c9b48f}
+.toolbar .sep{flex:none;width:1px;background:rgba(120,90,50,.22);margin:5px 3px}
+.hl-dot{width:15px;height:15px;border-radius:50%;display:inline-block;vertical-align:middle;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.paper-wrap{padding:28px 18px 120px;perspective:1800px}
+.paper{--lh:32px;--ml:78px;position:relative;max-width:820px;margin:0 auto;min-height:calc(100vh - 170px);padding:0 44px calc(var(--lh)*3) calc(var(--ml) + 18px);background-color:#fffdf3;
+  background-image:var(--noise),linear-gradient(90deg,transparent calc(var(--ml) - 1px),rgba(226,104,104,.75) calc(var(--ml) - 1px),rgba(226,104,104,.75) calc(var(--ml) + 1px),transparent calc(var(--ml) + 1px)),repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--lh) - 8px),#a9c9e8 calc(var(--lh) - 8px),#a9c9e8 calc(var(--lh) - 7px),transparent calc(var(--lh) - 7px),transparent var(--lh));
+  box-shadow:0 1px 1px rgba(0,0,0,.06),0 3px 6px rgba(0,0,0,.05),0 22px 44px -10px rgba(80,55,25,.4);border-radius:2px 4px 4px 2px;animation:pageIn .55s cubic-bezier(.2,.7,.2,1) both;transform-origin:left center}
+.paper.closing{animation:paperClose .45s cubic-bezier(.5,0,.75,0) forwards}
+.hole{position:absolute;left:24px;width:22px;height:22px;border-radius:50%;background:#dcc8a6;box-shadow:inset 1.5px 2px 3px rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.7)}
+.hole.a{top:9%}.hole.b{top:50%}.hole.c{top:91%}
+.color-tab{position:absolute;right:-12px;top:44px;width:24px;height:64px;border:0;border-radius:0 7px 7px 0;background:var(--cc);box-shadow:2px 2px 5px rgba(0,0,0,.15);padding:0;cursor:pointer}
+.paper-head{position:relative;height:calc(var(--lh)*3);display:flex;align-items:flex-end}
+#edTitle{width:100%;border:0;background:transparent;outline:none;font-family:var(--title);font-size:31px;height:var(--lh);line-height:var(--lh);padding:0;color:#1f2a44}
+#edTitle::placeholder{color:#bcb4a5}
+.paper-date{position:absolute;right:0;top:var(--lh);height:var(--lh);line-height:var(--lh);font-family:var(--hand);font-size:22px;color:#5b6475;white-space:nowrap}
+.ed{position:relative;min-height:calc(var(--lh)*14);outline:none;font-family:var(--hand);font-size:25px;line-height:var(--lh);color:#22314f;caret-color:#c0392b;overflow-wrap:anywhere}
+.ed.ph::before{content:attr(data-ph);position:absolute;left:0;top:0;color:#b9b2a4;pointer-events:none}
+.ed p,.ed div{margin:0}
+.ed h1{font-family:var(--title);font-weight:400;font-size:31px;line-height:var(--lh);margin:0;color:#1a2b50}
+.ed h2{font-family:var(--title);font-weight:400;font-size:26px;line-height:var(--lh);margin:0;color:#25406e}
+.ed ul,.ed ol{margin:0;padding-left:30px}
+.ed li{line-height:var(--lh)}
+.ed ul.todo{list-style:none;padding-left:2px}
+.ed ul.todo ul.todo{padding-left:28px}
+.ed ul.todo>li{position:relative;padding-left:30px}
+.ed ul.todo>li::before{content:"";position:absolute;left:2px;top:5px;width:16px;height:16px;border:2px solid #5a6b8c;border-radius:4px 5px 3px 6px;background:#fffdf3;cursor:pointer;transform:rotate(-2deg)}
+.ed ul.todo>li[data-checked="true"]::before{background:#fffdf3 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M3 10.5 L8 15.5 L17.5 3' fill='none' stroke='%23c0392b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/15px no-repeat}
+.ed ul.todo>li[data-checked="true"]{color:#8a8f99;text-decoration:line-through wavy rgba(192,57,43,.8);text-decoration-thickness:1.5px;text-decoration-skip-ink:none}
+.ed blockquote{margin:0;padding-left:16px;border-left:3px solid #9bb5d6;color:#4a5a78}
+.ed hr{border:0;margin:0;height:var(--lh);background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='8' preserveAspectRatio='none'><path d='M2 5 C60 2 110 7 170 4 S300 2 398 5' stroke='%23736a5c' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") 0 9px/100% 8px no-repeat}
+.ed code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:rgba(90,107,140,.1);padding:1px 5px;border-radius:4px;color:#7a3e2a}
+.ed a{color:#1f5fbf;text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px;cursor:text}
+.ed mark{color:inherit;padding:0 3px;border-radius:5px 2px 6px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ed .hl-y{background:linear-gradient(100deg,rgba(255,226,60,.15),rgba(255,226,60,.65) 4%,rgba(255,226,60,.5) 92%,rgba(255,226,60,.2))}
+.ed .hl-g{background:linear-gradient(100deg,rgba(120,220,120,.15),rgba(120,220,120,.55) 4%,rgba(120,220,120,.42) 92%,rgba(120,220,120,.2))}
+.ed .hl-p{background:linear-gradient(100deg,rgba(255,130,190,.15),rgba(255,130,190,.5) 4%,rgba(255,130,190,.38) 92%,rgba(255,130,190,.2))}
+.ed .toggle .tg-head{display:flex;gap:6px}
+.ed .tg-arrow{cursor:pointer;user-select:none;width:20px;flex:none;color:#5a6b8c}
+.ed .tg-arrow::before{content:"▸";display:inline-block;transition:transform .2s}
+.ed .toggle[data-open="1"] .tg-arrow::before{transform:rotate(90deg)}
+.ed .tg-title{flex:1;font-weight:600}
+.ed .tg-body{padding-left:26px;border-left:2px dotted rgba(90,107,140,.25);margin-left:8px}
+.ed .toggle:not([data-open="1"]) .tg-body{display:none}
+.ed .dd{display:inline-flex;align-items:center;gap:4px;height:26px;line-height:24px;vertical-align:1px;background:rgba(255,255,255,.75);border:1.5px dashed #a9b4c8;border-radius:13px;padding:0 4px 0 10px;font-size:20px}
+.ed .dd[data-state="done"]{background:#e2f5e6;border-color:#8fcf9d}
+.ed .dd[data-state="progress"]{background:#fff2d9;border-color:#e8c27a}
+.ed .dd select{font-family:var(--hand);font-size:20px;border:0;background:transparent;color:inherit;cursor:pointer;outline:none;max-width:200px}
+.ed .dd-edit{border:0;background:none;font-size:13px;opacity:.45;padding:0 4px;cursor:pointer}
+.ed .dd-edit:hover{opacity:1}
+.ed figure.photo{display:block;width:fit-content;max-width:85%;margin:0 auto;padding:10px 10px 24px;background:#fff;box-shadow:0 2px 3px rgba(0,0,0,.1),0 8px 18px -6px rgba(0,0,0,.25);transform:rotate(-1.3deg);position:relative;user-select:none}
+.ed figure.photo:nth-of-type(even){transform:rotate(1.1deg)}
+.ed figure.photo::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,248,200,.72);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.ed figure.photo img{display:block;max-width:100%;max-height:420px;min-width:80px;min-height:40px;background:#f3efe6}
+.ed .att-ph{font-family:var(--ui);font-size:13px;color:#8a8174;padding:24px 18px;background:#f6f2ea;text-align:center;line-height:1.4}
+.ed a.file-att{display:inline-block;font-family:var(--ui);font-size:13px;line-height:22px;text-decoration:none;color:#3b3226;background:#fff;border:1px solid #d9cfbd;border-radius:7px;padding:0 8px;cursor:pointer;vertical-align:2px}
+.slash{position:fixed;z-index:120;width:260px;max-height:320px;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.05);padding:6px;font-family:var(--ui)}
+.slash .it{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.slash .it .ic{width:28px;height:28px;border-radius:7px;background:#f3efe7;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.slash .it.act{background:#eef4ff}
+.slash .hd{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#9a9184;padding:4px 8px}
+/* animations */
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) rotate(var(--tilt)) scale(.97)}}
+@keyframes viewIn{from{opacity:0;transform:scale(.975) translateY(8px)}}
+@keyframes pageIn{from{opacity:0;transform:rotateY(-22deg) translateX(70px)}to{opacity:1;transform:none}}
+@keyframes paperClose{to{opacity:0;transform:scale(.3) translateY(45%) rotate(-4deg)}}
+@keyframes savedPop{0%{opacity:0;transform:scale(.55) rotate(-7deg)}60%{opacity:1;transform:scale(1.05) rotate(var(--tilt))}}
+.view-in{animation:viewIn .32s cubic-bezier(.2,.7,.2,1) backwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (max-width:680px){
+  .topbar{flex-wrap:wrap;padding:10px 12px}.search{order:3;flex-basis:100%;max-width:none}
+  .badge{max-width:150px}
+  main{padding:14px 12px 60px}
+  .board{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px}
+  .folders{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:18px 10px}
+  .paper-wrap{padding:18px 8px 100px}
+  .paper{--ml:48px;padding:0 18px calc(var(--lh)*3) calc(var(--ml) + 10px)}
+  .hole{left:12px;width:16px;height:16px}
+  .color-tab{right:-6px;width:14px}
+  .ed figure.photo{max-width:100%}
+  .ed-top{padding:8px 10px}.toolbar{padding:2px 10px 8px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand" id="brand" title="Home">📓 Paper Notes</div>
+    <div class="search"><input id="q" type="search" placeholder="Search all notes…" autocomplete="off"></div>
+    <span id="badge" class="badge hidden"></span>
+    <button class="icon-btn" id="trashBtn" title="Recently deleted">🗑️</button>
+    <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+  </header>
+  <div id="bannerSlot"></div>
+  <main id="view"></main>
+</div>
+
+<div id="editorView" class="desk hidden">
+  <div class="ed-chrome">
+    <div class="ed-top">
+      <button class="btn" id="edBack">← Back</button>
+      <div class="ed-status" id="edStatus"></div>
+      <button class="icon-btn" id="edMore" title="More options">⋯</button>
+      <button class="btn primary" id="edSave" title="Save and close (Ctrl/Cmd+S saves without closing)">Save</button>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <button data-cmd="undo" title="Undo (Ctrl/Cmd+Z)">↶</button>
+      <button data-cmd="redo" title="Redo (Ctrl/Cmd+Shift+Z)">↷</button>
+      <span class="sep"></span>
+      <button data-cmd="h1" title="Heading 1"><b>H1</b></button>
+      <button data-cmd="h2" title="Heading 2"><b>H2</b></button>
+      <span class="sep"></span>
+      <button data-cmd="bold" title="Bold (Ctrl/Cmd+B)"><b>B</b></button>
+      <button data-cmd="italic" title="Italic (Ctrl/Cmd+I)"><i>I</i></button>
+      <button data-cmd="underline" title="Underline (Ctrl/Cmd+U)"><u>U</u></button>
+      <button data-cmd="strike" title="Strikethrough"><s>S</s></button>
+      <span class="sep"></span>
+      <button data-cmd="hl-y" title="Yellow highlighter"><span class="hl-dot" style="background:#ffe45c"></span></button>
+      <button data-cmd="hl-g" title="Green highlighter"><span class="hl-dot" style="background:#94e494"></span></button>
+      <button data-cmd="hl-p" title="Pink highlighter"><span class="hl-dot" style="background:#ffa3cf"></span></button>
+      <span class="sep"></span>
+      <button data-cmd="ul" title="Bullet list (Tab / Shift+Tab to nest)">• List</button>
+      <button data-cmd="ol" title="Numbered list">1. List</button>
+      <button data-cmd="todo" title="Checklist">☑ To-do</button>
+      <button data-cmd="toggle" title="Toggle block">▸ Toggle</button>
+      <button data-cmd="dropdown" title="Dropdown selector">▾ Select</button>
+      <span class="sep"></span>
+      <button data-cmd="quote" title="Quote">❝</button>
+      <button data-cmd="divider" title="Divider line">―</button>
+      <button data-cmd="code" title="Inline code">&lt;/&gt;</button>
+      <button data-cmd="link" title="Link (Ctrl/Cmd+K)">🔗</button>
+      <button data-cmd="image" title="Insert image">🖼️</button>
+      <button data-cmd="file" title="Attach a file">📎</button>
+    </div>
+  </div>
+  <div class="paper-wrap">
+    <div class="paper" id="paper">
+      <span class="hole a"></span><span class="hole b"></span><span class="hole c"></span>
+      <button class="color-tab" id="edColor" title="Card color"></button>
+      <div class="paper-head">
+        <div class="paper-date" id="edDate"></div>
+        <input id="edTitle" placeholder="Title…" autocomplete="off" maxlength="200">
+      </div>
+      <div id="ed" class="ed" contenteditable="true" spellcheck="true" data-ph="Start writing…  (type / for commands)"></div>
+    </div>
+  </div>
+</div>
+<div id="slash" class="slash hidden"></div>
+<div id="welcome" class="welcome hidden"></div>
+<div class="toasts" id="toasts"></div>
+<input type="file" id="filePick" class="hidden">
+
+<script>
+'use strict';
+/* ============================== Basics ============================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const LH = 32, DAY = 864e5, TRASH = '_trash', ATT = 'attachments', APPFILE = 'app-data.json';
+const PALETTE = ['#dbeafe','#d1fae5','#fde2ef','#ffe5cc','#e8e1ff','#fff4bf','#ffd9d0','#cdf3f1','#f2ddf6','#e2ecd6','#e0f2fe','#f6ead9'];
+const PALETTE_NAMES = ['Light blue','Mint green','Light pink','Peach','Lavender','Butter yellow','Light coral','Aqua','Lilac','Pale sage','Sky','Sand'];
+const FOLDER_COLORS = {blue:['#a3d2fb','#56a8ee'],green:['#ade5b3','#55b866'],purple:['#d3b8f6','#9a6ad9'],orange:['#ffcd90','#f39a3d'],yellow:['#ffe692','#efbf2a'],red:['#ffaca6','#e45f57'],gray:['#d6d9de','#9ba1a9']};
+
+const S = {
+  fsSupported: typeof window.showDirectoryPicker === 'function',
+  mode: 'fs',            // 'fs' = folder is master, 'cache' = browser only
+  root: null,            // directory handle with permission granted
+  storedHandle: null,    // remembered handle (maybe needs permission)
+  connected: false, syncing: false, lastSync: 0, persisted: false,
+  folders: [], appData: {updated: 0}, appDirty: false,
+  index: new Map(),      // id -> lightweight entry (no full content)
+  purgeQ: [], lastColor: null,
+  view: {name: 'home'}, sort: 'updated', query: '',
+};
+const stamp = x => Math.max(x.updated || 0, x.changedAt || 0);
+const folderById = id => S.folders.find(f => f.id === id);
+const sortedFolders = () => [...S.folders].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+const toTs = v => { if (typeof v === 'number') return v; const t = Date.parse(v); return isNaN(t) ? null : t; };
+const ymd = ts => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const slug = s => (s || 'untitled').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'untitled';
+const noteFileName = n => `${ymd(n.created)}_${slug(n.title)}_${n.id}.json`;
+const idFromFile = name => (name.match(/_([a-z0-9]+)\.json$/i) || [])[1] || null;
+const safeDirName = n => (n || 'Folder').replace(/[\\/:*?"<>|\x00-\x1f]/g, '-').replace(/^[.\s]+|[.\s]+$/g, '').slice(0, 80) || 'Folder';
+function uniqueDir(name, exceptId) {
+  const base = safeDirName(name); let d = base, i = 2;
+  const used = new Set(S.folders.filter(f => f.id !== exceptId).map(f => f.dir.toLowerCase()));
+  while (used.has(d.toLowerCase()) || d.toLowerCase() === TRASH) d = `${base} (${i++})`;
+  return d;
+}
+const fmtBytes = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+const dfDay = new Intl.DateTimeFormat(undefined, {day: 'numeric', month: 'short', year: 'numeric'});
+const dfTime = new Intl.DateTimeFormat(undefined, {hour: '2-digit', minute: '2-digit'});
+const dfLong = new Intl.DateTimeFormat(undefined, {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'});
+function fmtDate(ts) {
+  const d = new Date(ts), now = new Date();
+  if (d.toDateString() === now.toDateString()) return 'Today, ' + dfTime.format(d);
+  if (d.toDateString() === new Date(now - DAY).toDateString()) return 'Yesterday, ' + dfTime.format(d);
+  return dfDay.format(d);
+}
+function toast(msg, type = '', ms = 3400) {
+  const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = msg; $('#toasts').append(t);
+  setTimeout(() => { t.style.transition = 'opacity .3s'; t.style.opacity = 0; setTimeout(() => t.remove(), 300); }, ms);
+}
+function download(name, text, type) {
+  const url = URL.createObjectURL(text instanceof Blob ? text : new Blob([text], {type}));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function pickFile(accept) {
+  return new Promise(res => {
+    const inp = $('#filePick'); inp.value = ''; inp.accept = accept || '';
+    inp.onchange = () => res(inp.files[0] || null); inp.oncancel = () => res(null); inp.click();
+  });
+}
+
+/* Content helpers: sanitize HTML, build the lightweight index entry */
+function sanitize(html, paste = false) {
+  const t = document.createElement('template'); t.innerHTML = html || '';
+  t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,title,form,input,textarea,button,svg,video,audio,canvas,noscript').forEach(x => x.remove());
+  const allowed = new Set(['P','DIV','BR','H1','H2','UL','OL','LI','B','STRONG','I','EM','U','S','STRIKE','DEL','A','CODE','BLOCKQUOTE','HR','MARK','SPAN','PRE']);
+  t.content.querySelectorAll('*').forEach(el => {
+    for (const a of [...el.attributes]) {
+      const n = a.name.toLowerCase();
+      if (n.startsWith('on') || (/^(href|src|xlink:href|action)$/.test(n) && /^\s*(javascript|data:text)/i.test(a.value))) el.removeAttribute(a.name);
+      else if (paste && n !== 'href') el.removeAttribute(a.name);
+    }
+    if (paste) {
+      if (el.tagName === 'IMG' || el.tagName === 'FIGURE') el.remove();
+      else if (/^H[3-6]$/.test(el.tagName)) { const h = document.createElement('h2'); h.append(...el.childNodes); el.replaceWith(h); }
+      else if (!allowed.has(el.tagName)) el.replaceWith(...el.childNodes);
+    }
+  });
+  return t.innerHTML;
+}
+function htmlHasContent(html) {
+  if (!html) return false;
+  if (/<(figure|hr|li|span class="dd)/i.test(html)) return true;
+  const t = document.createElement('template'); t.innerHTML = html;
+  return t.content.textContent.replace(/[\s ​]/g, '').length > 0;
+}
+function buildEntry(note, prev = {}) {
+  const t = document.createElement('template'); t.innerHTML = note.content || '';
+  const f = t.content;
+  const total = f.querySelectorAll('ul.todo > li').length, done = f.querySelectorAll('ul.todo > li[data-checked="true"]').length;
+  f.querySelectorAll('p,div,h1,h2,li,blockquote,hr,figure').forEach(el => el.append('\n'));
+  f.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+  const text = (f.textContent || '').replace(/[ ]/g, ' ').replace(/​/g, '').replace(/[ \t]+/g, ' ').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n').trim();
+  return {
+    ...prev, id: note.id, folderId: note.folderId, title: note.title || '', color: note.color || PALETTE[0], pinned: !!note.pinned,
+    created: note.created, updated: note.updated, changedAt: note.changedAt || 0, tags: note.tags || [],
+    preview: text.slice(0, 240), text: text.slice(0, 12000).toLowerCase(), checks: total ? [done, total] : null,
+    size: (note.content || '').length + (note.title || '').length + 400,
+    deletedAt: note.deletedAt || null, folderName: note.folderName || prev.folderName || ''
+  };
+}
+function normNote(d, fallbackTs) {
+  const created = toTs(d.created) || fallbackTs || Date.now();
+  return {
+    id: String(d.id || '').replace(/[^a-z0-9]/gi, ''), folderId: d.folderId || null, folderName: d.folder || d.folderName || '',
+    title: String(d.title || ''), content: typeof d.content === 'string' ? d.content : (d.text ? String(d.text).split('\n').map(l => `<p>${esc(l) || '<br>'}</p>`).join('') : ''),
+    color: /^#[0-9a-f]{6}$/i.test(d.color || '') ? d.color : PALETTE[0], pinned: !!d.pinned, created,
+    updated: toTs(d.updated) || created, changedAt: toTs(d.changedAt) || 0, tags: Array.isArray(d.tags) ? d.tags.map(String) : [],
+    attachments: Array.isArray(d.attachments) ? d.attachments.map(String) : [], deletedAt: toTs(d.deletedAt) || null
+  };
+}
+
+/* ============================== IndexedDB cache ============================== */
+const DB = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('paper-notes', 1);
+      r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('meta'); d.createObjectStore('notes', {keyPath: 'id'}); d.createObjectStore('index', {keyPath: 'id'}); };
+      r.onsuccess = () => { this.db = r.result; res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  run(stores, mode, fn) {
+    return new Promise((res, rej) => {
+      const t = this.db.transaction(stores, mode); let out;
+      const r = fn(t); if (r && 'onsuccess' in r) r.onsuccess = () => { out = r.result; };
+      t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('IndexedDB aborted'));
+    });
+  },
+  get(s, k) { return this.run(s, 'readonly', t => t.objectStore(s).get(k)); },
+  all(s) { return this.run(s, 'readonly', t => t.objectStore(s).getAll()); },
+  put(s, v, k) { return this.run(s, 'readwrite', t => k === undefined ? t.objectStore(s).put(v) : t.objectStore(s).put(v, k)); },
+  putMany(s, vals) { return this.run(s, 'readwrite', t => { const st = t.objectStore(s); vals.forEach(v => st.put(v)); }); },
+  saveNote(note, entry) { return this.run(['notes', 'index'], 'readwrite', t => { if (note) t.objectStore('notes').put(note); t.objectStore('index').put(entry); }); },
+  removeNote(id) { return this.run(['notes', 'index'], 'readwrite', t => { t.objectStore('notes').delete(id); t.objectStore('index').delete(id); }); },
+};
+const meta = {get: k => DB.get('meta', k), set: (k, v) => DB.put('meta', v, k)};
+
+/* ============================== Disk (File System Access API) ============================== */
+async function verifyPerm(h, ask) {
+  const o = {mode: 'readwrite'};
+  if ((await h.queryPermission(o)) === 'granted') return true;
+  return ask ? (await h.requestPermission(o)) === 'granted' : false;
+}
+const dirH = (name, create = true, parent = S.root) => parent.getDirectoryHandle(name, {create});
+async function attDir(folderDir, create = true) { return (await dirH(folderDir, create)).getDirectoryHandle(ATT, {create}); }
+async function writeFile(dir, name, data) {
+  const fh = await dir.getFileHandle(name, {create: true});
+  const w = await fh.createWritable();
+  try { await w.write(data); await w.close(); } catch (e) { try { await w.abort(); } catch {} throw e; }
+  return fh;
+}
+async function rm(dir, name, recursive = false) { try { await dir.removeEntry(name, {recursive}); } catch (e) { if (e.name !== 'NotFoundError') throw e; } }
+async function copyDir(src, dst) {
+  for await (const [n, h] of src.entries()) {
+    if (h.kind === 'file') await writeFile(dst, n, await h.getFile());
+    else await copyDir(h, await dst.getDirectoryHandle(n, {create: true}));
+  }
+}
+async function copyAttachments(names, srcAtt, dstAtt) {
+  for (const n of names) {
+    try { await dstAtt.getFileHandle(n); continue; } catch {}
+    try { const fh = await srcAtt.getFileHandle(n); await writeFile(dstAtt, n, await fh.getFile()); } catch (e) { if (e.name !== 'NotFoundError') throw e; }
+  }
+}
+// all disk operations run one after another so files never get half-written by two writers
+let diskChain = Promise.resolve();
+function diskOp(fn) { const p = diskChain.then(fn); diskChain = p.catch(() => {}); return p; }
+
+function diskNoteJSON(n, folderName) {
+  const o = {app: 'paper-notes', version: 1, id: n.id, title: n.title, folder: folderName, folderId: n.folderId, color: n.color, pinned: !!n.pinned,
+    created: new Date(n.created).toISOString(), updated: new Date(n.updated).toISOString(), tags: n.tags || [], attachments: n.attachments || [], content: n.content || ''};
+  if (n.changedAt) o.changedAt = new Date(n.changedAt).toISOString();
+  if (n.deletedAt) o.deletedAt = new Date(n.deletedAt).toISOString();
+  return JSON.stringify(o, null, 2);
+}
+// Writes the cached note to its place on disk (folder or _trash), removing the old file if the name/location changed.
+async function writeEntryToDisk(id) {
+  const e = S.index.get(id); if (!e) return;
+  const note = await DB.get('notes', id); if (!note) return;
+  const rev = e.rev;
+  const folder = folderById(note.folderId);
+  const dirName = note.deletedAt ? TRASH : folder?.dir;
+  if (!dirName) throw new Error('Folder missing for note ' + id);
+  const name = noteFileName(note);
+  const fh = await writeFile(await dirH(dirName), name, diskNoteJSON(note, folder?.name || note.folderName || ''));
+  if (e.fileName && (e.fileName !== name || e.dirDisk !== dirName)) {
+    try { await rm(await dirH(e.dirDisk, false), e.fileName); } catch (er) { if (er.name !== 'NotFoundError') console.warn(er); }
+  }
+  const mtime = (await fh.getFile()).lastModified;
+  const cur = S.index.get(id); if (!cur) return;
+  Object.assign(cur, {fileName: name, dirDisk: dirName, diskMtime: mtime, synced: true});
+  if (cur.rev === rev) cur.dirty = false;
+  await DB.put('index', cur);
+}
+let lastWarn = 0, retryTimer = null, retryDelay = 4000;
+function onDiskError(err) {
+  console.warn('Disk write problem:', err);
+  if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError' || err.name === 'NotFoundError' && !S.root)) {
+    setConnected(false); toast('Lost access to your notes folder — changes are kept in the browser. Click “Reconnect”.', 'warn', 6000); return;
+  }
+  if (Date.now() - lastWarn > 15000) { lastWarn = Date.now(); toast('Couldn’t write to your folder just now — your change is safe in the browser. Retrying automatically…', 'warn', 5000); }
+  scheduleRetry();
+}
+function scheduleRetry() {
+  if (retryTimer || !S.connected) return;
+  retryTimer = setTimeout(async () => {
+    retryTimer = null;
+    if (await flushDirty()) retryDelay = 4000; else { retryDelay = Math.min(retryDelay * 2, 60000); scheduleRetry(); }
+  }, retryDelay);
+}
+function queueWrite(id) {
+  if (!S.connected) { updateBadge(); return Promise.resolve('local'); }
+  return diskOp(() => writeEntryToDisk(id)).then(() => { updateBadge(); return 'disk'; }, err => { onDiskError(err); return 'error'; });
+}
+async function flushDirty() {
+  if (!S.connected) return false;
+  let ok = true;
+  if (S.appDirty) ok = await writeAppData();
+  if (S.purgeQ.length) {
+    const q = [...S.purgeQ];
+    try { await diskOp(async () => { for (const p of q) { try { await rm(await dirH(p.dir, false), p.file); } catch (e) { if (e.name !== 'NotFoundError') throw e; } } }); S.purgeQ = S.purgeQ.filter(p => !q.includes(p)); await meta.set('purgeQ', S.purgeQ); } catch (e) { ok = false; }
+  }
+  for (const e of [...S.index.values()].filter(x => x.dirty)) {
+    try { await diskOp(() => writeEntryToDisk(e.id)); }
+    catch (err) { ok = false; if (err.name === 'NotAllowedError') { onDiskError(err); return false; } console.warn(err); }
+  }
+  updateBadge();
+  return ok;
+}
+function appDataJSON() {
+  return JSON.stringify({app: 'paper-notes', version: 1, updated: new Date(S.appData.updated || Date.now()).toISOString(),
+    folders: sortedFolders().map(f => ({id: f.id, name: f.name, color: f.color, order: f.order, dir: f.dir, created: f.created}))}, null, 2);
+}
+async function saveAppData() {
+  S.appData.updated = Date.now(); S.appDirty = true;
+  await meta.set('appData', {updated: S.appData.updated, folders: S.folders}); await meta.set('appDirty', true);
+  if (S.connected) await writeAppData();
+  updateBadge();
+}
+async function writeAppDataRaw() { for (const f of S.folders) await dirH(f.dir); await writeFile(S.root, APPFILE, appDataJSON()); }
+async function writeAppData() {
+  try { await diskOp(writeAppDataRaw); S.appDirty = false; await meta.set('appDirty', false); return true; }
+  catch (e) { onDiskError(e); return false; }
+}
+
+/* ============================== Startup sync (disk ⇄ cache) ============================== */
+async function syncWithDisk() {
+  if (!S.connected || S.syncing) return;
+  S.syncing = true; updateBadge();
+  let stats = {imported: 0, updated: 0};
+  try {
+    stats = await diskOp(syncInner);
+    S.lastSync = Date.now();
+  } catch (e) { onDiskError(e); }
+  finally { S.syncing = false; }
+  await flushDirty();
+  await purgeOldTrash();
+  updateBadge(); render();
+  if (stats.imported || stats.updated) toast(`Synced with folder: ${stats.imported} new, ${stats.updated} updated notes`);
+}
+async function syncInner() {
+  const stats = {imported: 0, updated: 0};
+  // 0) finish pending permanent deletions
+  for (const p of S.purgeQ) { try { await rm(await dirH(p.dir, false), p.file); } catch {} }
+  S.purgeQ = []; await meta.set('purgeQ', []);
+  // 1) folders from app-data.json (newer side wins, nothing gets dropped)
+  let disk = null;
+  try { disk = JSON.parse(await (await (await S.root.getFileHandle(APPFILE)).getFile()).text()); } catch {}
+  if (disk && Array.isArray(disk.folders)) {
+    const dUpd = toTs(disk.updated) || 0, cacheNewer = S.appDirty && S.appData.updated > dUpd;
+    const byId = new Map(S.folders.map(f => [f.id, f])), merged = [];
+    for (const df of disk.folders) {
+      if (!df || !df.id || merged.some(m => m.id === df.id)) continue;
+      const cf = byId.get(df.id);
+      merged.push(cf && cacheNewer ? cf : {id: String(df.id), name: String(df.name || df.dir || 'Folder'), color: FOLDER_COLORS[df.color] ? df.color : 'blue',
+        order: Number.isFinite(df.order) ? df.order : merged.length, dir: safeDirName(df.dir || df.name), created: toTs(df.created) || Date.now()});
+      byId.delete(df.id);
+    }
+    for (const cf of byId.values()) merged.push(cf);
+    S.folders = merged;
+  }
+  // 2) sub-folders on disk that the app doesn't know yet become folders
+  const dirs = new Map();
+  for await (const [name, h] of S.root.entries()) if (h.kind === 'directory' && name !== TRASH && !name.startsWith('.')) dirs.set(name, h);
+  let maxOrder = Math.max(0, ...S.folders.map(f => f.order || 0));
+  for (const name of dirs.keys()) if (!S.folders.some(f => f.dir === name)) S.folders.push({id: uid(), name, color: 'blue', order: ++maxOrder, dir: name, created: Date.now()});
+  // 3) notes: compare every file with the cache; newer "updated" wins
+  const seen = new Set();
+  const scan = async (dirName, handle, folder) => {
+    for await (const [name, h] of handle.entries()) {
+      if (h.kind !== 'file' || !/\.json$/i.test(name)) continue;
+      try {
+        const file = await h.getFile();
+        const fid = idFromFile(name);
+        let e = fid && S.index.get(fid);
+        if (e && !seen.has(fid) && e.fileName === name && e.dirDisk === dirName && e.diskMtime === file.lastModified) { seen.add(fid); continue; } // unchanged
+        let d; try { d = JSON.parse(await file.text()); } catch { continue; }
+        if (!d || typeof d !== 'object' || (d.content === undefined && d.title === undefined && d.text === undefined)) continue;
+        const n = normNote(d, file.lastModified);
+        if (!n.id) n.id = fid || uid();
+        let renamed = n.id !== String(d.id || '');
+        if (seen.has(n.id)) { n.id = uid(); renamed = true; } // a hand-made copy of a note file → becomes its own note
+        seen.add(n.id);
+        if (dirName === TRASH) { n.deletedAt = n.deletedAt || file.lastModified; if (!folderById(n.folderId)) n.folderId = S.folders.find(f => f.name === n.folderName)?.id || n.folderId; }
+        else { n.deletedAt = null; n.folderId = folder.id; n.folderName = folder.name; }
+        e = S.index.get(n.id);
+        if (!e || stamp(n) > stamp(e) || (stamp(n) === stamp(e) && !e.dirty)) {
+          const unchanged = e && stamp(n) === stamp(e) && !!e.deletedAt === !!n.deletedAt && e.folderId === n.folderId;
+          const entry = buildEntry(n, {});
+          Object.assign(entry, {fileName: name, dirDisk: dirName, diskMtime: file.lastModified, synced: true, dirty: renamed, rev: (e?.rev || 0) + 1});
+          await DB.saveNote(n, entry); S.index.set(n.id, entry);
+          if (!e) stats.imported++; else if (!unchanged) stats.updated++;
+        } else { e.fileName = name; e.dirDisk = dirName; e.dirty = true; } // cache is newer → rewrite this file
+      } catch (err) { console.warn('Skipped file', name, err); }
+    }
+  };
+  for (const f of S.folders) await scan(f.dir, dirs.get(f.dir) || await dirH(f.dir), f);
+  try { await scan(TRASH, await dirH(TRASH, false), null); } catch {}
+  // 4) notes in cache but not on disk
+  const now = Date.now();
+  for (const e of [...S.index.values()]) {
+    if (seen.has(e.id)) continue;
+    if (e.synced && !e.dirty) {
+      if (e.deletedAt) { S.index.delete(e.id); await DB.removeNote(e.id); continue; } // removed from _trash by hand
+      const n = await DB.get('notes', e.id); if (!n) continue;          // removed from folder by hand → keep in Recently deleted
+      Object.assign(n, {deletedAt: now, changedAt: now, folderName: folderById(n.folderId)?.name || ''});
+      const entry = buildEntry(n, e); entry.dirty = true; entry.rev = (e.rev || 0) + 1;
+      await DB.saveNote(n, entry); S.index.set(e.id, entry);
+    } else e.dirty = true;                                               // created while offline → write it
+  }
+  await DB.putMany('index', [...S.index.values()]);
+  // 5) save merged folder list + any dirty notes
+  S.appData.updated = Math.max(S.appData.updated || 0, now);
+  await meta.set('appData', {updated: S.appData.updated, folders: S.folders});
+  await writeAppDataRaw(); S.appDirty = false; await meta.set('appDirty', false);
+  for (const e of [...S.index.values()].filter(x => x.dirty)) { try { await writeEntryToDisk(e.id); } catch (err) { console.warn(err); } }
+  return stats;
+}
+async function purgeOldTrash() {
+  const cutoff = Date.now() - 30 * DAY;
+  for (const e of [...S.index.values()]) if (e.deletedAt && e.deletedAt < cutoff) await deleteForever(e.id);
+}
+async function deleteForever(id) {
+  const e = S.index.get(id); if (!e) return;
+  S.index.delete(id); await DB.removeNote(id);
+  if (e.fileName && e.dirDisk) {
+    const p = {dir: e.dirDisk, file: e.fileName};
+    const queue = async () => { S.purgeQ.push(p); await meta.set('purgeQ', S.purgeQ); };
+    if (S.connected) await diskOp(async () => rm(await dirH(p.dir, false), p.file)).catch(err => err.name === 'NotFoundError' ? null : queue());
+    else await queue();
+  }
+}
+
+/* ============================== Connection ============================== */
+function setConnected(on) { S.connected = on; if (!on) S.root = null; updateBadge(); renderBanner(); }
+async function connect(h) { S.root = h; S.mode = 'fs'; setConnected(true); S.root = h; await syncWithDisk(); if (ED.note) reloadPhotos(); }
+async function chooseFolder() {
+  let h;
+  try { h = await window.showDirectoryPicker({id: 'paper-notes', mode: 'readwrite', startIn: 'documents'}); }
+  catch (e) { if (e.name !== 'AbortError') toast('Could not open that folder: ' + e.message, 'warn'); return false; }
+  try { if (!(await verifyPerm(h, true))) { toast('Permission was not granted — try again.', 'warn'); return false; } }
+  catch (e) { toast('Permission problem: ' + e.message, 'warn'); return false; }
+  const old = S.connected ? S.root : null;
+  let same = false; try { same = !!S.storedHandle && await S.storedHandle.isSameEntry(h); } catch {}
+  if (!same) { // new target folder: every cached note gets written into it
+    for (const e of S.index.values()) Object.assign(e, {dirty: true, fileName: null, dirDisk: null, synced: false, diskMtime: null});
+    await DB.putMany('index', [...S.index.values()]); S.appDirty = true; await meta.set('appDirty', true);
+  }
+  S.storedHandle = h; await meta.set('dir', h); await meta.set('skipFolder', false);
+  hideWelcome();
+  if (old && !same) { // bring images along from the previous folder
+    await diskOp(async () => { for (const f of S.folders) { try { const src = await (await old.getDirectoryHandle(f.dir)).getDirectoryHandle(ATT); await copyDir(src, await (await h.getDirectoryHandle(f.dir, {create: true})).getDirectoryHandle(ATT, {create: true})); } catch {} } });
+  }
+  await connect(h);
+  toast(`Notes folder connected: “${h.name}” ✓`);
+  return true;
+}
+async function reconnect() {
+  if (!S.fsSupported) return;
+  if (!S.storedHandle) return chooseFolder();
+  try {
+    if (await verifyPerm(S.storedHandle, true)) { hideWelcome(); await connect(S.storedHandle); toast('Reconnected ✓ — everything is saved to your folder'); return true; }
+    toast('Permission wasn’t granted. Your notes are safe in the browser — try again anytime.', 'warn', 5000);
+  } catch (e) {
+    toast('That folder can’t be found any more (moved or renamed?). Please choose it again.', 'warn', 6000);
+    return chooseFolder();
+  }
+  return false;
+}
+function needsConnection() {
+  if (S.mode === 'fs' && S.storedHandle && !S.connected) {
+    confirmBox('Reconnect first', 'To rename or delete folders on disk, please reconnect your notes folder first.', 'Reconnect', false).then(ok => ok && reconnect());
+    return true;
+  }
+  return false;
+}
+
+/* ============================== Note & folder operations ============================== */
+async function saveNote(note) {
+  const prev = S.index.get(note.id) || {};
+  const e = buildEntry(note, prev); e.dirty = true; e.rev = (prev.rev || 0) + 1;
+  await DB.saveNote(note, e); S.index.set(note.id, e);
+  return queueWrite(note.id);
+}
+async function patchNote(id, patch) {
+  const note = await DB.get('notes', id); if (!note) return;
+  Object.assign(note, patch);
+  if (ED.note && ED.note.id === id) Object.assign(ED.note, patch);
+  return saveNote(note);
+}
+function nextColor() {
+  const choices = PALETTE.filter(c => c !== S.lastColor);
+  S.lastColor = choices[Math.floor(Math.random() * choices.length)]; meta.set('lastColor', S.lastColor);
+  return S.lastColor;
+}
+async function trashNote(id) {
+  const e = S.index.get(id); if (!e) return; const now = Date.now();
+  return patchNote(id, {deletedAt: now, changedAt: now, folderName: folderById(e.folderId)?.name || e.folderName || ''});
+}
+async function restoreNote(id) {
+  const e = S.index.get(id); if (!e) return;
+  let f = folderById(e.folderId) || S.folders.find(x => x.name === e.folderName);
+  if (!f) f = await createFolder(e.folderName || 'Restored notes', 'gray');
+  const note = await DB.get('notes', id);
+  if (S.connected && note?.attachments?.length) {
+    await diskOp(async () => { const t = await (await dirH(TRASH)).getDirectoryHandle(ATT).catch(() => null); if (t) await copyAttachments(note.attachments, t, await attDir(f.dir)); }).catch(console.warn);
+  }
+  return patchNote(id, {deletedAt: null, folderId: f.id, changedAt: Date.now()});
+}
+async function moveNote(id, toId) {
+  const note = await DB.get('notes', id); const from = folderById(note.folderId), to = folderById(toId);
+  if (!to || !note) return;
+  if (S.connected && from && note.attachments?.length) await diskOp(async () => copyAttachments(note.attachments, await attDir(from.dir), await attDir(to.dir))).catch(console.warn);
+  return patchNote(id, {folderId: toId, changedAt: Date.now()});
+}
+async function duplicateNote(id) {
+  const n = await DB.get('notes', id); if (!n) return; const now = Date.now();
+  await saveNote({...n, id: uid(), title: (n.title || 'Untitled') + ' (copy)', pinned: false, created: now, updated: now, changedAt: now, color: nextColor(), deletedAt: null});
+  render(); toast('Note duplicated');
+}
+async function createFolder(name, color = 'blue') {
+  const f = {id: uid(), name, color, order: Math.max(0, ...S.folders.map(x => x.order || 0)) + 1, dir: uniqueDir(name), created: Date.now()};
+  S.folders.push(f); await saveAppData(); return f;
+}
+async function renameFolder(f, name, color) {
+  if (name !== f.name) {
+    const newDir = uniqueDir(name, f.id);
+    if (S.connected && newDir !== f.dir) {
+      try {
+        await diskOp(async () => { const src = await dirH(f.dir); await copyDir(src, await dirH(newDir)); await rm(S.root, f.dir, true); });
+      } catch (e) { onDiskError(e); toast('Could not rename the folder on disk — nothing was changed.', 'warn'); return; }
+      const changed = []; for (const e of S.index.values()) if (e.dirDisk === f.dir) { e.dirDisk = newDir; e.diskMtime = null; changed.push(e); }
+      await DB.putMany('index', changed);
+    }
+    f.name = name; f.dir = newDir;
+  }
+  f.color = color; await saveAppData(); render();
+}
+async function deleteFolder(f) {
+  const ids = [...S.index.values()].filter(e => e.folderId === f.id && !e.deletedAt).map(e => e.id);
+  for (const id of ids) await trashNote(id);
+  if (S.connected) {
+    const allSafe = ids.every(id => !S.index.get(id)?.dirty);
+    if (allSafe) await diskOp(async () => {
+      try { const a = await attDir(f.dir, false); await copyDir(a, await (await dirH(TRASH)).getDirectoryHandle(ATT, {create: true})); } catch (e) { if (e.name !== 'NotFoundError') throw e; }
+      await rm(S.root, f.dir, true);
+    }).catch(e => { console.warn(e); toast('Folder removed from the app; some files stayed on disk to be safe.', 'warn'); });
+  }
+  S.folders = S.folders.filter(x => x !== f); await saveAppData();
+}
+
+/* ============================== Status UI ============================== */
+function updateBadge() {
+  const b = $('#badge'); b.classList.remove('hidden', 'ok', 'warn', 'info');
+  const dirty = S.connected ? [...S.index.values()].filter(e => e.dirty).length : 0;
+  if (!S.fsSupported || S.mode === 'cache') { b.classList.add('info'); b.textContent = '💾 Browser only'; b.title = 'Notes are stored in this browser only. Click for backup options.'; b.onclick = openSettings; }
+  else if (S.connected) { b.classList.add('ok'); b.textContent = S.syncing ? '⟳ Syncing…' : dirty ? `⟳ Saving ${dirty}…` : `✓ ${S.root.name}`; b.title = 'Saving to folder: ' + S.root.name; b.onclick = openSettings; }
+  else { b.classList.add('warn'); b.textContent = '⚠ Not saved to folder'; b.title = 'Click to reconnect your notes folder'; b.onclick = () => reconnect(); }
+}
+function renderBanner() {
+  const slot = $('#bannerSlot');
+  if (!S.fsSupported) slot.innerHTML = `<div class="banner"><span>⚠ This browser can’t save notes to a folder on your computer, so they’re kept <b>in this browser only</b>. For folder storage open this file in <b>Chrome</b> or <b>Edge</b>. Export backups regularly!</span><button class="btn primary" data-act="export">⬇ Export backup</button></div>`;
+  else if (S.mode === 'fs' && S.storedHandle && !S.connected) slot.innerHTML = `<div class="banner"><span>⚠ <b>Not saved to folder</b> — your changes are kept safely in the browser and will be written to “${esc(S.storedHandle.name)}” as soon as you reconnect.</span><button class="btn primary" data-act="reconnect">🔓 Reconnect to your notes folder</button></div>`;
+  else if (S.mode === 'cache') slot.innerHTML = `<div class="banner info"><span>💾 Notes are only stored in this browser. Choose a folder (ideally inside OneDrive or Google Drive) so they’re saved as files and backed up.</span><button class="btn primary" data-act="choose">📁 Choose notes folder</button><button class="btn" data-act="export">Export backup</button></div>`;
+  else slot.innerHTML = '';
+}
+$('#bannerSlot').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]')?.dataset.act;
+  if (a === 'export') exportBackup(); else if (a === 'reconnect') reconnect(); else if (a === 'choose') chooseFolder();
+});
+function showWelcome(kind) {
+  const w = $('#welcome'), name = esc(S.storedHandle?.name || '');
+  const html = {
+    choose: `<div class="wicon">📓</div><h1>Welcome to Paper Notes</h1>
+      <p>Your notes are saved as normal files in a folder on your computer — they belong to you and are easy to back up.</p>
+      <p>Choose (or create) the folder where all your notes should live.</p>
+      <div class="tip">💡 <b>Tip:</b> pick a folder inside <b>OneDrive</b>, <b>Google Drive</b> or <b>Dropbox</b>, so your notes are backed up automatically.</div>
+      <button class="btn primary big" data-w="choose">📁 Choose my notes folder</button><br>
+      <button class="link" data-w="skip">Skip for now — keep notes in this browser only</button>`,
+    reconnect: `<div class="wicon">👋</div><h1>Welcome back!</h1>
+      <p>Your notes live in the folder <b>“${name}”</b>.</p>
+      <p>After a restart the browser simply asks for permission again — that’s normal. One click and you’re in:</p>
+      <div style="height:14px"></div>
+      <button class="btn primary big" data-w="reconnect">🔓 Reconnect to your notes folder</button><br>
+      <button class="link" data-w="later">Not now — read &amp; edit from the browser copy</button>`,
+    unsupported: `<div class="wicon">🧭</div><h1>Almost ready</h1>
+      <p>This browser can’t save notes into a folder on your computer, so your notes will be kept <b>inside this browser</b>.</p>
+      <div class="tip">For the full experience (notes saved as files in OneDrive/Google Drive), open this file in <b>Google Chrome</b> or <b>Microsoft Edge</b>. Meanwhile, use <b>Settings → Export backup</b> regularly.</div>
+      <button class="btn primary big" data-w="ok">Start writing ✏️</button>`
+  }[kind];
+  w.innerHTML = `<div class="wcard">${html}</div>`; w.classList.remove('hidden');
+  w.onclick = async e => {
+    const a = e.target.closest('[data-w]')?.dataset.w; if (!a) return;
+    if (a === 'choose') chooseFolder();
+    else if (a === 'reconnect') reconnect();
+    else if (a === 'skip') { S.mode = 'cache'; await meta.set('skipFolder', true); hideWelcome(); render(); }
+    else if (a === 'later') { hideWelcome(); render(); }
+    else if (a === 'ok') { await meta.set('seenUnsupported', true); hideWelcome(); render(); }
+  };
+}
+function hideWelcome() { $('#welcome').classList.add('hidden'); }
+
+/* ============================== Modals & menus ============================== */
+const MODALS = [];
+function modal(html, {wide = false, onOpen} = {}) {
+  return new Promise(resolve => {
+    const ov = document.createElement('div'); ov.className = 'overlay';
+    ov.innerHTML = `<div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}</div>`;
+    const close = v => { if (!ov.isConnected) return; ov.remove(); MODALS.splice(MODALS.indexOf(close), 1); resolve(v); };
+    MODALS.push(close);
+    ov.addEventListener('mousedown', ev => { if (ev.target === ov) close(null); });
+    ov.addEventListener('click', ev => { const b = ev.target.closest('[data-v]'); if (b) close(b.dataset.v === 'null' ? null : b.dataset.v); });
+    document.body.append(ov);
+    onOpen && onOpen(ov.firstElementChild, close);
+  });
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && MODALS.length) { e.preventDefault(); e.stopPropagation(); MODALS[MODALS.length - 1](null); } }, true);
+async function confirmBox(title, msg, ok = 'Delete', danger = true) {
+  return (await modal(`<h3>${esc(title)}</h3><p>${msg}</p><div class="actions"><button class="btn" data-v="null">Cancel</button><button class="btn ${danger ? 'danger' : 'primary'}" data-v="ok">${esc(ok)}</button></div>`)) === 'ok';
+}
+async function askText(title, value = '', {label = '', placeholder = '', ok = 'OK'} = {}) {
+  let input;
+  const v = await modal(`<h3>${esc(title)}</h3>${label ? `<label>${esc(label)}</label>` : ''}<input type="text" id="mIn" value="${esc(value)}" placeholder="${esc(placeholder)}"><div class="actions"><button class="btn" data-v="null">Cancel</button><button class="btn primary" data-v="ok">${esc(ok)}</button></div>`,
+    {onOpen: (m, close) => { input = m.querySelector('#mIn'); input.focus(); input.select(); input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); close('ok'); } }); }});
+  return v === 'ok' ? input.value.trim() : null;
+}
+async function folderDialog(f) {
+  let input, color = f?.color || 'blue';
+  const v = await modal(`<h3>${f ? 'Folder settings' : 'New folder'}</h3><label>Name</label><input type="text" id="fName" value="${esc(f?.name || '')}" placeholder="e.g. Project Alpha" maxlength="80">
+    <label>Color</label><div class="swatches">${Object.entries(FOLDER_COLORS).map(([k, [l, d]]) => `<button class="sw ${k === color ? 'sel' : ''}" data-c="${k}" title="${k}" style="background:linear-gradient(${l},${d})"></button>`).join('')}</div>
+    <div class="actions"><button class="btn" data-v="null">Cancel</button><button class="btn primary" data-v="ok">${f ? 'Save' : 'Create folder'}</button></div>`,
+    {onOpen: (m, close) => {
+      input = m.querySelector('#fName'); input.focus(); input.select();
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); close('ok'); } });
+      m.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { color = b.dataset.c; m.querySelectorAll('[data-c]').forEach(x => x.classList.toggle('sel', x === b)); input.focus(); });
+    }});
+  return v === 'ok' ? {name: input.value.trim() || 'Untitled folder', color} : null;
+}
+let menuEl = null;
+function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; document.removeEventListener('pointerdown', menuOutside, true); } }
+function menuOutside(e) { if (menuEl && !menuEl.contains(e.target)) closeMenu(); }
+function showMenu(x, y, items) {
+  closeMenu();
+  const m = document.createElement('div'); m.className = 'ctx';
+  for (const it of items) {
+    if (it === '-') { m.append(document.createElement('hr')); continue; }
+    if (it.swatches) {
+      if (it.label) { const l = document.createElement('div'); l.className = 'lbl'; l.textContent = it.label; m.append(l); }
+      const w = document.createElement('div'); w.className = 'sws';
+      it.swatches.forEach(([c, title, sel]) => { const b = document.createElement('button'); b.className = 'sw' + (sel ? ' sel' : ''); b.style.background = c; b.title = title; b.onclick = () => { closeMenu(); it.onPick(c, title); }; w.append(b); });
+      m.append(w); continue;
+    }
+    const b = document.createElement('button'); b.innerHTML = `<span>${it.icon || ''}</span>${esc(it.label)}`;
+    if (it.danger) b.classList.add('danger');
+    b.onclick = () => { closeMenu(); it.action(); }; m.append(b);
+  }
+  document.body.append(m); menuEl = m;
+  const r = m.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
+  m.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
+  setTimeout(() => document.addEventListener('pointerdown', menuOutside, true));
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+window.addEventListener('resize', closeMenu);
+
+/* ============================== Home / folder / search views ============================== */
+const view = $('#view');
+function render() {
+  updateBadge(); renderBanner();
+  if (S.query) return renderSearch();
+  if (S.view.name === 'folder' && folderById(S.view.id)) return renderFolder(S.view.id);
+  S.view = {name: 'home'}; renderHome();
+}
+function counts() { const c = {}; for (const e of S.index.values()) if (!e.deletedAt) c[e.folderId] = (c[e.folderId] || 0) + 1; return c; }
+function folderHTML(f, n, i) {
+  const [l, d] = FOLDER_COLORS[f.color] || FOLDER_COLORS.blue;
+  return `<div class="folder" role="button" tabindex="0" data-fid="${f.id}" style="--fl:${l};--fd:${d};animation-delay:${Math.min(i, 20) * 25}ms" title="${esc(f.name)}">
+    <div class="fi"><div class="back"></div><div class="sheet s2"></div><div class="sheet"></div><div class="front"><span class="count">${n}</span></div></div>
+    <div class="fname">${esc(f.name)}</div><button class="icon-btn more" data-fmenu="${f.id}" title="Folder options">⋯</button></div>`;
+}
+function renderHome(anim) {
+  const c = counts(), fs = sortedFolders();
+  view.innerHTML = `<div class="${anim ? 'view-in' : ''}"><div class="section-head"><h2>My folders</h2><button class="btn primary" data-act="newFolder">+ New Folder</button></div>
+    ${fs.length ? `<div class="folders">${fs.map((f, i) => folderHTML(f, c[f.id] || 0, i)).join('')}
+      <div class="folder new-folder" role="button" tabindex="0" data-act="newFolder" style="--fl:#eee;--fd:#ddd"><div class="fi"><div class="back"></div><div class="front">+</div></div><div class="fname">New Folder</div></div></div>`
+    : `<div class="empty">No folders yet — make your first one 📁<small>Folders keep your project notes together. Click “+ New Folder”.</small></div>`}</div>`;
+}
+function tiltFor(id) { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0; return ((Math.abs(h) % 1000) / 1000 * 3.6 - 1.8).toFixed(2); }
+function cardHTML(e, i, showFolder) {
+  const ck = e.checks ? `<span class="chk ${e.checks[0] === e.checks[1] ? 'done' : ''}">☑ ${e.checks[0]}/${e.checks[1]} done</span>` : '';
+  const fl = showFolder ? `<span class="fl">📁 ${esc(folderById(e.folderId)?.name || '')}</span>` : '';
+  const pv = (e.preview || '').split('\n').slice(0, 3).join('\n');
+  return `<div class="card ${e.pinned ? 'pinned' : ''}" tabindex="0" data-nid="${e.id}" style="--cc:${e.color};--tilt:${tiltFor(e.id)}deg;animation-delay:${Math.min(i, 24) * 22}ms">
+    <button class="pin" data-pin="${e.id}" title="${e.pinned ? 'Unpin' : 'Pin to top'}">📌</button>
+    <h3>${e.title ? esc(e.title) : '<span style="opacity:.45">Untitled</span>'}</h3>
+    <div class="pv">${esc(pv)}</div>
+    <div class="meta"><span>${fmtDate(e.updated)}</span>${ck}${fl}</div>
+    <button class="icon-btn menu-btn" data-cmenu="${e.id}" title="Note options">⋯</button></div>`;
+}
+function sortEntries(arr) {
+  const by = {updated: (a, b) => b.updated - a.updated, created: (a, b) => b.created - a.created, title: (a, b) => (a.title || '￿').localeCompare(b.title || '￿', undefined, {sensitivity: 'base', numeric: true})}[S.sort] || ((a, b) => b.updated - a.updated);
+  return arr.sort((a, b) => (b.pinned - a.pinned) || by(a, b));
+}
+function renderFolder(id, anim) {
+  const f = folderById(id);
+  const notes = sortEntries([...S.index.values()].filter(e => e.folderId === id && !e.deletedAt));
+  view.innerHTML = `<div class="${anim ? 'view-in' : ''}"><div class="section-head">
+      <div class="crumbs"><a data-act="home">Home</a><span>›</span><span class="cur">${esc(f.name)}</span></div>
+      <select class="sort" id="sortSel" title="Sort notes"><option value="updated">Last edited</option><option value="created">Date created</option><option value="title">Title A–Z</option></select>
+      <button class="btn" data-fmenu="${f.id}" title="Folder options">⋯</button>
+      <button class="btn primary" data-act="newNote">+ New Note</button></div>
+    ${notes.length ? `<div class="board">${notes.map((e, i) => cardHTML(e, i)).join('')}</div>` : `<div class="empty">No notes yet — start writing ✏️<small>Click “+ New Note” to create your first page.</small></div>`}</div>`;
+  const sel = $('#sortSel'); sel.value = S.sort;
+  sel.onchange = () => { S.sort = sel.value; meta.set('sort', S.sort); renderFolder(id); };
+}
+function renderSearch() {
+  const q = S.query.trim().toLowerCase(), terms = q.split(/\s+/).filter(Boolean);
+  const res = [];
+  for (const e of S.index.values()) {
+    if (e.deletedAt) continue;
+    const t = (e.title || '').toLowerCase(), hay = t + '\n' + (e.text || '') + '\n' + (folderById(e.folderId)?.name || '').toLowerCase();
+    if (terms.every(x => hay.includes(x))) res.push([terms.every(x => t.includes(x)) ? 1 : 0, e]);
+  }
+  res.sort((a, b) => (b[0] - a[0]) || (b[1].updated - a[1].updated));
+  const shown = res.slice(0, 300).map(r => r[1]);
+  view.innerHTML = `<div class="section-head"><div class="crumbs"><a data-act="clearSearch">Home</a><span>›</span><span class="cur">Search: “${esc(S.query)}”</span></div><span style="color:var(--muted);font-size:14px">${res.length} found${res.length > 300 ? ' (showing 300)' : ''}</span></div>
+    ${shown.length ? `<div class="board">${shown.map((e, i) => cardHTML(e, i, true)).join('')}</div>` : `<div class="empty">Nothing found 🔍<small>Try a different word.</small></div>`}`;
+}
+function openFolder(id, el) {
+  if (el) { el.classList.add('opening'); setTimeout(() => { S.view = {name: 'folder', id}; renderFolder(id, true); scrollTo(0, 0); }, 280); }
+  else { S.view = {name: 'folder', id}; renderFolder(id, true); }
+}
+async function newFolderFlow() {
+  const r = await folderDialog(); if (!r) return;
+  const f = await createFolder(r.name, r.color); render(); toast(`Folder “${f.name}” created`);
+}
+function folderMenu(id, x, y) {
+  const f = folderById(id); if (!f) return;
+  showMenu(x, y, [
+    {icon: '📂', label: 'Open', action: () => openFolder(id)},
+    {icon: '✏️', label: 'Rename', action: async () => { if (needsConnection()) return; const n = await askText('Rename folder', f.name, {ok: 'Rename'}); if (n && n !== f.name) await renameFolder(f, n, f.color); }},
+    {label: 'Folder color', swatches: Object.entries(FOLDER_COLORS).map(([k, [l, d]]) => [`linear-gradient(${l},${d})`, k, k === f.color]), onPick: (c, k) => { f.color = k; saveAppData(); render(); }},
+    '-',
+    {icon: '🗑', label: 'Delete folder…', danger: true, action: async () => {
+      if (needsConnection()) return;
+      const n = counts()[f.id] || 0;
+      if (await confirmBox(`Delete “${f.name}”?`, n ? `Its <b>${n}</b> note${n > 1 ? 's' : ''} will move to <b>Recently deleted</b>, where you can restore them for 30 days.` : 'This empty folder will be removed.', 'Delete folder')) {
+        await deleteFolder(f); S.view = {name: 'home'}; render(); toast('Folder deleted');
+      }
+    }},
+  ]);
+}
+function cardMenu(id, x, y) {
+  const e = S.index.get(id); if (!e) return;
+  showMenu(x, y, [
+    {icon: '📖', label: 'Open', action: () => openNote(id)},
+    {icon: '📌', label: e.pinned ? 'Unpin' : 'Pin to top', action: () => togglePin(id)},
+    {icon: '⧉', label: 'Duplicate', action: () => duplicateNote(id)},
+    {icon: '📂', label: 'Move to another folder…', action: () => moveDialog(id)},
+    {icon: '⬇️', label: 'Export as Markdown', action: () => exportMarkdown(id)},
+    {label: 'Card color', swatches: PALETTE.map((c, i) => [c, PALETTE_NAMES[i], c === e.color]), onPick: c => setColor(id, c)},
+    '-',
+    {icon: '🗑', label: 'Delete', danger: true, action: () => confirmDeleteNote(id)},
+  ]);
+}
+async function togglePin(id) { const e = S.index.get(id); await patchNote(id, {pinned: !e.pinned, changedAt: Date.now()}); render(); }
+async function setColor(id, c) { await patchNote(id, {color: c, changedAt: Date.now()}); if (ED.note?.id === id) $('#paper').style.setProperty('--cc', c); render(); }
+async function confirmDeleteNote(id) {
+  const e = S.index.get(id);
+  if (!(await confirmBox('Delete this note?', `“${esc(e?.title || 'Untitled')}” will move to <b>Recently deleted</b>. You can restore it for 30 days.`))) return false;
+  await trashNote(id); render(); toast('Moved to Recently deleted'); return true;
+}
+async function moveDialog(id) {
+  const e = S.index.get(id), others = sortedFolders().filter(f => f.id !== e.folderId);
+  if (!others.length) { toast('Create another folder first'); return null; }
+  const v = await modal(`<h3>Move to folder</h3><div>${others.map(f => { const [l, d] = FOLDER_COLORS[f.color] || FOLDER_COLORS.blue; return `<button class="move-item" data-v="${f.id}"><span class="mini-folder" style="--fl:${l};--fd:${d}"></span>${esc(f.name)}</button>`; }).join('')}</div><div class="actions"><button class="btn" data-v="null">Cancel</button></div>`);
+  if (!v) return null;
+  await moveNote(id, v); render(); toast(`Moved to “${folderById(v).name}”`); return v;
+}
+
+/* view interactions (event delegation) */
+view.addEventListener('click', e => {
+  const t = e.target;
+  const act = t.closest('[data-act]')?.dataset.act;
+  if (act === 'newFolder') return newFolderFlow();
+  if (act === 'newNote') return newNote(S.view.id);
+  if (act === 'home') { S.view = {name: 'home'}; return renderHome(true); }
+  if (act === 'clearSearch') { S.query = ''; $('#q').value = ''; return render(); }
+  const fm = t.closest('[data-fmenu]'); if (fm) { e.stopPropagation(); const r = fm.getBoundingClientRect(); return folderMenu(fm.dataset.fmenu, r.left, r.bottom + 4); }
+  const pin = t.closest('[data-pin]'); if (pin) { e.stopPropagation(); return togglePin(pin.dataset.pin); }
+  const cm = t.closest('[data-cmenu]'); if (cm) { e.stopPropagation(); const r = cm.getBoundingClientRect(); return cardMenu(cm.dataset.cmenu, r.left, r.bottom + 4); }
+  const fol = t.closest('[data-fid]'); if (fol) return openFolder(fol.dataset.fid, fol);
+  const card = t.closest('[data-nid]'); if (card) return openNote(card.dataset.nid);
+});
+view.addEventListener('contextmenu', e => {
+  const fol = e.target.closest('[data-fid]'), card = e.target.closest('[data-nid]');
+  if (fol) { e.preventDefault(); folderMenu(fol.dataset.fid, e.clientX, e.clientY); }
+  else if (card) { e.preventDefault(); cardMenu(card.dataset.nid, e.clientX, e.clientY); }
+});
+view.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.target.closest('button,select,input')) return;
+  const fol = e.target.closest('[data-fid]'), card = e.target.closest('[data-nid]'), nf = e.target.closest('[data-act="newFolder"]');
+  if (fol) openFolder(fol.dataset.fid, fol); else if (card) openNote(card.dataset.nid); else if (nf) newFolderFlow();
+});
+let qTimer;
+$('#q').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { S.query = e.target.value.trim(); render(); }, 140); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Escape') { e.target.value = ''; S.query = ''; render(); } });
+$('#brand').onclick = () => { S.query = ''; $('#q').value = ''; S.view = {name: 'home'}; renderHome(true); };
+$('#settingsBtn').onclick = () => openSettings();
+$('#trashBtn').onclick = () => openTrash();
+
+/* ============================== Settings, backup, trash ============================== */
+async function openSettings() {
+  const all = [...S.index.values()], live = all.filter(e => !e.deletedAt);
+  const bytes = all.reduce((a, e) => a + (e.size || 0), 0);
+  let est = ''; try { const q = await navigator.storage.estimate(); est = ` · browser cache uses ${fmtBytes(q.usage || 0)}`; } catch {}
+  const folderState = !S.fsSupported ? `<p>⚠ This browser can’t save to a folder. Notes are stored <b>in this browser only</b>. Use <b>Chrome</b> or <b>Edge</b> for folder storage, and export backups regularly.</p>`
+    : S.storedHandle ? `<div class="kv"><span>📁 <b>${esc(S.storedHandle.name)}</b></span><span class="badge ${S.connected ? 'ok' : 'warn'}">${S.connected ? 'Connected ✓' : 'Not connected'}</span></div>`
+    : `<p>No notes folder chosen yet — notes are only in this browser.</p>`;
+  const opts = sortEntries([...live]).slice(0, 1000).map(e => `<option value="${e.id}">${esc((e.title || 'Untitled').slice(0, 60))} — ${esc(folderById(e.folderId)?.name || '')}</option>`).join('');
+  modal(`<h3>⚙️ Settings</h3>
+    <div><h4>Notes folder</h4>${folderState}<div class="row">${S.fsSupported ? `${S.storedHandle && !S.connected ? '<button class="btn primary" id="sRe">🔓 Reconnect</button>' : ''}<button class="btn" id="sChange">📁 ${S.storedHandle ? 'Change folder…' : 'Choose folder…'}</button>` : ''}</div></div>
+    <div class="set-sec"><h4>Backup</h4><p class="small">One .json file with all folders and notes (including Recently deleted). Images stay as files in each folder’s /attachments/.</p>
+      <div class="row"><button class="btn ${S.connected ? '' : 'primary big'}" id="sExp">⬇ Export backup</button><button class="btn" id="sImp">⬆ Import backup</button></div></div>
+    <div class="set-sec"><h4>Export a note as Markdown</h4>${live.length ? `<div class="row"><select id="sMd" style="flex:1;min-width:200px">${opts}</select><button class="btn" id="sMdBtn">⬇ .md</button></div>` : '<p class="small">No notes yet.</p>'}</div>
+    <div class="set-sec"><h4>Storage</h4><p class="small">${S.folders.length} folders · ${live.length} notes · ${all.length - live.length} in Recently deleted · about ${fmtBytes(bytes)} of notes${est}${S.persisted ? ' · protected from automatic clearing ✓' : ''}</p></div>
+    <div class="actions"><button class="btn" data-v="null">Close</button></div>`, {wide: true, onOpen: (m, close) => {
+      m.querySelector('#sRe')?.addEventListener('click', () => { close(); reconnect(); });
+      m.querySelector('#sChange')?.addEventListener('click', () => { close(); chooseFolder(); });
+      m.querySelector('#sExp').onclick = exportBackup;
+      m.querySelector('#sImp').onclick = () => { close(); importBackup(); };
+      m.querySelector('#sMdBtn')?.addEventListener('click', () => exportMarkdown(m.querySelector('#sMd').value));
+    }});
+}
+async function exportBackup() {
+  const notes = await DB.all('notes');
+  const data = {app: 'paper-notes', kind: 'backup', version: 1, exportedAt: new Date().toISOString(),
+    folders: sortedFolders().map(f => ({id: f.id, name: f.name, color: f.color, order: f.order, dir: f.dir, created: f.created})), notes};
+  download(`paper-notes-backup-${ymd(Date.now())}.json`, JSON.stringify(data, null, 1), 'application/json');
+  toast('Backup downloaded ✓');
+}
+async function importBackup() {
+  const file = await pickFile('.json,application/json'); if (!file) return;
+  let data; try { data = JSON.parse(await file.text()); } catch { toast('That file isn’t a valid backup.', 'warn'); return; }
+  if (!data || !Array.isArray(data.notes)) { toast('That file isn’t a Paper Notes backup.', 'warn'); return; }
+  let added = 0, updated = 0, fallback = null;
+  for (const df of data.folders || []) if (df?.id && !folderById(df.id)) S.folders.push({id: String(df.id), name: String(df.name || 'Folder'), color: FOLDER_COLORS[df.color] ? df.color : 'blue', order: Math.max(0, ...S.folders.map(x => x.order || 0)) + 1, dir: uniqueDir(df.dir || df.name), created: toTs(df.created) || Date.now()});
+  for (const raw of data.notes) {
+    if (!raw || !raw.id) continue;
+    const n = normNote(raw); n.folderName = raw.folderName || n.folderName;
+    if (!folderById(n.folderId)) { fallback = fallback || S.folders.find(f => f.name === 'Imported notes') || await createFolder('Imported notes', 'gray'); n.folderId = fallback.id; }
+    const e = S.index.get(n.id);
+    if (e && stamp(e) >= stamp(n)) continue;
+    const entry = buildEntry(n, e || {}); entry.dirty = true; entry.rev = (e?.rev || 0) + 1;
+    await DB.saveNote(n, entry); S.index.set(n.id, entry); e ? updated++ : added++;
+  }
+  await saveAppData(); if (S.connected) await flushDirty();
+  render(); toast(`Backup restored: ${added} new, ${updated} updated notes ✓`, '', 5000);
+}
+function openTrash() {
+  const items = [...S.index.values()].filter(e => e.deletedAt).sort((a, b) => b.deletedAt - a.deletedAt);
+  const left = e => Math.max(0, Math.ceil((e.deletedAt + 30 * DAY - Date.now()) / DAY));
+  modal(`<h3>🗑️ Recently deleted</h3><p class="small">Deleted notes stay here (and in the <b>/_trash/</b> folder on disk) for 30 days, then they’re removed for good.</p>
+    <div id="tList">${items.length ? items.map(e => `<div class="trash-item" style="--cc:${e.color}"><div class="ti"><b>${esc(e.title || 'Untitled')}</b><small>from ${esc(folderById(e.folderId)?.name || e.folderName || '—')} · deleted ${fmtDate(e.deletedAt)} · ${left(e)} days left</small></div>
+      <button class="btn" data-restore="${e.id}">Restore</button><button class="icon-btn" data-forever="${e.id}" title="Delete forever">✕</button></div>`).join('') : '<div class="empty sm">Nothing here — all clear 🌿</div>'}</div>
+    <div class="actions">${items.length ? '<button class="btn danger" id="tEmpty">Empty trash</button>' : ''}<button class="btn" data-v="null">Close</button></div>`, {wide: true, onOpen: (m, close) => {
+      m.addEventListener('click', async ev => {
+        const r = ev.target.closest('[data-restore]');
+        if (r) { await restoreNote(r.dataset.restore); r.closest('.trash-item').remove(); render(); toast('Note restored ✓'); return; }
+        const f = ev.target.closest('[data-forever]');
+        if (f && await confirmBox('Delete forever?', 'This note will be permanently removed. This can’t be undone.', 'Delete forever')) { await deleteForever(f.dataset.forever); f.closest('.trash-item').remove(); return; }
+        if (ev.target.id === 'tEmpty' && await confirmBox('Empty Recently deleted?', `Permanently remove ${items.length} note${items.length > 1 ? 's' : ''}? This can’t be undone.`, 'Empty trash')) {
+          for (const e of items) if (S.index.get(e.id)?.deletedAt) await deleteForever(e.id);
+          close(); toast('Trash emptied');
+        }
+      });
+    }});
+}
+
+/* ============================== Editor ============================== */
+const ed = $('#ed'), edTitle = $('#edTitle'), paper = $('#paper'), edView = $('#editorView');
+const ED = {note: null, isNew: false, dirty: false, timer: null, saving: Promise.resolve(), urls: new Map(), observed: new WeakSet(), from: null};
+document.execCommand('defaultParagraphSeparator', false, 'p');
+ED.io = new IntersectionObserver(list => list.forEach(en => { if (en.isIntersecting) { ED.io.unobserve(en.target); loadPhoto(en.target); } }), {root: edView, rootMargin: '400px 0px'});
+
+async function openNote(id) {
+  const note = await DB.get('notes', id);
+  if (!note) { toast('Could not find that note', 'warn'); return; }
+  showEditor(note, false);
+}
+function newNote(folderId) {
+  const now = Date.now();
+  showEditor({id: uid(), folderId, title: '', content: '', color: nextColor(), pinned: false, created: now, updated: now, changedAt: 0, tags: [], attachments: []}, true);
+}
+function showEditor(note, isNew) {
+  closeMenu();
+  ED.note = note; ED.isNew = isNew; ED.dirty = false; ED.from = S.query ? 'search' : 'folder';
+  edTitle.value = note.title || '';
+  ed.innerHTML = sanitize(note.content) || '<p><br></p>';
+  hydrate();
+  $('#edDate').textContent = dfLong.format(new Date(note.created));
+  $('#edBack').textContent = '← ' + (folderById(note.folderId)?.name || 'Back');
+  paper.style.setProperty('--cc', note.color);
+  const e = S.index.get(note.id);
+  setStatus(isNew ? 'New page' : e?.dirty ? (S.connected ? 'Waiting to save to folder…' : statusFor('local')[0]) : statusFor(S.connected ? 'disk' : 'local')[0], e?.dirty && !S.connected && S.mode === 'fs' ? 'warn' : '');
+  paper.classList.remove('closing'); paper.style.animation = 'none'; void paper.offsetWidth; paper.style.animation = '';
+  edView.classList.remove('hidden'); edView.scrollTop = 0; document.body.style.overflow = 'hidden';
+  updatePh();
+  setTimeout(() => { if (isNew) edTitle.focus(); else placeCaret(ed, true); }, 80);
+}
+function statusFor(r) {
+  if (r === 'disk') return ['Saved to folder ✓', 'ok'];
+  if (r === 'error') return ['Saved locally – will retry writing to folder…', 'warn'];
+  return S.mode === 'fs' && S.fsSupported ? ['Saved locally – folder not connected', 'warn'] : ['Saved in browser ✓', 'ok'];
+}
+function setStatus(text, cls = '') { const s = $('#edStatus'); s.textContent = text; s.className = 'ed-status ' + cls; }
+function serialize() {
+  const c = ed.cloneNode(true);
+  c.querySelectorAll('.dd').forEach(d => { d.textContent = `${d.dataset.label}: ${d.dataset.value}`; });
+  c.querySelectorAll('figure.photo').forEach(f => { f.removeAttribute('style'); f.querySelectorAll('.att-ph').forEach(x => x.remove()); const img = f.querySelector('img'); if (img) { img.removeAttribute('src'); img.removeAttribute('style'); } });
+  const html = c.innerHTML.trim();
+  return /^(<p>(<br>)?<\/p>|<br>)?$/.test(html) ? '' : html;
+}
+function markDirty() {
+  if (!ED.note) return;
+  ED.dirty = true; setStatus('Editing…');
+  clearTimeout(ED.timer); ED.timer = setTimeout(doSave, 800);
+}
+async function doSave() {
+  clearTimeout(ED.timer); ED.timer = null;
+  const n = ED.note;
+  if (!n || !ED.dirty) return ED.saving;
+  ED.dirty = false;
+  n.title = edTitle.value.trim(); n.content = serialize(); n.updated = Date.now();
+  n.attachments = [...new Set([...n.content.matchAll(/data-att="([^"]+)"/g)].map(m => m[1]))];
+  if (ED.isNew && !n.title && !htmlHasContent(n.content)) { setStatus('New page'); return ED.saving; }
+  ED.isNew = false; setStatus('Saving…');
+  const copy = {...n};
+  ED.saving = ED.saving.then(() => saveNote(copy)).then(r => { if (ED.note === n && !ED.dirty) { const [t, c] = statusFor(r); setStatus(t, c); } return r; })
+    .catch(err => { console.error(err); setStatus('⚠ Could not save – retrying…', 'warn'); if (ED.note === n) { ED.dirty = true; ED.timer = setTimeout(doSave, 3000); } });
+  return ED.saving;
+}
+async function ensureSaved() { if (!S.index.has(ED.note.id)) { ED.isNew = false; ED.dirty = true; } await doSave(); await ED.saving; }
+async function closeEditor(saveAnim) {
+  if (!ED.note) return;
+  hideSlash(); closeMenu();
+  await doSave(); await ED.saving;
+  const n = ED.note, savedId = S.index.has(n.id) ? n.id : null;
+  if (saveAnim) { paper.classList.add('closing'); await sleep(430); }
+  edView.classList.add('hidden'); document.body.style.overflow = '';
+  ED.urls.forEach(u => URL.revokeObjectURL(u)); ED.urls.clear(); ED.io.disconnect(); ED.observed = new WeakSet();
+  ED.note = null; ed.innerHTML = '';
+  if (ED.from !== 'search') { S.query = ''; $('#q').value = ''; S.view = {name: 'folder', id: n.folderId}; }
+  render();
+  if (savedId) { const c = $(`.card[data-nid="${savedId}"]`); if (c) { if (saveAnim) c.classList.add('just-saved'); c.scrollIntoView({block: 'nearest'}); } }
+}
+$('#edBack').onclick = () => closeEditor(false);
+$('#edSave').onclick = async () => { if (ED.note && !S.index.has(ED.note.id) && (edTitle.value.trim() || htmlHasContent(serialize()))) { ED.isNew = false; ED.dirty = true; } await closeEditor(true); };
+$('#edColor').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); showMenu(r.left - 200, r.top, [{label: 'Card color', swatches: PALETTE.map((c, i) => [c, PALETTE_NAMES[i], c === ED.note.color]), onPick: async c => { await ensureSaved(); setColor(ED.note.id, c); }}]); };
+$('#edMore').onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect(), n = ED.note;
+  showMenu(r.right - 220, r.bottom + 4, [
+    {icon: '📌', label: n.pinned ? 'Unpin' : 'Pin to top', action: async () => { await ensureSaved(); await patchNote(n.id, {pinned: !n.pinned, changedAt: Date.now()}); toast(n.pinned ? 'Pinned 📌' : 'Unpinned'); }},
+    {icon: '📂', label: 'Move to another folder…', action: async () => { await ensureSaved(); const v = await moveDialog(n.id); if (v) $('#edBack').textContent = '← ' + folderById(v).name; }},
+    {icon: '⬇️', label: 'Export as Markdown', action: async () => { await ensureSaved(); exportMarkdown(n.id); }},
+    {label: 'Card color', swatches: PALETTE.map((c, i) => [c, PALETTE_NAMES[i], c === n.color]), onPick: async c => { await ensureSaved(); setColor(n.id, c); }},
+    '-',
+    {icon: '🗑', label: 'Delete note', danger: true, action: async () => {
+      if (!S.index.has(n.id)) { ED.dirty = false; ED.isNew = true; return closeEditor(false); }
+      await doSave(); await ED.saving;
+      if (await confirmDeleteNote(n.id)) { ED.dirty = false; clearTimeout(ED.timer); ED.isNew = true; await closeEditor(false); }
+    }},
+  ]);
+};
+
+/* selection helpers */
+function selNode() { const s = getSelection(); if (!s.rangeCount) return null; const n = s.getRangeAt(0).startContainer; return n.nodeType === 3 ? n.parentElement : n; }
+function closestInEd(q) { const n = selNode(); if (!n || !ed.contains(n)) return null; const r = n.closest(q); return r && ed.contains(r) ? r : null; }
+function placeCaret(el, end) { ed.focus(); const r = document.createRange(); r.selectNodeContents(el); r.collapse(!end); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function saveRange() { const s = getSelection(); return s.rangeCount && ed.contains(s.anchorNode) ? s.getRangeAt(0).cloneRange() : null; }
+function restoreRange(r) { ed.focus(); if (r) { const s = getSelection(); s.removeAllRanges(); s.addRange(r); } else placeCaret(ed, true); }
+function ensureSel() { const s = getSelection(); if (!s.rangeCount || !ed.contains(s.anchorNode)) placeCaret(ed, true); }
+function exec(cmd, val = null) { ed.focus(); return document.execCommand(cmd, false, val); }
+const unwrap = el => el.replaceWith(...el.childNodes);
+function updatePh() { ed.classList.toggle('ph', !ed.textContent.trim() && !ed.querySelector('figure,hr,li,.toggle,.dd,a.file-att')); }
+function fixLists() {
+  ed.querySelectorAll('ul.todo ul:not(.todo)').forEach(u => u.classList.add('todo'));
+  ed.querySelectorAll('ul.todo > li:not([data-checked])').forEach(li => li.dataset.checked = 'false');
+}
+
+/* toolbar + commands */
+$('#toolbar').addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });
+$('#toolbar').addEventListener('click', e => { const b = e.target.closest('[data-cmd]'); if (b) run(b.dataset.cmd); });
+function run(cmd) {
+  if (cmd === 'undo' || cmd === 'redo') { ed.focus(); document.execCommand(cmd); markDirty(); return; }
+  ensureSel();
+  const simple = {bold: 'bold', italic: 'italic', underline: 'underline', strike: 'strikeThrough', ul: 'insertUnorderedList', ol: 'insertOrderedList'};
+  if (simple[cmd]) exec(simple[cmd]);
+  else switch (cmd) {
+    case 'h1': block('H1'); break;
+    case 'h2': block('H2'); break;
+    case 'p': exec('formatBlock', 'P'); break;
+    case 'quote': block('BLOCKQUOTE'); break;
+    case 'todo': makeTodo(); break;
+    case 'toggle': insertToggle(); break;
+    case 'divider': exec('insertHTML', '<hr><p><br></p>'); break;
+    case 'code': inlineCode(); break;
+    case 'hl-y': case 'hl-g': case 'hl-p': highlight(cmd.slice(3)); break;
+    case 'dropdown': insertDropdown(); return;
+    case 'link': insertLink(); return;
+    case 'image': insertImage(); return;
+    case 'file': attachFile(); return;
+  }
+  fixLists(); updatePh(); markDirty(); updateToolbar();
+}
+function block(tag) { const cur = closestInEd('h1,h2,blockquote'); exec('formatBlock', cur && cur.tagName === tag ? 'P' : tag); }
+function makeTodo() {
+  const ul = closestInEd('ul');
+  if (ul && ul.classList.contains('todo')) { exec('insertUnorderedList'); return; }
+  if (!ul) exec('insertUnorderedList');
+  const u = closestInEd('ul'); if (u) { u.classList.add('todo'); u.querySelectorAll(':scope > li').forEach(li => { if (!li.dataset.checked) li.dataset.checked = 'false'; }); }
+}
+function highlight(c) {
+  const s = getSelection(); if (!s.rangeCount) return;
+  const m = closestInEd('mark');
+  if (s.isCollapsed) { if (m) unwrap(m); else toast('Select some text first, then pick a highlighter 🖍'); return; }
+  if (m && m.contains(s.getRangeAt(0).endContainer)) { if (m.classList.contains('hl-' + c)) unwrap(m); else m.className = 'hl-' + c; return; }
+  const div = document.createElement('div'); div.append(s.getRangeAt(0).cloneContents());
+  div.querySelectorAll('mark').forEach(unwrap);
+  if (div.querySelector('p,div,li,h1,h2,ul,ol,blockquote,figure')) { exec('styleWithCSS', true); exec('hiliteColor', {y: '#fff08a', g: '#bff0bf', p: '#ffd0e6'}[c]); exec('styleWithCSS', false); return; }
+  exec('insertHTML', `<mark class="hl-${c}">${div.innerHTML}</mark>`);
+}
+function inlineCode() {
+  const c = closestInEd('code'); if (c) { unwrap(c); return; }
+  exec('insertHTML', `<code>${esc(getSelection().toString() || 'code')}</code>​`);
+}
+function insertToggle() {
+  const li = closestInEd('li'); if (li) { exec(li.parentElement.tagName === 'OL' ? 'insertOrderedList' : 'insertUnorderedList'); } // leave the list first
+  exec('insertHTML', '<div class="toggle" data-open="1" data-new="1"><div class="tg-head"><span class="tg-arrow" contenteditable="false"></span><span class="tg-title">Toggle title</span></div><div class="tg-body"><p>Hidden details go here…</p></div></div><p><br></p>');
+  hydrate();
+  const tg = ed.querySelector('.toggle[data-new]');
+  if (tg) { tg.removeAttribute('data-new'); const r = document.createRange(); r.selectNodeContents(tg.querySelector('.tg-title')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+}
+async function dropdownDialog(init) {
+  let li, oi;
+  const v = await modal(`<h3>Dropdown selector</h3><label>Label</label><input type="text" id="ddL" value="${esc(init.label)}" placeholder="e.g. Status">
+    <label>Options (one per line)</label><textarea id="ddO" rows="5">${esc(init.options.join('\n'))}</textarea>
+    <div class="actions"><button class="btn" data-v="null">Cancel</button><button class="btn primary" data-v="ok">Save</button></div>`,
+    {onOpen: m => { li = m.querySelector('#ddL'); oi = m.querySelector('#ddO'); li.focus(); li.select(); }});
+  if (v !== 'ok') return null;
+  const options = oi.value.split(/\n|,/).map(x => x.replace(/\|/g, '/').trim()).filter(Boolean);
+  return {label: li.value.trim() || 'Status', options: options.length ? options : ['To do', 'In progress', 'Done']};
+}
+async function insertDropdown() {
+  const range = saveRange();
+  const r = await dropdownDialog({label: 'Status', options: ['To do', 'In progress', 'Done']});
+  restoreRange(range); if (!r) return;
+  exec('insertHTML', `<span class="dd" contenteditable="false" data-label="${esc(r.label)}" data-options="${esc(r.options.join('|'))}" data-value="${esc(r.options[0])}">${esc(r.label)}: ${esc(r.options[0])}</span>&nbsp;`);
+  hydrate(); updatePh(); markDirty();
+}
+async function editDropdown(dd) {
+  const r = await dropdownDialog({label: dd.dataset.label || 'Status', options: (dd.dataset.options || '').split('|').filter(Boolean)}); if (!r) return;
+  dd.dataset.label = r.label; dd.dataset.options = r.options.join('|');
+  if (!r.options.includes(dd.dataset.value)) dd.dataset.value = r.options[0];
+  hydrateDD(dd); markDirty();
+}
+const ddState = v => /done|complete|finished|closed|yes/i.test(v) ? 'done' : /progress|doing|started|review|wip/i.test(v) ? 'progress' : 'todo';
+function hydrateDD(dd) {
+  const opts = (dd.dataset.options || '').split('|').filter(Boolean);
+  if (!opts.includes(dd.dataset.value)) dd.dataset.value = opts[0] || '';
+  dd.setAttribute('contenteditable', 'false'); dd.dataset.state = ddState(dd.dataset.value);
+  dd.innerHTML = `<span class="dd-l">${esc(dd.dataset.label || '')}:</span><select>${opts.map(o => `<option ${o === dd.dataset.value ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select><button type="button" class="dd-edit" title="Edit options">✎</button>`;
+  dd.querySelector('select').onchange = ev => { dd.dataset.value = ev.target.value; dd.dataset.state = ddState(ev.target.value); markDirty(); };
+}
+async function insertLink() {
+  const range = saveRange(), existing = closestInEd('a:not(.file-att)');
+  const url = await askText(existing ? 'Edit link' : 'Add link', existing?.getAttribute('href') || 'https://', {label: 'Web address (leave empty to remove)', ok: 'Save link'});
+  restoreRange(range); if (url === null) return;
+  const href = /^(https?:|mailto:|tel:|file:)/i.test(url) ? url : 'https://' + url;
+  if (existing) { if (!url) unwrap(existing); else existing.setAttribute('href', href); markDirty(); return; }
+  if (!url) return;
+  if (!range || range.collapsed) exec('insertHTML', `<a href="${esc(href)}">${esc(url)}</a>&nbsp;`); else exec('createLink', href);
+  markDirty();
+}
+function canAttach() {
+  if (!S.fsSupported || S.mode === 'cache' && !S.storedHandle) { toast('Images and files are saved into your notes folder (never inside the browser). Choose a notes folder in Chrome or Edge first.', 'warn', 5000); return false; }
+  if (!S.connected) { toast('Reconnect your notes folder to add images — they’re saved as files there.', 'warn', 5000); return false; }
+  return true;
+}
+async function saveAttachment(file) {
+  const folder = folderById(ED.note.folderId);
+  const name = `${uid()}-${(file.name || 'image.png').replace(/[^\w.\-]+/g, '_').slice(-60)}`;
+  await diskOp(async () => writeFile(await attDir(folder.dir), name, file));
+  return name;
+}
+async function insertImage(file) {
+  if (!canAttach()) return;
+  const range = saveRange();
+  file = file || await pickFile('image/*'); if (!file) return;
+  let name; try { name = await saveAttachment(file); } catch (e) { onDiskError(e); toast('Couldn’t save the image into your folder.', 'warn'); return; }
+  restoreRange(range);
+  exec('insertHTML', `<figure class="photo" contenteditable="false" data-att="${esc(name)}"><img alt="${esc(file.name || 'image')}"></figure><p><br></p>`);
+  hydrate(); updatePh(); markDirty();
+}
+async function attachFile() {
+  if (!canAttach()) return;
+  const range = saveRange();
+  const file = await pickFile(''); if (!file) return;
+  let name; try { name = await saveAttachment(file); } catch (e) { onDiskError(e); toast('Couldn’t save the file into your folder.', 'warn'); return; }
+  restoreRange(range);
+  exec('insertHTML', `<a class="file-att" contenteditable="false" data-att="${esc(name)}" href="#">📎 ${esc(file.name)}</a>&nbsp;`);
+  hydrate(); updatePh(); markDirty();
+}
+async function attachmentURL(name) {
+  const folder = folderById(ED.note?.folderId); if (!folder || !S.connected) throw new Error('not connected');
+  const key = folder.dir + '/' + name; if (ED.urls.has(key)) return ED.urls.get(key);
+  let fh;
+  try { fh = await (await attDir(folder.dir, false)).getFileHandle(name); }
+  catch { fh = await (await (await dirH(TRASH, false)).getDirectoryHandle(ATT)).getFileHandle(name); }
+  const url = URL.createObjectURL(await fh.getFile()); ED.urls.set(key, url); return url;
+}
+async function openAttachment(name) {
+  try { const url = await attachmentURL(name); const a = document.createElement('a'); a.href = url; a.download = name.replace(/^[a-z0-9]+-/, ''); a.click(); }
+  catch { toast(S.connected ? 'That file is missing from the /attachments/ folder.' : 'Reconnect your notes folder to open attachments.', 'warn'); }
+}
+async function loadPhoto(fig) {
+  const img = fig.querySelector('img') || fig.appendChild(document.createElement('img'));
+  fig.querySelector('.att-ph')?.remove();
+  const ph = msg => { img.style.display = 'none'; const d = document.createElement('div'); d.className = 'att-ph'; d.textContent = '🖼 ' + msg; fig.append(d); snapFig(fig); };
+  if (!S.connected) return ph(S.fsSupported ? 'Reconnect your notes folder to see this image' : 'This image is stored in the notes folder');
+  try { img.onload = () => snapFig(fig); img.style.display = ''; img.src = await attachmentURL(fig.dataset.att); }
+  catch { ph('Image file not found in /attachments/'); }
+}
+function snapFig(fig) { fig.style.marginBottom = '0px'; const h = fig.offsetHeight; fig.style.marginBottom = (Math.ceil(h / LH) * LH - h) + 'px'; }
+function reloadPhotos() { ED.io.disconnect(); ED.observed = new WeakSet(); hydrate(); }
+function hydrate() {
+  ed.querySelectorAll('.tg-arrow,a.file-att').forEach(a => a.setAttribute('contenteditable', 'false'));
+  ed.querySelectorAll('.dd').forEach(dd => { if (!dd.querySelector('select')) hydrateDD(dd); });
+  ed.querySelectorAll('figure.photo').forEach(f => { f.setAttribute('contenteditable', 'false'); if (!ED.observed.has(f)) { ED.observed.add(f); ED.io.observe(f); } });
+}
+
+/* editor events */
+edTitle.addEventListener('input', markDirty);
+edTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); placeCaret(ed.firstElementChild || ed, false); } });
+ed.addEventListener('input', e => {
+  updatePh();
+  if (S.slash) updateSlash(); else if (e.inputType === 'insertText' && e.data === '/') openSlash();
+  markDirty();
+});
+ed.addEventListener('keydown', e => {
+  if (S.slash && slashKey(e)) return;
+  const mod = e.metaKey || e.ctrlKey;
+  if (mod && !e.altKey) {
+    const k = e.key.toLowerCase();
+    if (k === 'b' || k === 'i' || k === 'u') { e.preventDefault(); run({b: 'bold', i: 'italic', u: 'underline'}[k]); return; }
+    if (k === 'k') { e.preventDefault(); run('link'); return; }
+  }
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    if (closestInEd('li')) { exec(e.shiftKey ? 'outdent' : 'indent'); fixLists(); } else if (!e.shiftKey) exec('insertText', '    ');
+    markDirty(); return;
+  }
+  if (e.key === 'Enter' && !e.shiftKey) {
+    const t = closestInEd('.tg-title');
+    if (t) { e.preventDefault(); const tg = t.closest('.toggle'); tg.dataset.open = '1'; const body = tg.querySelector('.tg-body'); let p = body.firstElementChild; if (!p) { p = document.createElement('p'); p.innerHTML = '<br>'; body.append(p); } placeCaret(p, false); return; }
+    const li = closestInEd('ul.todo > li');
+    if (li) setTimeout(() => { const cur = closestInEd('li'); if (cur && cur !== li) cur.dataset.checked = 'false'; fixLists(); }, 0);
+  }
+});
+ed.addEventListener('click', e => {
+  const li = e.target.closest('ul.todo > li');
+  if (li && e.target === li && e.offsetX < 26) { li.dataset.checked = li.dataset.checked === 'true' ? 'false' : 'true'; markDirty(); return; }
+  if (e.target.closest('.tg-arrow')) { const tg = e.target.closest('.toggle'); tg.dataset.open = tg.dataset.open === '1' ? '0' : '1'; markDirty(); return; }
+  if (e.target.closest('.dd-edit')) { e.preventDefault(); editDropdown(e.target.closest('.dd')); return; }
+  const fa = e.target.closest('a.file-att'); if (fa) { e.preventDefault(); openAttachment(fa.dataset.att); return; }
+  const a = e.target.closest('a[href]'); if (a && (e.metaKey || e.ctrlKey)) { e.preventDefault(); window.open(a.href, '_blank', 'noopener'); }
+});
+ed.addEventListener('mouseover', e => { const a = e.target.closest('a[href]:not(.file-att)'); if (a) a.title = `${a.href}\n(${navigator.platform.includes('Mac') ? 'Cmd' : 'Ctrl'}+click to open)`; });
+ed.addEventListener('paste', e => {
+  const items = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/'));
+  if (items.length) { e.preventDefault(); insertImage(items[0]); return; }
+  const html = e.clipboardData.getData('text/html'), txt = e.clipboardData.getData('text/plain');
+  e.preventDefault();
+  if (html) exec('insertHTML', sanitize(html, true)); else exec('insertText', txt);
+});
+ed.addEventListener('drop', e => { const f = [...(e.dataTransfer?.files || [])].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); insertImage(f); } });
+ed.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== ed) hideSlash(); }, 150));
+edView.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (ED.note && !S.index.has(ED.note.id)) { ED.isNew = false; ED.dirty = true; } ED.dirty = ED.dirty || !!ED.timer; doSave(); if (!ED.dirty) setStatus(statusFor(S.connected ? 'disk' : 'local')[0], statusFor(S.connected ? 'disk' : 'local')[1]); } });
+edView.addEventListener('scroll', hideSlash, {passive: true});
+document.addEventListener('selectionchange', () => { if (ED.note) updateToolbar(); });
+function updateToolbar() {
+  const tb = $('#toolbar');
+  const st = c => { try { return document.queryCommandState(c); } catch { return false; } };
+  const set = (k, on) => tb.querySelector(`[data-cmd="${k}"]`)?.classList.toggle('on', !!on);
+  if (!ed.contains(getSelection().anchorNode)) return;
+  set('bold', st('bold')); set('italic', st('italic')); set('underline', st('underline')); set('strike', st('strikeThrough'));
+  set('h1', closestInEd('h1')); set('h2', closestInEd('h2')); set('quote', closestInEd('blockquote'));
+  set('todo', closestInEd('ul.todo')); set('ul', closestInEd('ul:not(.todo)')); set('ol', closestInEd('ol'));
+}
+
+/* "/" slash command menu */
+const SLASH = [
+  {k: 'h1', ic: 'H1', t: 'Heading 1', kw: 'title big header'}, {k: 'h2', ic: 'H2', t: 'Heading 2', kw: 'subtitle header'},
+  {k: 'p', ic: '¶', t: 'Plain text', kw: 'paragraph normal'},
+  {k: 'ul', ic: '•', t: 'Bullet list', kw: 'unordered list'}, {k: 'ol', ic: '1.', t: 'Numbered list', kw: 'ordered list'},
+  {k: 'todo', ic: '☑', t: 'To-do list', kw: 'checkbox check task'}, {k: 'toggle', ic: '▸', t: 'Toggle block', kw: 'collapse dropdown section details'},
+  {k: 'dropdown', ic: '▾', t: 'Dropdown selector', kw: 'select status option'},
+  {k: 'quote', ic: '❝', t: 'Quote', kw: 'blockquote'}, {k: 'divider', ic: '―', t: 'Divider', kw: 'line hr separator'},
+  {k: 'code', ic: '&lt;/&gt;', t: 'Inline code', kw: 'monospace'}, {k: 'link', ic: '🔗', t: 'Link', kw: 'url'},
+  {k: 'image', ic: '🖼', t: 'Image', kw: 'photo picture'}, {k: 'file', ic: '📎', t: 'Attach file', kw: 'attachment'},
+  {k: 'hl-y', ic: '🖍', t: 'Highlight yellow', kw: 'marker'}, {k: 'hl-g', ic: '🖍', t: 'Highlight green', kw: 'marker'}, {k: 'hl-p', ic: '🖍', t: 'Highlight pink', kw: 'marker'},
+  {k: 'bold', ic: 'B', t: 'Bold', kw: 'strong'}, {k: 'strike', ic: 'S', t: 'Strikethrough', kw: 'cross'},
+];
+S.slash = null;
+function openSlash() {
+  const s = getSelection(); if (!s.rangeCount) return;
+  const r = s.getRangeAt(0), node = r.startContainer, off = r.startOffset;
+  if (node.nodeType !== 3 || node.data[off - 1] !== '/') return;
+  if (off > 1 && !/[\s ​]/.test(node.data[off - 2])) return;
+  S.slash = {node, start: off - 1, idx: 0, items: SLASH};
+  renderSlash();
+  let rect = r.getBoundingClientRect(); if (!rect.top && !rect.left) rect = node.parentElement.getBoundingClientRect();
+  const el = $('#slash'), h = el.offsetHeight;
+  el.style.left = Math.max(8, Math.min(rect.left, innerWidth - 270)) + 'px';
+  el.style.top = (rect.bottom + 6 + h > innerHeight - 8 ? Math.max(8, rect.top - h - 6) : rect.bottom + 6) + 'px';
+}
+function updateSlash() {
+  const sl = S.slash, s = getSelection(); if (!s.rangeCount) return hideSlash();
+  const r = s.getRangeAt(0);
+  if (r.startContainer !== sl.node || r.startOffset <= sl.start || sl.node.data[sl.start] !== '/') return hideSlash();
+  const q = sl.node.data.slice(sl.start + 1, r.startOffset).toLowerCase();
+  if (q.length > 24 || /^\s/.test(q)) return hideSlash();
+  sl.items = SLASH.filter(i => (i.t + ' ' + i.kw + ' ' + i.k).toLowerCase().includes(q.trim()));
+  if (!sl.items.length && /\s$/.test(q)) return hideSlash();
+  sl.idx = 0; renderSlash();
+}
+function renderSlash() {
+  const sl = S.slash, el = $('#slash');
+  el.innerHTML = sl.items.length ? '<div class="hd">Insert</div>' + sl.items.map((it, i) => `<div class="it ${i === sl.idx ? 'act' : ''}" data-k="${it.k}"><span class="ic">${it.ic}</span>${it.t}</div>`).join('') : '<div class="hd">No matches</div>';
+  el.classList.remove('hidden'); el.querySelector('.act')?.scrollIntoView({block: 'nearest'});
+}
+function hideSlash() { S.slash = null; $('#slash').classList.add('hidden'); }
+function slashKey(e) {
+  const sl = S.slash, n = sl.items.length;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (n) { sl.idx = (sl.idx + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; renderSlash(); } return true; }
+  if (e.key === 'Enter' || e.key === 'Tab') { if (n) { e.preventDefault(); chooseSlash(sl.items[sl.idx].k); return true; } hideSlash(); return false; }
+  if (e.key === 'Escape') { e.preventDefault(); hideSlash(); return true; }
+  return false;
+}
+function chooseSlash(k) {
+  const sl = S.slash; if (!sl) return;
+  const s = getSelection(), cur = s.rangeCount ? s.getRangeAt(0) : null;
+  const end = cur && cur.startContainer === sl.node ? cur.startOffset : Math.min(sl.start + 1, sl.node.data.length);
+  const r = document.createRange(); r.setStart(sl.node, sl.start); r.setEnd(sl.node, end);
+  ed.focus(); s.removeAllRanges(); s.addRange(r); document.execCommand('delete');
+  hideSlash(); run(k);
+}
+$('#slash').addEventListener('mousedown', e => { e.preventDefault(); const it = e.target.closest('[data-k]'); if (it) chooseSlash(it.dataset.k); });
+
+/* ============================== Markdown export ============================== */
+function htmlToMd(html) {
+  const t = document.createElement('template'); t.innerHTML = html || '';
+  const inline = n => [...n.childNodes].map(c => {
+    if (c.nodeType === 3) return c.data.replace(/ /g, ' ').replace(/​/g, '');
+    if (c.nodeType !== 1) return '';
+    const s = inline(c);
+    switch (c.tagName) {
+      case 'B': case 'STRONG': return s.trim() ? `**${s}**` : s;
+      case 'I': case 'EM': return s.trim() ? `*${s}*` : s;
+      case 'U': return `<u>${s}</u>`;
+      case 'S': case 'STRIKE': case 'DEL': return `~~${s}~~`;
+      case 'CODE': return '`' + c.textContent.replace(/​/g, '') + '`';
+      case 'MARK': return `==${s}==`;
+      case 'BR': return '  \n';
+      case 'A': return c.classList.contains('file-att') ? `[${s.trim()}](attachments/${c.dataset.att})` : `[${s}](${c.getAttribute('href')})`;
+      case 'SPAN': return c.classList.contains('dd') ? `**${c.dataset.label}:** ${c.dataset.value}` : s;
+      default: return s;
+    }
+  }).join('');
+  const out = [];
+  const list = (l, depth) => {
+    let i = 1; const todo = l.classList.contains('todo');
+    for (const li of l.children) {
+      if (li.tagName === 'UL' || li.tagName === 'OL') { list(li, depth + 1); continue; }
+      const clone = li.cloneNode(true); clone.querySelectorAll(':scope > ul, :scope > ol').forEach(x => x.remove());
+      const pre = '  '.repeat(depth) + (todo ? `- [${li.dataset.checked === 'true' ? 'x' : ' '}] ` : l.tagName === 'OL' ? `${i++}. ` : '- ');
+      out.push({li: true, s: pre + inline(clone).trim()});
+      [...li.children].filter(x => x.tagName === 'UL' || x.tagName === 'OL').forEach(x => list(x, depth + 1));
+    }
+  };
+  const blocks = n => {
+    for (const c of n.childNodes) {
+      if (c.nodeType === 3) { if (c.data.trim()) out.push({s: c.data.trim()}); continue; }
+      if (c.nodeType !== 1) continue;
+      const tag = c.tagName;
+      if (tag === 'H1') out.push({s: '# ' + inline(c).trim()});
+      else if (tag === 'H2') out.push({s: '## ' + inline(c).trim()});
+      else if (tag === 'HR') out.push({s: '---'});
+      else if (tag === 'BLOCKQUOTE') out.push({s: inline(c).trim().split('\n').map(l => '> ' + l).join('\n')});
+      else if (tag === 'UL' || tag === 'OL') list(c, 0);
+      else if (tag === 'FIGURE') out.push({s: `![${c.querySelector('img')?.alt || 'image'}](attachments/${c.dataset.att})`});
+      else if (c.classList.contains('toggle')) { out.push({s: `<details${c.dataset.open === '1' ? ' open' : ''}><summary>${inline(c.querySelector('.tg-title') || c).trim()}</summary>`}); const b = c.querySelector('.tg-body'); if (b) blocks(b); out.push({s: '</details>'}); }
+      else if (c.querySelector('p,div,h1,h2,ul,ol,blockquote,figure,hr')) blocks(c);
+      else { const s = inline(c).trim(); if (s) out.push({s}); }
+    }
+  };
+  blocks(t.content);
+  return out.map((o, i) => (i ? (o.li && out[i - 1].li ? '\n' : '\n\n') : '') + o.s).join('');
+}
+async function exportMarkdown(id) {
+  const n = await DB.get('notes', id); if (!n) return;
+  const md = `# ${n.title || 'Untitled'}\n\n_${dfLong.format(new Date(n.created))} · last edited ${fmtDate(n.updated)}_\n\n${htmlToMd(n.content)}\n`;
+  download(`${slug(n.title)}.md`, md, 'text/markdown'); toast('Markdown file downloaded ✓');
+}
+
+/* ============================== Boot ============================== */
+async function repairOrphans() {
+  const orphans = [...S.index.values()].filter(e => !e.deletedAt && !folderById(e.folderId));
+  if (!orphans.length) return;
+  const f = S.folders.find(x => x.name === 'Unsorted') || await createFolder('Unsorted', 'gray');
+  for (const e of orphans) await patchNote(e.id, {folderId: f.id, changedAt: Date.now()});
+}
+window.addEventListener('beforeunload', e => { if (ED.note && (ED.dirty || ED.timer)) { doSave(); e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { if (ED.note && (ED.dirty || ED.timer)) doSave(); }
+  else if (S.connected && !ED.note && !S.syncing && Date.now() - S.lastSync > 30000) syncWithDisk();
+});
+async function boot() {
+  try { await DB.open(); }
+  catch (e) { document.body.innerHTML = '<p style="padding:40px;font:16px sans-serif">Paper Notes can’t open browser storage (IndexedDB). Are you in a private window? Please open this file in a normal Chrome or Edge window.</p>'; return; }
+  try { navigator.storage?.persist?.().then(p => { S.persisted = p; }); } catch {}
+  const [appData, entries, handle, appDirty, skip, purgeQ, lastColor, sort, seenUns] = await Promise.all(
+    [meta.get('appData'), DB.all('index'), meta.get('dir'), meta.get('appDirty'), meta.get('skipFolder'), meta.get('purgeQ'), meta.get('lastColor'), meta.get('sort'), meta.get('seenUnsupported')]);
+  S.folders = appData?.folders || []; S.appData.updated = appData?.updated || 0; S.appDirty = !!appDirty;
+  entries.forEach(e => S.index.set(e.id, e));
+  S.purgeQ = purgeQ || []; S.lastColor = lastColor || null; S.sort = sort || 'updated';
+  await repairOrphans();
+  if (!S.fsSupported) { S.mode = 'cache'; render(); if (!seenUns) showWelcome('unsupported'); purgeOldTrash(); return; }
+  if (handle) {
+    S.storedHandle = handle; S.mode = 'fs';
+    let granted = false; try { granted = (await handle.queryPermission({mode: 'readwrite'})) === 'granted'; } catch {}
+    render();
+    if (granted) await connect(handle); else showWelcome('reconnect');
+  } else {
+    S.mode = skip ? 'cache' : 'fs'; render();
+    if (!skip) showWelcome('choose');
+  }
+  purgeOldTrash();
+}
+boot();
+</script>
+</body>
+</html>
