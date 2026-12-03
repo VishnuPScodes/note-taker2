@@ -288,6 +288,65 @@ select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:
 [data-theme="dark"] .slash{background:#2a2723;box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 0 1px #3d3730}
 [data-theme="dark"] .slash .it .ic{background:#36322c}
 [data-theme="dark"] .slash .it.act{background:#2c3a55}
+
+/* ---------- recurring reminders ---------- */
+.rem-fab{position:fixed;right:20px;bottom:20px;z-index:40;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;display:grid;place-items:center;padding:0;box-shadow:0 6px 18px -4px rgba(60,40,20,.3),0 1px 2px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}
+.rem-fab:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 10px 24px -6px rgba(60,40,20,.38)}
+.rem-count{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.rem-scrim{position:fixed;inset:0;z-index:58;background:rgba(40,32,20,.12);animation:fade .2s}
+.rem-drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(360px,100vw);background:#fffdf8;box-shadow:-18px 0 50px -12px rgba(0,0,0,.3);padding:18px 18px 24px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.rem-drawer.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.rem-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.rem-head h3{margin:0;font-size:20px;font-weight:800}
+.rem-drawer label{display:block;font-size:12.5px;font-weight:700;color:#6b6358;margin:12px 0 6px}
+.rem-drawer input[type=text],.rem-drawer input[type=number]{width:100%;border:1px solid #ddd5c7;border-radius:10px;padding:9px 12px;font:inherit;font-size:15px;outline:none;background:#fff;color:inherit}
+.rem-drawer input[type=text]:focus,.rem-drawer input[type=number]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.rem-chips{display:flex;gap:6px;flex-wrap:wrap}
+.rem-chips button{border:1px solid #ddd5c7;background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.rem-chips button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.rem-custom{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}
+.rem-custom input{width:100px!important}
+.rem-form .btn.primary{width:100%;margin-top:14px}
+.rem-perm{font-size:13px;line-height:1.5;background:#f6f2ea;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;color:#5b5348}
+.rem-perm.ok{background:#e7f6ec;color:#22763b;display:block}
+.rem-perm.warn{background:#fff4dc;color:#7a5200;display:block}
+.linkish{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;padding:0;cursor:pointer}
+.rem-list{margin-top:18px}
+.rem-list h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#8a8174}
+.rem-item{display:flex;align-items:center;gap:8px;padding:10px 6px 10px 12px;border-radius:12px;background:#f6f2ea;margin-bottom:8px}
+.rem-item.off{opacity:.55}
+.rem-main{flex:1;min-width:0}
+.rem-main b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rem-main small{font-size:12px;color:#7a7268}
+.rem-empty{font-size:13.5px;color:#8a8174;text-align:center;padding:14px}
+.rem-drawer .switch{position:relative;display:inline-block;width:36px;height:21px;flex:none;margin:0}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;border-radius:999px;background:#cfc8bc;transition:.2s;cursor:pointer}
+.switch span::after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked+span{background:#22a55a}
+.switch input:checked+span::after{transform:translateX(15px)}
+.rem-drawer .rem-sound{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-top:18px;cursor:pointer}
+.rem-note{font-size:12px;color:#8a8174;line-height:1.5;margin:10px 0 0}
+.rem-alerts{position:fixed;top:70px;right:20px;z-index:450;display:flex;flex-direction:column;gap:10px;width:min(330px,calc(100vw - 24px))}
+.rem-alert{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 8px 12px 14px;box-shadow:0 14px 40px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.05);animation:remIn .35s cubic-bezier(.2,.8,.3,1.2)}
+.rem-alert.out{opacity:0;transform:translateX(20px);transition:.25s}
+.ra-ic{font-size:24px}.ra-txt{flex:1;min-width:0}.ra-txt b{display:block;font-size:15px}.ra-txt small{color:#7a7268;font-size:12px}
+@keyframes remIn{from{opacity:0;transform:translateX(30px)}}
+@media (min-width:700px){.rem-drawer.open~.rem-alerts{right:384px}}
+@media (max-width:680px){.rem-fab{right:14px;bottom:14px;width:46px;height:46px}.rem-alerts{right:12px;top:110px}}
+[data-theme="dark"] .rem-fab{background:#2a2723;border-color:#3d3730}
+[data-theme="dark"] .rem-drawer{background:#23201c;box-shadow:-18px 0 50px -12px rgba(0,0,0,.7)}
+[data-theme="dark"] .rem-drawer label{color:#a59c8f}
+[data-theme="dark"] .rem-drawer input[type=text],[data-theme="dark"] .rem-drawer input[type=number],[data-theme="dark"] .rem-chips button{background:#1b1916;border-color:#3d3730;color:var(--ink)}
+[data-theme="dark"] .rem-chips button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .rem-perm,[data-theme="dark"] .rem-item{background:#2b2723;color:#c9c1b5}
+[data-theme="dark"] .rem-perm.ok{background:#1d3325;color:#8fd8a5}
+[data-theme="dark"] .rem-perm.warn{background:#3a2e14;color:#f2d79b}
+[data-theme="dark"] .rem-main small,[data-theme="dark"] .rem-note,[data-theme="dark"] .rem-empty,[data-theme="dark"] .rem-list h4{color:#8f8678}
+[data-theme="dark"] .switch span{background:#4a443b}
+[data-theme="dark"] .rem-scrim{background:rgba(0,0,0,.3)}
+[data-theme="dark"] .rem-alert{background:#2a2723;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 1px #3d3730}
+[data-theme="dark"] .ra-txt small{color:#a59c8f}
 </style>
 </head>
 <body>
@@ -357,6 +416,26 @@ select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:
 </div>
 <div id="slash" class="slash hidden"></div>
 <div id="welcome" class="welcome hidden"></div>
+<button id="remFab" class="rem-fab" title="Reminders" aria-label="Reminders">⏰<span class="rem-count hidden" id="remCount"></span></button>
+<div id="remScrim" class="rem-scrim hidden"></div>
+<aside id="remDrawer" class="rem-drawer" aria-hidden="true" aria-label="Reminders">
+  <div class="rem-head"><h3>⏰ Reminders</h3><button class="icon-btn" id="remClose" title="Close (Esc)">✕</button></div>
+  <div id="remPerm"></div>
+  <form id="remForm" class="rem-form" autocomplete="off">
+    <label for="remMsg">Message</label>
+    <input type="text" id="remMsg" placeholder="e.g. Drink water 💧  /  Stretch your back" maxlength="120">
+    <label>Remind me every</label>
+    <div class="rem-chips" id="remChips">
+      <button type="button" data-min="10" class="sel">10 min</button><button type="button" data-min="20">20 min</button><button type="button" data-min="30">30 min</button><button type="button" data-min="60">1 hour</button><button type="button" data-min="custom">Custom…</button>
+    </div>
+    <div id="remCustomRow" class="rem-custom hidden"><input type="number" id="remCustom" min="1" max="1440" step="1" value="45"><span>minutes</span></div>
+    <button class="btn primary" type="submit">+ Add reminder</button>
+  </form>
+  <div class="rem-list" id="remList"></div>
+  <label class="rem-sound"><input type="checkbox" id="remSound" checked> Play a soft sound</label>
+  <p class="rem-note">Reminders ring while Paper Notes is open in a browser tab — it can be minimised or in the background. Closing the tab stops them until you open it again.</p>
+</aside>
+<div class="rem-alerts" id="remAlerts"></div>
 <div class="toasts" id="toasts"></div>
 <input type="file" id="filePick" class="hidden">
 
@@ -1157,7 +1236,7 @@ async function openSettings() {
 async function exportBackup() {
   const notes = await DB.all('notes');
   const data = {app: 'paper-notes', kind: 'backup', version: 1, exportedAt: new Date().toISOString(),
-    folders: sortedFolders().map(f => ({id: f.id, name: f.name, color: f.color, order: f.order, dir: f.dir, created: f.created})), notes};
+    folders: sortedFolders().map(f => ({id: f.id, name: f.name, color: f.color, order: f.order, dir: f.dir, created: f.created})), notes, reminders: REM.list};
   download(`paper-notes-backup-${ymd(Date.now())}.json`, JSON.stringify(data, null, 1), 'application/json');
   toast('Backup downloaded ✓');
 }
@@ -1176,6 +1255,7 @@ async function importBackup() {
     const entry = buildEntry(n, e || {}); entry.dirty = true; entry.rev = (e?.rev || 0) + 1;
     await DB.saveNote(n, entry); S.index.set(n.id, entry); e ? updated++ : added++;
   }
+  if (Array.isArray(data.reminders)) importReminders(data.reminders); // restored reminders start paused
   await saveAppData(); if (S.connected) await flushDirty();
   render(); toast(`Backup restored: ${added} new, ${updated} updated notes ✓`, '', 5000);
 }
@@ -1638,6 +1718,132 @@ async function exportMarkdown(id) {
   download(`${slug(n.title)}.md`, md, 'text/markdown'); toast('Markdown file downloaded ✓');
 }
 
+/* ============================== Recurring reminders ============================== */
+const REM = {list: [], sound: true, timer: null, uiTimer: null, pick: '10', title: document.title};
+const remDrawer = $('#remDrawer');
+const fmtIv = m => m >= 60 && m % 60 === 0 ? (m === 60 ? '1 hour' : `${m / 60} hours`) : `${m} min`;
+let audioCtx = null;
+function primeAudio() { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch {} }
+document.addEventListener('pointerdown', () => { if (!audioCtx && REM.list.some(r => r.enabled)) primeAudio(); }, true);
+function chime() {
+  if (!REM.sound || !audioCtx || audioCtx.state !== 'running') return;
+  const t = audioCtx.currentTime;
+  [784, 1175].forEach((f, i) => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain(), st = t + i * .18;
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, st); g.gain.exponentialRampToValueAtTime(.16, st + .02); g.gain.exponentialRampToValueAtTime(.0001, st + .6);
+    o.connect(g).connect(audioCtx.destination); o.start(st); o.stop(st + .65);
+  });
+}
+async function initReminders() {
+  const [list, sound] = await Promise.all([meta.get('reminders'), meta.get('remSound')]);
+  REM.list = Array.isArray(list) ? list : []; REM.sound = sound !== false; $('#remSound').checked = REM.sound;
+  const now = Date.now();
+  for (const r of REM.list) if (r.enabled && r.nextAt <= now) { const iv = r.minutes * 60000; r.nextAt = now + iv - ((now - r.nextAt) % iv); } // app was closed: keep the rhythm, don't fire a burst
+  remSchedule(); remBadge();
+}
+function saveReminders() { meta.set('reminders', REM.list).catch(console.warn); remBadge(); }
+function remBadge() { const n = REM.list.filter(r => r.enabled).length, c = $('#remCount'); c.textContent = n; c.classList.toggle('hidden', !n); $('#remFab').title = n ? `Reminders (${n} active)` : 'Reminders'; }
+function remSchedule() {
+  clearTimeout(REM.timer);
+  const next = Math.min(...REM.list.filter(r => r.enabled).map(r => r.nextAt));
+  if (isFinite(next)) REM.timer = setTimeout(remTick, Math.max(250, Math.min(next - Date.now() + 50, 30000)));
+}
+function remTick() {
+  const now = Date.now(); let fired = false;
+  for (const r of REM.list) {
+    if (!r.enabled || now < r.nextAt) continue;
+    fireReminder(r); fired = true;
+    const iv = r.minutes * 60000; r.lastAt = now; r.count = (r.count || 0) + 1;
+    r.nextAt += iv; if (r.nextAt <= now) r.nextAt = now + iv; // after sleep: ring once, then carry on
+  }
+  if (fired) { saveReminders(); if (remDrawer.classList.contains('open')) renderReminders(); }
+  remSchedule();
+}
+function fireReminder(r) {
+  let sys = false;
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try { const n = new Notification('⏰ ' + r.message, {body: `Every ${fmtIv(r.minutes)} · Paper Notes`, tag: 'pn-rem-' + r.id, renotify: true}); n.onclick = () => { window.focus(); n.close(); }; sys = true; }
+    catch (e) { console.warn('Notification failed', e); }
+  }
+  if (document.visibilityState === 'visible' || !sys) remAlert(r);
+  if (document.visibilityState !== 'visible' && !sys) document.title = '⏰ ' + r.message;
+  chime();
+}
+function remAlert(r) {
+  const el = document.createElement('div'); el.className = 'rem-alert'; el.setAttribute('role', 'alert');
+  el.innerHTML = `<span class="ra-ic">⏰</span><div class="ra-txt"><b>${esc(r.message)}</b><small>${dfTime.format(new Date())} · every ${fmtIv(r.minutes)}</small></div><button class="icon-btn" title="Dismiss">✕</button>`;
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 260); };
+  el.querySelector('button').onclick = close; $('#remAlerts').append(el); setTimeout(close, 20000);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { document.title = REM.title; remTick(); } });
+window.addEventListener('focus', remTick);
+
+function renderRemPerm() {
+  const el = $('#remPerm');
+  if (!('Notification' in window)) { el.innerHTML = '<div class="rem-perm">This browser can’t show desktop notifications — reminders will pop up inside the app with a sound.</div>'; return; }
+  const p = Notification.permission;
+  el.innerHTML = p === 'granted' ? '<div class="rem-perm ok">✓ Desktop notifications are on · <button class="linkish" id="remTest">Send a test</button></div>'
+    : p === 'denied' ? '<div class="rem-perm warn">Notifications are blocked for this site. Click the 🔒 icon left of the address bar → <b>Notifications → Allow</b>, then reload. Until then reminders pop up inside the app.</div>'
+    : '<div class="rem-perm"><span>Allow notifications so reminders pop up even when this tab is in the background.</span><button class="btn primary" id="remAllow">🔔 Allow notifications</button></div>';
+  $('#remAllow')?.addEventListener('click', askNotify);
+  $('#remTest')?.addEventListener('click', () => { primeAudio(); fireReminder({id: 'test', message: 'Test reminder — it works!', minutes: 10}); });
+}
+async function askNotify() { primeAudio(); try { await Notification.requestPermission(); } catch {} renderRemPerm(); }
+function renderReminders() {
+  const el = $('#remList');
+  if (!REM.list.length) { el.innerHTML = '<div class="rem-empty">No reminders yet — add one above.</div>'; return; }
+  const now = Date.now();
+  el.innerHTML = '<h4>Your reminders</h4>' + REM.list.map(r => {
+    const mins = Math.max(0, Math.round((r.nextAt - now) / 60000));
+    const when = r.enabled ? `next at ${dfTime.format(new Date(r.nextAt))} (${mins < 1 ? 'in under a minute' : 'in ' + mins + ' min'})` : 'paused';
+    return `<div class="rem-item ${r.enabled ? '' : 'off'}"><div class="rem-main"><b title="${esc(r.message)}">${esc(r.message)}</b><small>Every ${fmtIv(r.minutes)} · ${when}</small></div>
+      <label class="switch" title="${r.enabled ? 'Pause' : 'Resume'}"><input type="checkbox" data-rtoggle="${r.id}" ${r.enabled ? 'checked' : ''}><span></span></label>
+      <button class="icon-btn" data-rdel="${r.id}" title="Delete reminder">✕</button></div>`;
+  }).join('');
+}
+function openReminders() {
+  remDrawer.classList.add('open'); remDrawer.setAttribute('aria-hidden', 'false'); $('#remScrim').classList.remove('hidden');
+  renderRemPerm(); renderReminders(); clearInterval(REM.uiTimer); REM.uiTimer = setInterval(renderReminders, 15000);
+  setTimeout(() => $('#remMsg').focus(), 280);
+}
+function closeReminders() { remDrawer.classList.remove('open'); remDrawer.setAttribute('aria-hidden', 'true'); $('#remScrim').classList.add('hidden'); clearInterval(REM.uiTimer); }
+$('#remFab').onclick = () => remDrawer.classList.contains('open') ? closeReminders() : openReminders();
+$('#remClose').onclick = closeReminders; $('#remScrim').onclick = closeReminders;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && remDrawer.classList.contains('open') && !MODALS.length) closeReminders(); });
+$('#remChips').onclick = e => {
+  const b = e.target.closest('[data-min]'); if (!b) return;
+  REM.pick = b.dataset.min; $$('#remChips [data-min]').forEach(x => x.classList.toggle('sel', x === b));
+  $('#remCustomRow').classList.toggle('hidden', REM.pick !== 'custom'); if (REM.pick === 'custom') $('#remCustom').select();
+};
+$('#remForm').onsubmit = e => {
+  e.preventDefault(); primeAudio();
+  const msg = $('#remMsg').value.trim(); if (!msg) { $('#remMsg').focus(); toast('Write a message for the reminder'); return; }
+  const minutes = REM.pick === 'custom' ? Math.round(Number($('#remCustom').value)) : Number(REM.pick);
+  if (!(minutes >= 1 && minutes <= 1440)) { toast('Custom time must be between 1 and 1440 minutes', 'warn'); $('#remCustom').focus(); return; }
+  const now = Date.now();
+  REM.list.push({id: uid(), message: msg, minutes, enabled: true, created: now, nextAt: now + minutes * 60000, count: 0});
+  saveReminders(); remSchedule(); renderReminders(); $('#remMsg').value = '';
+  toast(`Reminder set — every ${fmtIv(minutes)} ⏰`);
+  if ('Notification' in window && Notification.permission === 'default') askNotify();
+};
+$('#remList').addEventListener('change', e => {
+  const id = e.target.dataset.rtoggle; if (!id) return;
+  const r = REM.list.find(x => x.id === id); if (!r) return;
+  r.enabled = e.target.checked; if (r.enabled) { r.nextAt = Date.now() + r.minutes * 60000; primeAudio(); }
+  saveReminders(); remSchedule(); renderReminders();
+});
+$('#remList').addEventListener('click', e => {
+  const b = e.target.closest('[data-rdel]'); if (!b) return;
+  REM.list = REM.list.filter(x => x.id !== b.dataset.rdel); saveReminders(); remSchedule(); renderReminders();
+});
+$('#remSound').onchange = e => { REM.sound = e.target.checked; meta.set('remSound', REM.sound); if (REM.sound) { primeAudio(); chime(); } };
+function importReminders(arr) {
+  for (const r of arr) if (r && r.id && r.message && !REM.list.some(x => x.id === r.id))
+    REM.list.push({id: String(r.id), message: String(r.message).slice(0, 120), minutes: Math.max(1, Math.min(1440, Math.round(Number(r.minutes)) || 10)), enabled: false, created: r.created || Date.now(), nextAt: 0, count: 0});
+  saveReminders();
+}
+
 /* ============================== Boot ============================== */
 async function repairOrphans() {
   const orphans = [...S.index.values()].filter(e => !e.deletedAt && !folderById(e.folderId));
@@ -1660,6 +1866,7 @@ async function boot() {
   entries.forEach(e => S.index.set(e.id, e));
   S.purgeQ = purgeQ || []; S.lastColor = lastColor || null; S.sort = sort || 'updated';
   await repairOrphans();
+  await initReminders();
   if (!S.fsSupported) { S.mode = 'cache'; render(); if (!seenUns) showWelcome('unsupported'); purgeOldTrash(); return; }
   if (handle) {
     S.storedHandle = handle; S.mode = 'fs';
