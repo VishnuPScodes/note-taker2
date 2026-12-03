@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>(function(){var t='system';try{t=localStorage.getItem('pn-theme')||'system'}catch(e){}var d=t==='dark'||(t==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')})();</script>
+<script>(function(){var t='system',m='';try{t=localStorage.getItem('pn-theme')||'system';m=localStorage.getItem('pn-mono')||''}catch(e){}var d=t==='dark'||(t==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;r.setAttribute('data-theme',m==='1'?'mono':d?'dark':'light');r.setAttribute('data-ink',d?'dark':'light');if(m==='1'){var l=document.createElement('link');l.id='monoFonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap';document.head.appendChild(l)}})();</script>
 <title>Paper Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -490,17 +490,288 @@ button.tag:hover{transform:translateY(-1px)}
 [data-theme="dark"] .tagpick .tp-it:hover{background:#36322c}
 [data-theme="dark"] .tagbar .tb-clear:hover,[data-theme="dark"] .tagbar .tb-manage:hover{background:rgba(255,255,255,.08)}
 [data-theme="dark"] .mt-row{border-bottom-color:#34302a}
+/* ================= black & white ("mono") theme: an ink-on-paper redesign ================= */
+.ico{display:none;width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;flex:none}
+.ico-always{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75}
+.mast-date{display:none}
+[data-pat="0"]{--pat:var(--p0)}[data-pat="1"]{--pat:var(--p1)}[data-pat="2"]{--pat:var(--p2)}[data-pat="3"]{--pat:var(--p3)}[data-pat="4"]{--pat:var(--p4)}[data-pat="5"]{--pat:var(--p5)}[data-pat="6"]{--pat:var(--p6)}[data-pat="7"]{--pat:var(--p7)}
+[data-pat="8"]{--pat:var(--p8)}[data-pat="9"]{--pat:var(--p9)}[data-pat="10"]{--pat:var(--p10)}[data-pat="11"]{--pat:var(--p11)}[data-pat="12"]{--pat:var(--p12)}[data-pat="13"]{--pat:var(--p13)}[data-pat="14"]{--pat:var(--p14)}[data-pat="15"]{--pat:var(--p15)}
+[data-fc="blue"],[data-sw="blue"]{--pat:var(--p1)}[data-fc="green"],[data-sw="green"]{--pat:var(--p2)}[data-fc="purple"],[data-sw="purple"]{--pat:var(--p3)}[data-fc="orange"],[data-sw="orange"]{--pat:var(--p4)}
+[data-fc="yellow"],[data-sw="yellow"]{--pat:var(--p0)}[data-fc="red"],[data-sw="red"]{--pat:var(--p7)}[data-fc="gray"],[data-sw="gray"]{--pat:var(--p6)}
+:root[data-theme="mono"]{color-scheme:light;filter:grayscale(1);
+  --pp:#fff;--ik:#111;--ik2:#383838;--ik3:#6f6f6f;--soft:#f2f2f2;--soft2:#e2e2e2;--hl1:#e0e0e0;--hl2:#bdbdbd;--dot:rgba(0,0,0,.11);
+  --bg:var(--pp);--ink:var(--ik);--muted:var(--ik3);--line:var(--ik);--accent:var(--ik);--danger:var(--ik);
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--title:var(--serif);
+  --sh:var(--ik);--hard:5px 5px 0 var(--sh);
+  --p0:var(--pp);
+  --p1:repeating-linear-gradient(45deg,var(--ik) 0 1.5px,transparent 1.5px 7px);
+  --p2:radial-gradient(var(--ik) 1.2px,transparent 1.6px) 0 0/7px 7px;
+  --p3:repeating-linear-gradient(45deg,var(--ik) 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,var(--ik) 0 1px,transparent 1px 7px);
+  --p4:repeating-linear-gradient(0deg,var(--ik) 0 1.5px,transparent 1.5px 6px);
+  --p5:repeating-linear-gradient(90deg,var(--ik) 0 1.5px,transparent 1.5px 6px);
+  --p6:linear-gradient(var(--ik) 1px,transparent 1px) 0 0/8px 8px,linear-gradient(90deg,var(--ik) 1px,transparent 1px) 0 0/8px 8px;
+  --p7:var(--ik);
+  --p8:conic-gradient(var(--ik) 25%,transparent 0 50%,var(--ik) 0 75%,transparent 0) 0 0/8px 8px;
+  --p9:repeating-linear-gradient(-45deg,var(--ik) 0 1.5px,transparent 1.5px 7px);
+  --p10:radial-gradient(var(--ik) .9px,transparent 1.2px) 0 0/4px 4px;
+  --p11:repeating-linear-gradient(45deg,var(--ik) 0 4px,transparent 4px 10px);
+  --p12:linear-gradient(var(--pp) 0 3px,transparent 3px) 0 0/8px 5px,linear-gradient(90deg,var(--ik) 50%,transparent 0) 0 0/8px 5px;
+  --p13:radial-gradient(var(--ik) 2.3px,transparent 2.7px) 0 0/10px 10px;
+  --p14:linear-gradient(135deg,var(--ik) 25%,transparent 25%) -4px 0/8px 8px,linear-gradient(225deg,var(--ik) 25%,transparent 25%) -4px 0/8px 8px,linear-gradient(315deg,var(--ik) 25%,transparent 25%) 0 0/8px 8px,linear-gradient(45deg,var(--ik) 25%,transparent 25%) 0 0/8px 8px;
+  --p15:repeating-linear-gradient(45deg,var(--ik) 0 .8px,transparent .8px 3px);
+}
+:root[data-theme="mono"][data-ink="dark"]{color-scheme:dark;--pp:#0c0c0c;--ik:#f1f1f1;--ik2:#cdcdcd;--ik3:#8e8e8e;--soft:#1b1b1b;--soft2:#2b2b2b;--hl1:#3a3a3a;--hl2:#5c5c5c;--dot:rgba(255,255,255,.09);--sh:#4d4d4d}
+[data-theme="mono"] .ico{display:inline-block}
+[data-theme="mono"] .emo{display:none}
+[data-theme="mono"] body{background-color:var(--pp);background-image:radial-gradient(var(--dot) 1px,transparent 1.3px);background-size:24px 24px}
+[data-theme="mono"] ::selection{background:var(--ik);color:var(--pp)}
+[data-theme="mono"] :is(button,a,.card,.folder):focus-visible{outline:2px solid var(--ik);outline-offset:3px}
+/* masthead */
+[data-theme="mono"] .topbar{background:var(--pp);backdrop-filter:none;border-bottom:4px double var(--ik);padding:12px 22px}
+[data-theme="mono"] .brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:800;font-size:27px;letter-spacing:-.025em}
+[data-theme="mono"] .brand .ico{width:24px;height:24px;stroke-width:1.6}
+[data-theme="mono"] .mast-date{display:inline;margin-left:4px;padding-left:12px;border-left:1.5px solid var(--ik);font:500 11.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ik3)}
+[data-theme="mono"] .search input{background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);border-radius:0;padding-left:38px;transition:box-shadow .15s}
+[data-theme="mono"] .search input::placeholder{color:var(--ik3)}
+[data-theme="mono"] .search input:focus{border-color:var(--ik);box-shadow:4px 4px 0 var(--sh)}
+[data-theme="mono"] .search::before{content:"";width:17px;height:17px;opacity:1;background:var(--ik);-webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'><circle cx='10.5' cy='10.5' r='6.5'/><path d='m20 20-4.6-4.6'/></svg>") center/contain no-repeat;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'><circle cx='10.5' cy='10.5' r='6.5'/><path d='m20 20-4.6-4.6'/></svg>") center/contain no-repeat}
+[data-theme="mono"] .icon-btn{border-radius:0;color:var(--ik)}
+[data-theme="mono"] .icon-btn:hover,[data-theme="mono"] #monoBtn.on{background:var(--ik);color:var(--pp)}
+[data-theme="mono"] .icon-btn .ico{width:21px;height:21px}
+[data-theme="mono"] .badge,[data-theme="mono"] .badge.ok,[data-theme="mono"] .badge.info{background:transparent;color:var(--ik);border:1.5px solid var(--ik);border-radius:0;padding:6px 9px;font:600 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+[data-theme="mono"] .badge.warn{background:var(--ik);color:var(--pp);border:1.5px solid var(--ik);border-radius:0;font:600 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+[data-theme="mono"] .banner,[data-theme="mono"] .banner.info{background:var(--pp);color:var(--ik);border:1.5px dashed var(--ik);border-radius:0}
+/* buttons */
+[data-theme="mono"] .btn{background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);border-radius:0;box-shadow:none;font-weight:600;transition:transform .12s,box-shadow .12s}
+[data-theme="mono"] .btn:hover{background:var(--pp);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--sh)}
+[data-theme="mono"] .btn:active{transform:none;box-shadow:none}
+[data-theme="mono"] .btn.primary,[data-theme="mono"] .btn.danger{background:var(--ik);border-color:var(--ik);color:var(--pp)}
+[data-theme="mono"] .btn.primary:hover,[data-theme="mono"] .btn.danger:hover{background:var(--ik);box-shadow:1.5px 1.5px 0 var(--pp),4px 4px 0 var(--sh)}
+[data-theme="mono"] .btn.danger{text-decoration:underline;text-underline-offset:3px}
+[data-theme="mono"] .split .btn:hover{transform:none;box-shadow:none;background:var(--ik2)}
+[data-theme="mono"] .split .btn:last-child{border-left:1.5px solid var(--pp)}
+/* page heads */
+[data-theme="mono"] .section-head{border-bottom:1.5px solid var(--ik);padding-bottom:14px;margin-bottom:22px}
+[data-theme="mono"] .section-head h2,[data-theme="mono"] .crumbs{font-family:var(--serif);font-weight:700;font-size:34px;letter-spacing:-.025em}
+[data-theme="mono"] .crumbs{font-size:30px}
+[data-theme="mono"] .crumbs a{color:var(--ik3)}
+[data-theme="mono"] .crumbs a:hover{color:var(--ik);text-decoration:underline;text-decoration-thickness:1.5px}
+[data-theme="mono"] select.sort{background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);border-radius:0;font-weight:600}
+[data-theme="mono"] .tagbar .tb-l,[data-theme="mono"] .sub-label{font-family:var(--mono);font-weight:600;letter-spacing:.16em;color:var(--ik)}
+[data-theme="mono"] .tagbar .tb-clear,[data-theme="mono"] .tagbar .tb-manage{color:var(--ik2);border-radius:0}
+[data-theme="mono"] .tagbar .tb-clear:hover,[data-theme="mono"] .tagbar .tb-manage:hover{background:var(--ik);color:var(--pp)}
+/* tags: outlined pills, colour becomes a patterned dot */
+[data-theme="mono"] .tag{gap:6px;height:24px;padding:0 10px 0 5px;background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);box-shadow:none;text-shadow:none;font:600 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+[data-theme="mono"] .tag::before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid var(--ik);background:var(--pat,var(--pp));flex:none}
+[data-theme="mono"] .tag.more{padding:0 9px}
+[data-theme="mono"] .tag.more::before{display:none}
+[data-theme="mono"] .tag.sel{background:var(--ik);color:var(--pp);box-shadow:none}
+[data-theme="mono"] .tag.sel::before{border-color:var(--pp);background:var(--pp)}
+[data-theme="mono"] .tag.dim{opacity:.35}
+[data-theme="mono"] .tdot{background:var(--pat,var(--pp));border:1px solid var(--ik);box-shadow:none;width:12px;height:12px}
+/* folders: line-art with a patterned front */
+[data-theme="mono"] .folder{border-radius:0}
+[data-theme="mono"] .folder:hover,[data-theme="mono"] .folder:focus-visible{background:transparent}
+[data-theme="mono"] .fi .back{background:var(--pp);border:2px solid var(--ik);border-radius:2px 4px 2px 2px}
+[data-theme="mono"] .fi .back::before{left:-2px;top:-10px;height:10px;background:var(--ik);border-radius:4px 8px 0 0}
+[data-theme="mono"] .fi .sheet,[data-theme="mono"] .fi .sheet.s2{background:var(--pp);border:1.5px solid var(--ik);border-radius:0;box-shadow:none}
+[data-theme="mono"] .fi .front{background:var(--pp);border:2px solid var(--ik);border-radius:2px;box-shadow:none;overflow:hidden;transition:transform .35s cubic-bezier(.3,.7,.3,1),box-shadow .2s}
+[data-theme="mono"] .fi .front::before{content:"";position:absolute;inset:0;background:var(--pat,var(--pp))}
+[data-theme="mono"] .folder:hover .fi{transform:translate(-2px,-4px)}
+[data-theme="mono"] .folder:hover .fi .front{box-shadow:4px 4px 0 var(--sh)}
+[data-theme="mono"] .fi .count{right:6px;bottom:6px;padding:1px 6px;background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);border-radius:0;font:600 11.5px/1.35 var(--mono)}
+[data-theme="mono"] .folder .fname{font-family:var(--serif);font-weight:600;font-size:17.5px;letter-spacing:-.01em}
+[data-theme="mono"] .folder .more{border-radius:0}
+[data-theme="mono"] .new-folder .fi .back{background:var(--pp);border-style:dashed}
+[data-theme="mono"] .new-folder .fi .back::before{background:var(--ik3)}
+[data-theme="mono"] .new-folder .fi .front{background:var(--pp);border:2px dashed var(--ik);color:var(--ik);font-family:var(--serif);font-weight:400}
+[data-theme="mono"] .new-folder .fi .front::before{display:none}
+[data-theme="mono"] .folder.drop-into{background:var(--soft);outline-color:var(--ik)}
+[data-theme="mono"] .crumbs a.drop-into{background:var(--soft)}
+[data-theme="mono"] .mini-folder{background:var(--pp);border:1.5px solid var(--ik);border-radius:1px}
+[data-theme="mono"] .mini-folder::before{background:var(--ik)}
+/* note cards: index cards with a patterned header strip */
+[data-theme="mono"] .board{gap:30px 24px}
+[data-theme="mono"] .card{--tilt:0deg!important;background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);border-radius:3px;padding:28px 18px 14px;box-shadow:none;transform:none;transition:transform .16s ease,box-shadow .16s ease}
+[data-theme="mono"] .card::before{inset:0 0 auto 0;height:12px;border-radius:1.5px 1.5px 0 0;background:var(--pat,var(--pp));border-bottom:1.5px solid var(--ik)}
+[data-theme="mono"] .card:hover,[data-theme="mono"] .card:focus-visible{transform:translate(-3px,-3px);box-shadow:var(--hard);transition:transform .16s ease,box-shadow .16s ease}
+[data-theme="mono"] .card.pinned{outline:1.5px solid var(--ik);outline-offset:3px}
+[data-theme="mono"] .card h3{font-family:var(--serif);font-weight:700;font-size:21.5px;line-height:1.18;letter-spacing:-.015em}
+[data-theme="mono"] .card .pv{color:var(--ik2)}
+[data-theme="mono"] .card .meta{border-top:1px solid var(--ik);padding-top:9px;font:500 11.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ik3)}
+[data-theme="mono"] .card .chk,[data-theme="mono"] .card .fl{background:transparent;color:var(--ik);border:1px solid var(--ik);border-radius:0;padding:0 5px;font-weight:600}
+[data-theme="mono"] .card .chk.done{background:var(--ik);color:var(--pp)}
+[data-theme="mono"] .card .pin{filter:none;color:var(--ik);border-radius:0}
+[data-theme="mono"] .card .pin .ico{width:18px;height:18px}
+[data-theme="mono"] .card.pinned .pin .ico{fill:var(--ik)}
+[data-theme="mono"] .card .pin:hover{background:var(--soft)}
+[data-theme="mono"] .card .menu-btn{border-radius:0}
+[data-theme="mono"] .card .menu-btn:hover{background:var(--ik);color:var(--pp)}
+[data-theme="mono"] .card .ctags{margin-top:-6px}
+[data-theme="mono"] .empty{font-family:var(--serif);font-weight:600;font-size:27px;color:var(--ik);letter-spacing:-.01em}
+[data-theme="mono"] .empty .ico{width:24px;height:24px;vertical-align:-.12em}
+[data-theme="mono"] .empty small{font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ik3)}
+/* welcome, overlays, modals */
+[data-theme="mono"] .welcome{background-color:var(--pp);background-image:radial-gradient(var(--dot) 1px,transparent 1.3px)}
+[data-theme="mono"] .wcard{background:var(--pp);color:var(--ik);border:2px solid var(--ik);border-radius:0;box-shadow:8px 8px 0 var(--sh)}
+[data-theme="mono"] .wcard .wicon{display:none}
+[data-theme="mono"] .wcard h1{font-family:var(--serif);font-size:38px;letter-spacing:-.025em;border-bottom:3px double var(--ik);padding-bottom:12px;margin-bottom:14px}
+[data-theme="mono"] .wcard p{color:var(--ik2)}
+[data-theme="mono"] .wcard .tip{background:var(--soft);color:var(--ik);border-left:4px solid var(--ik);border-radius:0}
+[data-theme="mono"] .wcard .link{color:var(--ik3)}
+[data-theme="mono"] .overlay{background:color-mix(in srgb,var(--pp) 72%,transparent)}
+[data-theme="mono"] .modal{background:var(--pp);color:var(--ik);border:2px solid var(--ik);border-radius:0;box-shadow:8px 8px 0 var(--sh)}
+[data-theme="mono"] .modal h3{font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:-.02em}
+[data-theme="mono"] .modal h4,[data-theme="mono"] .rem-list h4,[data-theme="mono"] .ctx .lbl,[data-theme="mono"] .slash .hd{font-family:var(--mono);font-weight:600;letter-spacing:.16em;color:var(--ik)}
+[data-theme="mono"] .modal p{color:var(--ik2)}
+[data-theme="mono"] .modal .small,[data-theme="mono"] .modal label{color:var(--ik3)}
+[data-theme="mono"] :is(.modal input[type=text],.modal textarea,.modal select,.rem-drawer input[type=text],.rem-drawer input[type=number],.tagpick .tp-in){background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);border-radius:0}
+[data-theme="mono"] :is(.modal input[type=text],.modal textarea,.rem-drawer input[type=text],.rem-drawer input[type=number],.tagpick .tp-in):focus{border-color:var(--ik);box-shadow:3px 3px 0 var(--sh)}
+[data-theme="mono"] .set-sec{border-top:1.5px solid var(--ik)}
+[data-theme="mono"] .kv{background:var(--soft);border:1px solid var(--ik);border-radius:0}
+[data-theme="mono"] .seg{background:transparent;border:1.5px solid var(--ik);border-radius:0;padding:0;gap:0}
+[data-theme="mono"] .seg button{border-radius:0;padding:8px 14px}
+[data-theme="mono"] .seg button+button{border-left:1.5px solid var(--ik)}
+[data-theme="mono"] .seg button.sel{background:var(--ik);color:var(--pp);box-shadow:none}
+[data-theme="mono"] .sw[data-pat],[data-theme="mono"] .sw[data-sw]{background:var(--pat,var(--pp))!important;border:1.5px solid var(--ik)}
+[data-theme="mono"] .sw.sel{box-shadow:0 0 0 2px var(--pp),0 0 0 4px var(--ik)}
+[data-theme="mono"] .trash-item{background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);border-radius:0}
+[data-theme="mono"] .trash-item small{color:var(--ik3)}
+[data-theme="mono"] .move-item{border-radius:0}
+[data-theme="mono"] .move-item:hover{background:var(--ik);color:var(--pp)}
+[data-theme="mono"] .mt-row{border-bottom:1px solid var(--ik)}
+[data-theme="mono"] .mt-row .mt-n,[data-theme="mono"] .tp-empty{color:var(--ik3)}
+/* menus, slash, toasts */
+[data-theme="mono"] .ctx,[data-theme="mono"] .slash{background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);border-radius:0;box-shadow:5px 5px 0 var(--sh)}
+[data-theme="mono"] .ctx>button,[data-theme="mono"] .slash .it,[data-theme="mono"] .tagpick .tp-it{border-radius:0}
+[data-theme="mono"] .ctx>button:hover,[data-theme="mono"] .slash .it.act{background:var(--ik);color:var(--pp)}
+[data-theme="mono"] .ctx>button.danger{color:var(--ik);font-weight:700}
+[data-theme="mono"] .ctx>button>span:first-child{display:none}
+[data-theme="mono"] .ctx hr{border-top:1px solid var(--ik)}
+[data-theme="mono"] .slash .it .ic{background:transparent;border:1.5px solid currentColor;border-radius:0}
+[data-theme="mono"] .tagpick .tp-it:hover{background:var(--soft)}
+[data-theme="mono"] .tp-ck,[data-theme="mono"] .tagpick .tp-new{color:var(--ik)}
+[data-theme="mono"] .toast,[data-theme="mono"] .toast.warn{background:var(--ik);color:var(--pp);border-radius:0;box-shadow:4px 4px 0 var(--ik3)}
+/* the note window */
+[data-theme="mono"] .desk{background:color-mix(in srgb,var(--pp) 70%,transparent);backdrop-filter:blur(1.5px)}
+[data-theme="mono"] .ed-popup{color:var(--ik);background:var(--pp);border:2px solid var(--ik);border-radius:4px;box-shadow:10px 10px 0 var(--sh)}
+[data-theme="mono"][data-ink="dark"] .ed-popup{color-scheme:dark}
+[data-theme="mono"] .ed-chrome{background:var(--pp);border-bottom:1.5px solid var(--ik)}
+[data-theme="mono"] .ed-chrome::before{content:"";display:block;height:9px;background:var(--pat,var(--pp));border-bottom:1.5px solid var(--ik)}
+[data-theme="mono"] .ed-status{font:500 11.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ik3)}
+[data-theme="mono"] .ed-status.ok,[data-theme="mono"] .ed-status.warn{color:var(--ik)}
+[data-theme="mono"] .light{width:15px;height:15px;background:var(--pp);border:1.5px solid var(--ik);box-shadow:none}
+[data-theme="mono"] .light.red{background:var(--ik)}
+[data-theme="mono"] .light::after{opacity:1;color:var(--ik);font-size:11px}
+[data-theme="mono"] .light.red::after{color:var(--pp)}
+[data-theme="mono"] .color-dot{background:var(--pat,var(--pp));border:1.5px solid var(--ik);box-shadow:none}
+[data-theme="mono"] .toolbar button{background:transparent;color:var(--ik);border:1.5px solid transparent;border-radius:0}
+[data-theme="mono"] .toolbar button:hover{background:var(--pp);border-color:var(--ik)}
+[data-theme="mono"] .toolbar button.on{background:var(--ik);color:var(--pp);box-shadow:none}
+[data-theme="mono"] .toolbar .sep{background:var(--ik)}
+[data-theme="mono"] .tc-a{border-image:none;border-bottom:3px solid currentColor}
+[data-theme="mono"] .hl-dot{border-radius:0;box-shadow:inset 0 0 0 1.5px var(--ik)}
+[data-theme="mono"] [data-cmd="hl-y"] .hl-dot{background:var(--hl1)!important}
+[data-theme="mono"] [data-cmd="hl-g"] .hl-dot{background:linear-gradient(transparent 50%,var(--hl2) 50%)!important}
+[data-theme="mono"] [data-cmd="hl-p"] .hl-dot{background:var(--ik)!important}
+[data-theme="mono"] [data-cmd="hl-b"] .hl-dot{background:repeating-linear-gradient(-45deg,var(--ik) 0 1.5px,transparent 1.5px 4px)!important}
+[data-theme="mono"] [data-cmd="hl-o"] .hl-dot{background:var(--pp)!important}
+[data-theme="mono"] .paper-head{border-bottom:1.5px solid var(--ik);padding-bottom:12px;margin-bottom:12px}
+[data-theme="mono"] .paper-date{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ik3)}
+[data-theme="mono"] #edTitle{font-family:var(--serif);font-size:37px;font-weight:700;line-height:1.15;letter-spacing:-.025em;color:var(--ik)}
+[data-theme="mono"] #edTitle::placeholder,[data-theme="mono"] .ed.ph::before{color:var(--ik3)}
+[data-theme="mono"] .ed{color:var(--ik);caret-color:var(--ik)}
+[data-theme="mono"] .ed h1,[data-theme="mono"] .ed h2,[data-theme="mono"] .ed h3{font-family:var(--serif);color:var(--ik);letter-spacing:-.015em}
+[data-theme="mono"] .ed h1{font-size:28px;font-weight:700}
+[data-theme="mono"] .ed h2{font-size:23px;font-weight:700}
+[data-theme="mono"] .ed h3{font-size:19.5px;font-weight:600}
+[data-theme="mono"] .ed-popup.daily .ed h2{font:600 12.5px/1.4 var(--mono);letter-spacing:.16em;color:var(--ik);border-bottom:1.5px solid var(--ik)}
+[data-theme="mono"] .ed ul.todo>li::before{border:2px solid var(--ik);border-radius:0;background-color:var(--pp)}
+[data-theme="mono"] .ed ul.todo>li[data-checked="true"]::before{background-color:var(--ik);border-color:var(--ik)}
+[data-theme="mono"][data-ink="dark"] .ed ul.todo>li[data-checked="true"]::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M4.5 10.5 L8.5 14.5 L15.5 5.5' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+[data-theme="mono"] .ed ul.todo>li[data-checked="true"]{color:var(--ik3);text-decoration-color:var(--ik3)}
+[data-theme="mono"] .ed blockquote{border-left:3px solid var(--ik);color:var(--ik2);font-family:var(--serif);font-size:1.08em}
+[data-theme="mono"] .ed hr{height:1.5px;background:var(--ik)}
+[data-theme="mono"] .ed code{font-family:var(--mono);background:var(--soft);color:var(--ik);border:1px solid var(--ik);border-radius:0}
+[data-theme="mono"] .ed pre.codeblock{background:var(--ik);color:var(--pp);border-radius:0;font-family:var(--mono)}
+[data-theme="mono"] .ed a{color:var(--ik);text-decoration-style:solid;text-decoration-thickness:1.5px}
+[data-theme="mono"] .ed :is([style*="color"],font[color]){color:inherit!important;background-color:transparent!important;filter:none}
+[data-theme="mono"] .ed :is([style^="color"],[style*=";color"],[style*="; color"],font[color]){text-decoration:underline dotted;text-underline-offset:3px}
+[data-theme="mono"] .ed mark{color:inherit}
+[data-theme="mono"] .ed .hl-y{background:var(--hl1)}
+[data-theme="mono"] .ed .hl-g{background:linear-gradient(transparent 55%,var(--hl2) 55%)}
+[data-theme="mono"] .ed .hl-p{background:var(--ik);color:var(--pp)}
+[data-theme="mono"] .ed .hl-b{background:repeating-linear-gradient(-45deg,var(--hl1) 0 3px,transparent 3px 6px)}
+[data-theme="mono"] .ed .hl-o{background:none;box-shadow:inset 0 0 0 1.5px var(--ik);border-radius:0}
+[data-theme="mono"] .ed .tg-arrow{color:var(--ik)}
+[data-theme="mono"] .ed .tg-body{border-left:1.5px dotted var(--ik)}
+[data-theme="mono"] .ed .dd{background:var(--pp);border:1.5px solid var(--ik);border-radius:0}
+[data-theme="mono"] .ed .dd[data-state="done"]{background:var(--ik);color:var(--pp);border-color:var(--ik)}
+[data-theme="mono"] .ed .dd[data-state="progress"]{background:repeating-linear-gradient(-45deg,var(--soft2) 0 4px,var(--pp) 4px 8px);border-color:var(--ik)}
+[data-theme="mono"] .ed figure.photo{background:var(--pp);border:1.5px solid var(--ik);box-shadow:5px 5px 0 var(--sh);transform:none}
+[data-theme="mono"] .ed figure.photo::before{display:none}
+[data-theme="mono"] .ed .att-ph{background:var(--soft);color:var(--ik3)}
+[data-theme="mono"] .ed a.file-att{background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);border-radius:0;font-family:var(--mono)}
+[data-theme="mono"] .ed .callout{background:var(--pp);border:1.5px solid var(--ik);border-left-width:6px;border-radius:0}
+[data-theme="mono"] .ed .callout[data-kind="warn"]{background:repeating-linear-gradient(-45deg,var(--soft) 0 6px,var(--pp) 6px 12px)}
+[data-theme="mono"] .ed .callout[data-kind="success"]{background:var(--soft)}
+[data-theme="mono"] .ed .callout[data-kind="note"]{border-style:dashed;border-left-style:solid}
+[data-theme="mono"] .ed table.tbl{background:var(--pp);border:1.5px solid var(--ik);border-radius:0}
+[data-theme="mono"] .ed .tbl th,[data-theme="mono"] .ed .tbl td{border-color:var(--ik)}
+[data-theme="mono"] .ed .tbl th{background:var(--ik);color:var(--pp);border-right-color:var(--ik2);font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+[data-theme="mono"] .ed-tags .add-tag{background:var(--pp);color:var(--ik);border:1.5px dashed var(--ik);font:600 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+[data-theme="mono"] .ed-tags .add-tag:hover{border-style:solid}
+[data-theme="mono"] .ed-popup.daily .daily-hero{background:var(--pp);border:2px solid var(--ik);border-radius:0;box-shadow:5px 5px 0 var(--sh)}
+[data-theme="mono"] .dh-day{font-family:var(--serif);font-size:62px;font-weight:700;letter-spacing:-.04em;color:var(--ik)}
+[data-theme="mono"] .dh-wd{font-family:var(--serif);font-size:23px;font-weight:700;color:var(--ik)}
+[data-theme="mono"] .dh-mo{font:500 11.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ik3)}
+[data-theme="mono"] .dh-greet{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--ik2)}
+[data-theme="mono"] .dh-ring{background:conic-gradient(var(--ik) calc(var(--p) * 1%),var(--soft2) 0)}
+[data-theme="mono"] .dh-ring::before{background:var(--pp)}
+[data-theme="mono"] .dh-ring b{font-family:var(--mono);color:var(--ik)}
+[data-theme="mono"] .dh-ring small{font-family:var(--mono);text-transform:uppercase;color:var(--ik3)}
+[data-theme="mono"] .dh-nav{background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);box-shadow:none}
+[data-theme="mono"] .dh-nav:hover:not(:disabled){background:var(--ik);color:var(--pp)}
+/* reminders */
+[data-theme="mono"] .rem-fab{background:var(--pp);color:var(--ik);border:2px solid var(--ik);box-shadow:4px 4px 0 var(--sh)}
+[data-theme="mono"] .rem-fab:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sh)}
+[data-theme="mono"] .rem-fab .ico{width:23px;height:23px}
+[data-theme="mono"] .rem-count{background:var(--ik);color:var(--pp);box-shadow:0 0 0 2px var(--pp);font-family:var(--mono)}
+[data-theme="mono"] .rem-scrim{background:color-mix(in srgb,var(--pp) 40%,transparent)}
+[data-theme="mono"] .rem-drawer{background:var(--pp);color:var(--ik);border-left:2px solid var(--ik);box-shadow:none}
+[data-theme="mono"] .rem-head{border-bottom:3px double var(--ik);padding-bottom:10px}
+[data-theme="mono"] .rem-head h3{font-family:var(--serif);font-size:27px;letter-spacing:-.02em}
+[data-theme="mono"] .rem-drawer label:not(.rem-sound){font:600 11.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ik)}
+[data-theme="mono"] .rem-chips button{background:var(--pp);color:var(--ik);border:1.5px solid var(--ik);border-radius:0}
+[data-theme="mono"] .rem-chips button.sel{background:var(--ik);color:var(--pp);border-color:var(--ik)}
+[data-theme="mono"] .rem-perm,[data-theme="mono"] .rem-perm.ok,[data-theme="mono"] .rem-perm.warn{background:var(--soft);color:var(--ik);border-left:4px solid var(--ik);border-radius:0}
+[data-theme="mono"] .rem-item{background:var(--pp);border:1.5px solid var(--ik);border-radius:0}
+[data-theme="mono"] .rem-main small,[data-theme="mono"] .rem-note,[data-theme="mono"] .rem-empty{color:var(--ik3)}
+[data-theme="mono"] .switch span{background:var(--pp);border:1.5px solid var(--ik)}
+[data-theme="mono"] .switch span::after{top:1.5px;left:1.5px;background:var(--ik);box-shadow:none}
+[data-theme="mono"] .switch input:checked+span{background:var(--ik)}
+[data-theme="mono"] .switch input:checked+span::after{background:var(--pp)}
+[data-theme="mono"] .rem-alert{background:var(--pp);color:var(--ik);border:2px solid var(--ik);border-radius:0;box-shadow:5px 5px 0 var(--sh)}
+[data-theme="mono"] .ra-txt small{color:var(--ik3)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media (max-width:1000px){[data-theme="mono"] .mast-date{display:none}}
+@media (max-width:680px){
+  [data-theme="mono"] .mast-date{display:none}
+  [data-theme="mono"] .ed-popup{border:0;border-radius:0;box-shadow:none}
+  [data-theme="mono"] .section-head h2{font-size:28px}[data-theme="mono"] .crumbs{font-size:24px}
+}
 </style>
 </head>
 <body>
 <div id="app">
   <header class="topbar">
-    <div class="brand" id="brand" title="Home">📓 Paper Notes</div>
+    <div class="brand" id="brand" title="Home"><span class="emo">📓</span><i data-ico="book"></i> Paper Notes<span class="mast-date" id="mastDate"></span></div>
     <div class="search"><input id="q" type="search" placeholder="Search all notes…" autocomplete="off"></div>
     <span id="badge" class="badge hidden"></span>
+    <button class="icon-btn" id="monoBtn" title="Black &amp; white mode" aria-pressed="false"><svg class="ico-always" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
     <button class="icon-btn" id="themeBtn" title="Dark theme">🌙</button>
-    <button class="icon-btn" id="trashBtn" title="Recently deleted">🗑️</button>
-    <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+    <button class="icon-btn" id="trashBtn" title="Recently deleted"><span class="emo">🗑️</span><i data-ico="trash"></i></button>
+    <button class="icon-btn" id="settingsBtn" title="Settings"><span class="emo">⚙️</span><i data-ico="sliders"></i></button>
   </header>
   <div id="bannerSlot"></div>
   <main id="view"></main>
@@ -542,16 +813,16 @@ button.tag:hover{transform:translateY(-1px)}
       <button data-cmd="todo" title="Checklist">☑ To-do</button>
       <button data-cmd="toggle" title="Toggle block">▸ Toggle</button>
       <button data-cmd="dropdown" title="Dropdown selector">▾ Select</button>
-      <button data-cmd="callout" title="Callout box">💡 Callout</button>
+      <button data-cmd="callout" title="Callout box"><span class="emo">💡</span><i data-ico="bulb"></i> Callout</button>
       <button data-cmd="table" title="Table (Tab moves to the next cell)">▦ Table</button>
       <button data-cmd="codeblock" title="Code block">{ } Code</button>
       <span class="sep"></span>
       <button data-cmd="quote" title="Quote">❝</button>
       <button data-cmd="divider" title="Divider line">―</button>
       <button data-cmd="code" title="Inline code">&lt;/&gt;</button>
-      <button data-cmd="link" title="Link (Ctrl/Cmd+K)">🔗</button>
-      <button data-cmd="image" title="Insert image">🖼️</button>
-      <button data-cmd="file" title="Attach a file">📎</button>
+      <button data-cmd="link" title="Link (Ctrl/Cmd+K)"><span class="emo">🔗</span><i data-ico="link"></i></button>
+      <button data-cmd="image" title="Insert image"><span class="emo">🖼️</span><i data-ico="image"></i></button>
+      <button data-cmd="file" title="Attach a file"><span class="emo">📎</span><i data-ico="clip"></i></button>
     </div>
   </div>
   <div class="paper-wrap" id="edScroll">
@@ -569,10 +840,10 @@ button.tag:hover{transform:translateY(-1px)}
 </div>
 <div id="slash" class="slash hidden"></div>
 <div id="welcome" class="welcome hidden"></div>
-<button id="remFab" class="rem-fab" title="Reminders" aria-label="Reminders">⏰<span class="rem-count hidden" id="remCount"></span></button>
+<button id="remFab" class="rem-fab" title="Reminders" aria-label="Reminders"><span class="emo">⏰</span><i data-ico="alarm"></i><span class="rem-count hidden" id="remCount"></span></button>
 <div id="remScrim" class="rem-scrim hidden"></div>
 <aside id="remDrawer" class="rem-drawer" aria-hidden="true" aria-label="Reminders">
-  <div class="rem-head"><h3>⏰ Reminders</h3><button class="icon-btn" id="remClose" title="Close (Esc)">✕</button></div>
+  <div class="rem-head"><h3><span class="emo">⏰</span><i data-ico="alarm"></i> Reminders</h3><button class="icon-btn" id="remClose" title="Close (Esc)">✕</button></div>
   <div id="remPerm"></div>
   <form id="remForm" class="rem-form" autocomplete="off">
     <label for="remMsg">Message</label>
@@ -600,6 +871,27 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* line icons: shown instead of emoji in the black & white theme */
+const ICONS = {
+  book: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 3v18M12 8h4M12 11.5h4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  trash: '<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',
+  sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  alarm: '<circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 2M4 5.5 7 3M20 5.5 17 3"/>',
+  pin: '<path d="M9 3.5h6l-1 5 3.5 3.5v1.5h-11V12L10 8.5z"/><path d="M12 13.5V21"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',
+  folder: '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>',
+  pencil: '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/>',
+  disk: '<path d="M5 3.5h11l3.5 3.5v12.5a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M8 3.5v5h7v-5M7.5 20.5v-6h9v6"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
+  image: '<rect x="3.5" y="4.5" width="17" height="15" rx="1"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 18 5.5-5.5 4 4 2.5-2.5 4.5 4.5"/>',
+  clip: '<path d="M20 11.5 12.2 19.3a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4L15 6.9"/>',
+  bulb: '<path d="M9 17.5h6M10 20.5h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1v1.5h5V16c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+};
+const svgIco = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+const dual = (emoji, n) => `<span class="emo">${emoji}</span>${svgIco(n)}`; // colour themes show the emoji, B&W shows the line icon
+$$('i[data-ico]').forEach(i => i.outerHTML = svgIco(i.dataset.ico));
 const LH = 32, DAY = 864e5, TRASH = '_trash', ATT = 'attachments', APPFILE = 'app-data.json';
 const PALETTE = ['#dbeafe','#d1fae5','#fde2ef','#ffe5cc','#e8e1ff','#fff4bf','#ffd9d0','#cdf3f1','#f2ddf6','#e2ecd6','#e0f2fe','#f6ead9','#ecfccb','#ffe4e6','#e0e7ff','#fef3c7'];
 const PALETTE_NAMES = ['Light blue','Mint green','Light pink','Peach','Lavender','Butter yellow','Light coral','Aqua','Lilac','Pale sage','Sky','Sand','Lime','Rose','Periwinkle','Cream'];
@@ -635,7 +927,7 @@ async function ensureTag(name) {
   if (!t) { t = {name, color: newTagColor(name.toLowerCase() === 'daily log' ? '#f59e0b' : null)}; S.tags.push(t); await saveAppData(); }
   return t;
 }
-function tagChip(name, extra = '') { const t = tagByName(name); return `<span class="tag" style="--tc:${t ? t.color : '#94a3b8'}">${esc(t ? t.name : name)}${extra}</span>`; }
+function tagChip(name, extra = '') { const t = tagByName(name); return `<span class="tag" data-pat="${patOf(t ? t.color : name)}" style="--tc:${t ? t.color : '#94a3b8'}">${esc(t ? t.name : name)}${extra}</span>`; }
 async function syncTagsFromNotes() { let added = false; for (const e of S.index.values()) for (const n of e.tags || []) if (n && !tagByName(n)) { S.tags.push({name: String(n).slice(0, 30), color: newTagColor()}); added = true; } if (added) await saveAppData(); }
 const toTs = v => { if (typeof v === 'number') return v; const t = Date.parse(v); return isNaN(t) ? null : t; };
 const ymd = ts => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
@@ -1119,7 +1411,7 @@ async function deleteFolder(f) {
 function updateBadge() {
   const b = $('#badge'); b.classList.remove('hidden', 'ok', 'warn', 'info');
   const dirty = S.connected ? [...S.index.values()].filter(e => e.dirty).length : 0;
-  if (!S.fsSupported || S.mode === 'cache') { b.classList.add('info'); b.textContent = '💾 Browser only'; b.title = 'Notes are stored in this browser only. Click for backup options.'; b.onclick = openSettings; }
+  if (!S.fsSupported || S.mode === 'cache') { b.classList.add('info'); b.innerHTML = dual('💾', 'disk') + ' Browser only'; b.title = 'Notes are stored in this browser only. Click for backup options.'; b.onclick = openSettings; }
   else if (S.connected) { b.classList.add('ok'); b.textContent = S.syncing ? '⟳ Syncing…' : dirty ? `⟳ Saving ${dirty}…` : `✓ ${S.root.name}`; b.title = 'Saving to folder: ' + S.root.name; b.onclick = openSettings; }
   else { b.classList.add('warn'); b.textContent = '⚠ Not saved to folder'; b.title = 'Click to reconnect your notes folder'; b.onclick = () => reconnect(); }
 }
@@ -1167,17 +1459,36 @@ function showWelcome(kind) {
 function hideWelcome() { $('#welcome').classList.add('hidden'); }
 
 /* ============================== Theme (light / dark / system) ============================== */
-const THEME_KEY = 'pn-theme', darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const THEME_KEY = 'pn-theme', MONO_KEY = 'pn-mono', darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const MONO_FONTS = 'https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap';
+function getMono() { try { return localStorage.getItem(MONO_KEY) === '1'; } catch { return false; } }
+const isMono = () => document.documentElement.getAttribute('data-theme') === 'mono';
+function loadMonoFonts() { if ($('#monoFonts')) return; const l = document.createElement('link'); l.id = 'monoFonts'; l.rel = 'stylesheet'; l.href = MONO_FONTS; document.head.append(l); }
+// colour index -> one of 16 B&W patterns (stripes, dots, hatching...) so colours stay distinguishable without colour
+function patOf(c) { c = String(c || '').toLowerCase(); let i = PALETTE.indexOf(c); if (i < 0) i = TAG_COLORS.indexOf(c); if (i < 0) { i = 0; for (const ch of c) i = (i * 31 + ch.charCodeAt(0)) >>> 0; } return (i + 1) % 16; } // +1: only the last palette colour (cream) maps to plain paper
 function getThemePref() { try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; } }
 function applyTheme(pref = getThemePref()) {
   const dark = pref === 'dark' || (pref === 'system' && darkMQ.matches);
-  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  const b = $('#themeBtn'); b.textContent = dark ? '☀️' : '🌙'; b.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  const mono = getMono(), r = document.documentElement;
+  r.setAttribute('data-theme', mono ? 'mono' : dark ? 'dark' : 'light'); r.setAttribute('data-ink', dark ? 'dark' : 'light');
+  if (mono) loadMonoFonts();
+  const b = $('#themeBtn'); b.innerHTML = dark ? dual('☀️', 'sun') : dual('🌙', 'moon');
+  b.title = mono ? (dark ? 'Black ink on white paper' : 'White ink on black paper') : dark ? 'Switch to light theme' : 'Switch to dark theme';
+  const m = $('#monoBtn'); m.classList.toggle('on', mono); m.setAttribute('aria-pressed', String(mono)); m.title = mono ? 'Back to colour' : 'Black & white mode';
+}
+function setMono(on) {
+  const run = () => { try { localStorage.setItem(MONO_KEY, on ? '1' : ''); } catch {} applyTheme(); };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return run();
+  // ink spreads out from the button
+  const b = $('#monoBtn').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(run).ready.then(() => document.documentElement.animate({clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`]}, {duration: 620, easing: 'cubic-bezier(.65,0,.25,1)', pseudoElement: '::view-transition-new(root)'})).catch(() => {});
 }
 function setTheme(pref) { try { localStorage.setItem(THEME_KEY, pref); } catch {} applyTheme(pref); }
 darkMQ.addEventListener('change', () => applyTheme());
-$('#themeBtn').onclick = () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+$('#themeBtn').onclick = () => setTheme(document.documentElement.getAttribute('data-ink') === 'dark' ? 'light' : 'dark');
+$('#monoBtn').onclick = () => setMono(!getMono());
 applyTheme();
+$('#mastDate').textContent = new Date().toLocaleDateString(undefined, {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'});
 
 /* ============================== Modals & menus ============================== */
 const MODALS = [];
@@ -1206,7 +1517,7 @@ async function askText(title, value = '', {label = '', placeholder = '', ok = 'O
 async function folderDialog(f) {
   let input, color = f?.color || 'blue';
   const v = await modal(`<h3>${f ? 'Folder settings' : 'New folder'}</h3><label>Name</label><input type="text" id="fName" value="${esc(f?.name || '')}" placeholder="e.g. Project Alpha" maxlength="80">
-    <label>Color</label><div class="swatches">${Object.entries(FOLDER_COLORS).map(([k, [l, d]]) => `<button class="sw ${k === color ? 'sel' : ''}" data-c="${k}" title="${k}" style="background:linear-gradient(${l},${d})"></button>`).join('')}</div>
+    <label>Color</label><div class="swatches">${Object.entries(FOLDER_COLORS).map(([k, [l, d]]) => `<button class="sw ${k === color ? 'sel' : ''}" data-c="${k}" data-sw="${k}" title="${k}" style="background:linear-gradient(${l},${d})"></button>`).join('')}</div>
     <div class="actions"><button class="btn" data-v="null">Cancel</button><button class="btn primary" data-v="ok">${f ? 'Save' : 'Create folder'}</button></div>`,
     {onOpen: (m, close) => {
       input = m.querySelector('#fName'); input.focus(); input.select();
@@ -1226,7 +1537,8 @@ function showMenu(x, y, items) {
     if (it.swatches) {
       if (it.label) { const l = document.createElement('div'); l.className = 'lbl'; l.textContent = it.label; m.append(l); }
       const w = document.createElement('div'); w.className = 'sws';
-      it.swatches.forEach(([c, title, sel]) => { const b = document.createElement('button'); b.className = 'sw' + (sel ? ' sel' : ''); b.style.background = c; b.title = title; b.onclick = () => { closeMenu(); it.onPick(c, title); }; w.append(b); });
+      it.swatches.forEach(([c, title, sel]) => { const b = document.createElement('button'); b.className = 'sw' + (sel ? ' sel' : ''); b.style.background = c; b.title = title;
+        if (PALETTE.includes(c) || TAG_COLORS.includes(c)) b.dataset.pat = patOf(c); else if (FOLDER_COLORS[title]) b.dataset.sw = title; b.onclick = () => { closeMenu(); it.onPick(c, title); }; w.append(b); });
       m.append(w); continue;
     }
     const b = document.createElement('button'); b.innerHTML = `<span>${it.icon || ''}</span>${esc(it.label)}`;
@@ -1253,36 +1565,36 @@ function render() {
 function counts() { const c = {}; for (const e of S.index.values()) if (!e.deletedAt) c[e.folderId] = (c[e.folderId] || 0) + 1; return c; }
 function folderHTML(f, n, i) {
   const [l, d] = FOLDER_COLORS[f.color] || FOLDER_COLORS.blue, subs = S.folders.filter(x => x.parentId === f.id).length;
-  return `<div class="folder" role="button" tabindex="0" draggable="true" data-fid="${f.id}" style="--fl:${l};--fd:${d};animation-delay:${Math.min(i, 20) * 25}ms" title="${esc(f.name)}">
-    <div class="fi"><div class="back"></div><div class="sheet s2"></div><div class="sheet"></div><div class="front"><span class="count">${n}${subs ? ` · 📁${subs}` : ''}</span></div></div>
+  return `<div class="folder" role="button" tabindex="0" draggable="true" data-fid="${f.id}" data-fc="${esc(f.color)}" style="--fl:${l};--fd:${d};animation-delay:${Math.min(i, 20) * 25}ms" title="${esc(f.name)}">
+    <div class="fi"><div class="back"></div><div class="sheet s2"></div><div class="sheet"></div><div class="front"><span class="count">${n}${subs ? ` · ${dual('📁', 'folder')}${subs}` : ''}</span></div></div>
     <div class="fname">${esc(f.name)}</div><button class="icon-btn more" data-fmenu="${f.id}" title="Folder options">⋯</button></div>`;
 }
 function tagBarHTML() {
   if (!S.tags.length) return '';
   const f = S.tagFilter && S.tagFilter.toLowerCase();
-  return `<div class="tagbar"><span class="tb-l">Tags</span>${S.tags.map(t => `<button class="tag ${f ? (t.name.toLowerCase() === f ? 'sel' : 'dim') : ''}" style="--tc:${t.color}" data-tagf="${esc(t.name)}">${esc(t.name)}</button>`).join('')}${f ? '<button class="tb-clear" data-tagf="">✕ Clear</button>' : ''}<button class="tb-manage" data-act="manageTags" title="Rename, recolor or delete tags">✎ Manage</button></div>`;
+  return `<div class="tagbar"><span class="tb-l">Tags</span>${S.tags.map(t => `<button class="tag ${f ? (t.name.toLowerCase() === f ? 'sel' : 'dim') : ''}" data-pat="${patOf(t.color)}" style="--tc:${t.color}" data-tagf="${esc(t.name)}">${esc(t.name)}</button>`).join('')}${f ? '<button class="tb-clear" data-tagf="">✕ Clear</button>' : ''}<button class="tb-manage" data-act="manageTags" title="Rename, recolor or delete tags">✎ Manage</button></div>`;
 }
 function renderHome(anim) {
   const c = counts(), fs = childFolders(null);
   const tagged = S.tagFilter ? sortEntries([...S.index.values()].filter(e => !e.deletedAt && hasTag(e, S.tagFilter))) : null;
-  view.innerHTML = `<div class="${anim ? 'view-in' : ''}"><div class="section-head"><h2>My folders</h2><button class="btn" data-act="daily" title="Open or start today’s daily log">📅 Today’s log</button><button class="btn primary" data-act="newFolder">+ New Folder</button></div>
+  view.innerHTML = `<div class="${anim ? 'view-in' : ''}"><div class="section-head"><h2>My folders</h2><button class="btn" data-act="daily" title="Open or start today’s daily log">${dual('📅', 'cal')} Today’s log</button><button class="btn primary" data-act="newFolder">+ New Folder</button></div>
     ${tagBarHTML()}
     ${tagged ? `<p class="sub-label">Tagged “${esc(S.tagFilter)}” · ${tagged.length}</p>${tagged.length ? `<div class="board">${tagged.map((e, i) => cardHTML(e, i, true)).join('')}</div>` : '<div class="empty sm">No notes with this tag yet</div>'}<p class="sub-label" style="margin-top:30px">Folders</p>` : ''}
     ${fs.length ? `<div class="folders">${fs.map((f, i) => folderHTML(f, c[f.id] || 0, i)).join('')}
       <div class="folder new-folder" role="button" tabindex="0" data-act="newFolder" style="--fl:#eee;--fd:#ddd"><div class="fi"><div class="back"></div><div class="front">+</div></div><div class="fname">New Folder</div></div></div>`
-    : `<div class="empty">No folders yet — make your first one 📁<small>Folders keep your project notes together. Click “+ New Folder”.</small></div>`}</div>`;
+    : `<div class="empty">No folders yet — make your first one ${dual('📁', 'folder')}<small>Folders keep your project notes together. Click “+ New Folder”.</small></div>`}</div>`;
 }
 function tiltFor(id) { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0; return ((Math.abs(h) % 1000) / 1000 * 3.6 - 1.8).toFixed(2); }
 function cardHTML(e, i, showFolder) {
   const ck = e.checks ? `<span class="chk ${e.checks[0] === e.checks[1] ? 'done' : ''}">☑ ${e.checks[0]}/${e.checks[1]} done</span>` : '';
-  const fl = showFolder ? `<span class="fl">📁 ${esc(folderById(e.folderId)?.name || '')}</span>` : '';
+  const fl = showFolder ? `<span class="fl">${dual('📁', 'folder')} ${esc(folderById(e.folderId)?.name || '')}</span>` : '';
   const pv = (e.preview || '').split('\n').slice(0, 3).join('\n'), tags = e.tags || [];
   const tg = tags.length ? `<div class="ctags">${tags.slice(0, 3).map(n => tagChip(n)).join('')}${tags.length > 3 ? `<span class="tag more">+${tags.length - 3}</span>` : ''}</div>` : '';
-  return `<div class="card ${e.pinned ? 'pinned' : ''}" tabindex="0" draggable="true" data-nid="${e.id}" style="--cc:${e.color};--tilt:${tiltFor(e.id)}deg;animation-delay:${Math.min(i, 24) * 22}ms">
+  return `<div class="card ${e.pinned ? 'pinned' : ''}" tabindex="0" draggable="true" data-nid="${e.id}" data-pat="${patOf(e.color)}" style="--cc:${e.color};--tilt:${tiltFor(e.id)}deg;animation-delay:${Math.min(i, 24) * 22}ms">
     ${tg}<h3>${e.title ? esc(e.title) : '<span style="opacity:.45">Untitled</span>'}</h3>
     <div class="pv">${esc(pv)}</div>
     <div class="meta"><span title="Created ${esc(dfLong.format(new Date(e.created)))} · last edited ${esc(fmtDate(e.updated))}">${fmtDate(e.created)}</span>${ck}${fl}</div>
-    <button class="pin" data-pin="${e.id}" title="${e.pinned ? 'Unpin' : 'Pin to top'}">📌</button>
+    <button class="pin" data-pin="${e.id}" title="${e.pinned ? 'Unpin' : 'Pin to top'}">${dual('📌', 'pin')}</button>
     <button class="icon-btn menu-btn" data-cmenu="${e.id}" title="Note options">⋯</button></div>`;
 }
 function sortEntries(arr) {
@@ -1304,7 +1616,7 @@ function renderFolder(id, anim) {
       <span class="split"><button class="btn primary" data-act="newNote">+ New Note</button><button class="btn primary" data-act="tplMenu" title="New from a template">▾</button></span></div>
     ${tagBarHTML()}
     ${subs.length ? `<div class="folders sub">${subs.map((x, i) => folderHTML(x, c[x.id] || 0, i)).join('')}</div>` : ''}
-    ${notes.length ? `<div class="board">${notes.map((e, i) => cardHTML(e, i)).join('')}</div>` : `<div class="empty">${S.tagFilter ? 'No notes with this tag here' : 'No notes yet — start writing ✏️'}<small>Click “+ New Note”, or ▾ for templates like the Daily log.</small></div>`}</div>`;
+    ${notes.length ? `<div class="board">${notes.map((e, i) => cardHTML(e, i)).join('')}</div>` : `<div class="empty">${S.tagFilter ? 'No notes with this tag here' : `No notes yet — start writing ${dual('✏️', 'pencil')}`}<small>Click “+ New Note”, or ▾ for templates like the Daily log.</small></div>`}</div>`;
   const sel = $('#sortSel'); sel.value = S.sort;
   sel.onchange = () => { S.sort = sel.value; meta.set('sort', S.sort); renderFolder(id); };
 }
@@ -1398,7 +1710,7 @@ function openTagPicker(x, y, getSel, toggle) {
   const isOn = n => getSel().some(t => t.toLowerCase() === n.toLowerCase());
   const draw = () => {
     const q = inp.value.trim(), ql = q.toLowerCase();
-    list.innerHTML = S.tags.filter(t => t.name.toLowerCase().includes(ql)).map(t => `<button class="tp-it ${isOn(t.name) ? 'on' : ''}" data-tn="${esc(t.name)}"><span class="tdot" style="--tc:${t.color}"></span><span class="tp-name">${esc(t.name)}</span><span class="tp-ck">✓</span></button>`).join('')
+    list.innerHTML = S.tags.filter(t => t.name.toLowerCase().includes(ql)).map(t => `<button class="tp-it ${isOn(t.name) ? 'on' : ''}" data-tn="${esc(t.name)}"><span class="tdot" data-pat="${patOf(t.color)}" style="--tc:${t.color}"></span><span class="tp-name">${esc(t.name)}</span><span class="tp-ck">✓</span></button>`).join('')
       + (q && !tagByName(q) ? `<button class="tp-it tp-new" data-create="1">＋ Create “${esc(q)}”</button>` : '')
       + (!S.tags.length && !q ? '<div class="tp-empty">No tags yet — type a name to create one.</div>' : '');
   };
@@ -1420,7 +1732,7 @@ async function retagNotes(oldName, newName) {
 }
 async function manageTags() {
   const count = n => [...S.index.values()].filter(e => !e.deletedAt && hasTag(e, n)).length;
-  const body = () => S.tags.length ? S.tags.map((t, i) => `<div class="mt-row"><button class="tag" style="--tc:${t.color}" data-mtc="${i}" title="Change color">${esc(t.name)}</button><span class="mt-n">${count(t.name)} note${count(t.name) === 1 ? '' : 's'}</span><button class="btn" data-mtr="${i}">Rename</button><button class="icon-btn" data-mtd="${i}" title="Delete tag">🗑</button></div>`).join('') : '<p>No tags yet. Create one from a note (🏷 + Tag) or a card’s ⋯ menu.</p>';
+  const body = () => S.tags.length ? S.tags.map((t, i) => `<div class="mt-row"><button class="tag" data-pat="${patOf(t.color)}" style="--tc:${t.color}" data-mtc="${i}" title="Change color">${esc(t.name)}</button><span class="mt-n">${count(t.name)} note${count(t.name) === 1 ? '' : 's'}</span><button class="btn" data-mtr="${i}">Rename</button><button class="icon-btn" data-mtd="${i}" title="Delete tag">🗑</button></div>`).join('') : '<p>No tags yet. Create one from a note (🏷 + Tag) or a card’s ⋯ menu.</p>';
   await modal(`<h3>🏷 Tags</h3><p class="small">Click a tag to change its color. Each tag gets its own color.</p><div id="mtList">${body()}</div><div class="actions"><button class="btn" data-v="null">Done</button></div>`, {wide: true, onOpen: m => {
     const redraw = () => { m.querySelector('#mtList').innerHTML = body(); render(); };
     m.addEventListener('click', async ev => {
@@ -1436,7 +1748,7 @@ async function manageTags() {
   }});
 }
 async function togglePin(id) { const e = S.index.get(id); await patchNote(id, {pinned: !e.pinned, changedAt: Date.now()}); render(); }
-async function setColor(id, c) { await patchNote(id, {color: c, changedAt: Date.now()}); if (ED.note?.id === id) $('#edPopup').style.setProperty('--cc', c); render(); }
+async function setColor(id, c) { await patchNote(id, {color: c, changedAt: Date.now()}); if (ED.note?.id === id) { $('#edPopup').style.setProperty('--cc', c); $('#edPopup').dataset.pat = patOf(c); } render(); }
 async function confirmDeleteNote(id) {
   const e = S.index.get(id);
   if (!(await confirmBox('Delete this note?', `“${esc(e?.title || 'Untitled')}” will move to <b>Recently deleted</b>. You can restore it for 30 days.`))) return false;
@@ -1547,7 +1859,7 @@ let tiltCard = null, tiltRAF = 0;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function resetTilt(c) { if (c) ['--rx', '--ry', '--mx', '--my'].forEach(v => c.style.removeProperty(v)); }
 view.addEventListener('pointermove', e => {
-  if (e.pointerType !== 'mouse' || reduceMotion.matches) return;
+  if (e.pointerType !== 'mouse' || reduceMotion.matches || isMono()) return;
   const c = e.target.closest('.card');
   if (c !== tiltCard) { resetTilt(tiltCard); tiltCard = c; }
   if (!c || tiltRAF) return;
@@ -1578,13 +1890,15 @@ async function openSettings() {
   const opts = sortEntries([...live]).slice(0, 1000).map(e => `<option value="${e.id}">${esc((e.title || 'Untitled').slice(0, 60))} — ${esc(folderById(e.folderId)?.name || '')}</option>`).join('');
   const pref = getThemePref();
   modal(`<h3>⚙️ Settings</h3>
-    <div><h4>Appearance</h4><div class="seg" id="sTheme">${[['system', '🖥 System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']].map(([k, l]) => `<button data-theme-pick="${k}" class="${pref === k ? 'sel' : ''}">${l}</button>`).join('')}</div></div>
+    <div><h4>Appearance</h4><div class="row"><div class="seg" id="sTheme">${[['system', '🖥 System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']].map(([k, l]) => `<button data-theme-pick="${k}" class="${pref === k ? 'sel' : ''}">${l}</button>`).join('')}</div>
+      <div class="seg" id="sMono">${[['0', '🎨 Colour'], ['1', '◐ Black & white']].map(([k, l]) => `<button data-mono-pick="${k}" class="${(getMono() ? '1' : '0') === k ? 'sel' : ''}">${l}</button>`).join('')}</div></div></div>
     <div class="set-sec"><h4>Notes folder</h4>${folderState}<div class="row">${S.fsSupported ? `${S.storedHandle && !S.connected ? '<button class="btn primary" id="sRe">🔓 Reconnect</button>' : ''}<button class="btn" id="sChange">📁 ${S.storedHandle ? 'Change folder…' : 'Choose folder…'}</button>` : ''}</div></div>
     <div class="set-sec"><h4>Backup</h4><p class="small">One .json file with all folders and notes (including Recently deleted). Images stay as files in each folder’s /attachments/.</p>
       <div class="row"><button class="btn ${S.connected ? '' : 'primary big'}" id="sExp">⬇ Export backup</button><button class="btn" id="sImp">⬆ Import backup</button></div></div>
     <div class="set-sec"><h4>Export a note as Markdown</h4>${live.length ? `<div class="row"><select id="sMd" style="flex:1;min-width:200px">${opts}</select><button class="btn" id="sMdBtn">⬇ .md</button></div>` : '<p class="small">No notes yet.</p>'}</div>
     <div class="set-sec"><h4>Storage</h4><p class="small">${S.folders.length} folders · ${live.length} notes · ${all.length - live.length} in Recently deleted · about ${fmtBytes(bytes)} of notes${est}${S.persisted ? ' · protected from automatic clearing ✓' : ''}</p></div>
     <div class="actions"><button class="btn" data-v="null">Close</button></div>`, {wide: true, onOpen: (m, close) => {
+      m.querySelector('#sMono').onclick = ev => { const b = ev.target.closest('[data-mono-pick]'); if (!b) return; setMono(b.dataset.monoPick === '1'); m.querySelectorAll('[data-mono-pick]').forEach(x => x.classList.toggle('sel', x === b)); };
       m.querySelector('#sTheme').onclick = ev => { const b = ev.target.closest('[data-theme-pick]'); if (!b) return; setTheme(b.dataset.themePick); m.querySelectorAll('[data-theme-pick]').forEach(x => x.classList.toggle('sel', x === b)); };
       m.querySelector('#sRe')?.addEventListener('click', () => { close(); reconnect(); });
       m.querySelector('#sChange')?.addEventListener('click', () => { close(); chooseFolder(); });
@@ -1685,7 +1999,7 @@ function showEditor(note, isNew) {
   hydrate();
   $('#edDate').textContent = dfLong.format(new Date(note.created));
   $('#edBack').title = 'Close (Esc) — your note is kept';
-  const pp = $('#edPopup'); pp.style.setProperty('--cc', note.color); pp.classList.remove('closing');
+  const pp = $('#edPopup'); pp.style.setProperty('--cc', note.color); pp.dataset.pat = patOf(note.color); pp.classList.remove('closing');
   renderEdTags(); applyDailyMode();
   const e = S.index.get(note.id);
   setStatus(isNew ? 'New page' : e?.dirty ? (S.connected ? 'Waiting to save to folder…' : statusFor('local')[0]) : statusFor(S.connected ? 'disk' : 'local')[0], e?.dirty && !S.connected && S.mode === 'fs' ? 'warn' : '');
