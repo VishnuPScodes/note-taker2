@@ -1074,7 +1074,7 @@ function cardHTML(e, i, showFolder) {
     <button class="pin" data-pin="${e.id}" title="${e.pinned ? 'Unpin' : 'Pin to top'}">📌</button>
     <h3>${e.title ? esc(e.title) : '<span style="opacity:.45">Untitled</span>'}</h3>
     <div class="pv">${esc(pv)}</div>
-    <div class="meta"><span>${fmtDate(e.updated)}</span>${ck}${fl}</div>
+    <div class="meta"><span title="Created ${esc(dfLong.format(new Date(e.created)))} · last edited ${esc(fmtDate(e.updated))}">${fmtDate(e.created)}</span>${ck}${fl}</div>
     <button class="icon-btn menu-btn" data-cmenu="${e.id}" title="Note options">⋯</button></div>`;
 }
 function sortEntries(arr) {
