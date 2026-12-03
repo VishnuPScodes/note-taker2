@@ -75,13 +75,13 @@ select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--mx,22%) var(--my,0%),rgba(255,255,255,.6),rgba(255,255,255,0) 60%),linear-gradient(165deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%,rgba(0,0,0,.045)),var(--noise);pointer-events:none}
 
 .card:hover,.card:focus-visible{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.025);transition:transform .14s ease-out,box-shadow .3s;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.05),0 2px 3px rgba(0,0,0,.06),0 12px 20px -6px rgba(60,40,20,.2),0 32px 46px -18px rgba(60,40,20,.5)}
-.card h3{position:relative;font-family:var(--title);font-weight:800;font-size:16.5px;line-height:1.3;margin:0 26px 6px 0;word-break:break-word}
+.card h3{position:relative;font-family:var(--title);font-weight:800;font-size:16.5px;line-height:1.3;margin:0 0 6px;word-break:break-word}
 .card .pv{position:relative;font-family:var(--hand2);font-size:13.5px;line-height:1.55;color:#4b463f;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;word-break:break-word}
-.card .meta{position:relative;display:flex;align-items:center;gap:6px 8px;margin-top:10px;font-size:12px;color:#6d665c;flex-wrap:wrap;padding-right:26px}
+.card .meta{position:relative;display:flex;align-items:center;gap:6px 8px;margin-top:10px;font-size:12px;color:#6d665c;flex-wrap:wrap;padding-right:62px}
 .card .chk{background:rgba(255,255,255,.65);padding:1px 7px;border-radius:999px;font-weight:600}
 .card .chk.done{color:#22763b}
 .card .fl{background:rgba(0,0,0,.06);padding:1px 7px;border-radius:999px}
-.card .pin{position:absolute;top:8px;right:8px;border:0;background:transparent;font-size:16px;opacity:.22;filter:grayscale(1);transition:.15s;width:28px;height:28px;border-radius:8px;padding:0}
+.card .pin{position:absolute;bottom:6px;right:36px;border:0;background:transparent;font-size:15px;opacity:0;filter:grayscale(1);transition:.15s;width:28px;height:28px;border-radius:8px;padding:0}
 .card .pin:hover{opacity:.85;background:rgba(255,255,255,.5)}
 .card.pinned .pin{opacity:1;filter:none}
 .card .menu-btn{position:absolute;bottom:6px;right:6px;width:28px;height:28px;font-size:16px;opacity:0}
@@ -136,9 +136,9 @@ select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:
 .toast{background:#2d2a26;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:pop .2s;text-align:center}
 .toast.warn{background:#8a5a00}
 /* editor desk + paper */
-.desk{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:3vh 24px;background:rgba(40,32,20,.38);backdrop-filter:blur(3px);animation:fade .2s}
+.desk{position:fixed;inset:0;z-index:50;background:rgba(40,32,20,.3);backdrop-filter:blur(2px);animation:fade .2s}
 .desk.leaving{animation:fadeOut .17s forwards}
-.ed-popup{--cc:#fff4bf;color:#2d2a26;color-scheme:light;width:min(880px,100%);height:min(92vh,980px);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 30px 80px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05);background-color:var(--cc);background-image:radial-gradient(circle at 12% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 50%),var(--noise);animation:popupIn .32s cubic-bezier(.2,.8,.3,1) backwards}
+.ed-popup{--cc:#fff4bf;color:#2d2a26;color-scheme:light;position:fixed;left:calc(50% - 440px);top:4vh;width:min(880px,100%);height:min(92vh,980px);resize:both;min-width:380px;min-height:300px;max-width:100vw;max-height:100vh;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 30px 80px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05);background-color:var(--cc);background-image:radial-gradient(circle at 12% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 50%),var(--noise);animation:popupIn .32s cubic-bezier(.2,.8,.3,1) backwards}
 @keyframes popupIn{from{opacity:0;transform:translateY(18px) scale(.95)}}
 @keyframes fadeOut{to{opacity:0}}
 .ed-chrome{flex:none;z-index:5;background:color-mix(in srgb,var(--cc) 93%,#000);border-bottom:1px solid rgba(0,0,0,.06)}
@@ -222,7 +222,7 @@ select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:
   .board{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px}
   .folders{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:18px 10px}
   .desk{padding:0}
-  .ed-popup{width:100%;height:100%;border-radius:0}
+  .ed-popup{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0;resize:none}
   .paper-wrap{padding:4px 0 20px}
   .paper{padding:6px 18px calc(var(--lh)*2) 18px}
   .ed figure.photo{max-width:100%}
@@ -280,11 +280,6 @@ select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:
 [data-theme="dark"] .ctx hr{border-top-color:#3d3730}
 [data-theme="dark"] .toast{background:#ece6dc;color:#1b1916}
 [data-theme="dark"] .toast.warn{background:#f2c56b;color:#2a1f05}
-/* dark theme: darker backdrop; the open note keeps its card colour, just like the cards */
-[data-theme="dark"] .desk{background:rgba(0,0,0,.55)}
-[data-theme="dark"] .ed-popup{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 30px 80px rgba(0,0,0,.6)}
-[data-theme="dark"] .ed-popup .btn:not(.primary){background:#fff;border-color:#d8d0c2;color:#2d2a26}
-[data-theme="dark"] .ed-popup .icon-btn:hover{background:rgba(0,0,0,.06)}
 [data-theme="dark"] .slash{background:#2a2723;box-shadow:0 12px 36px rgba(0,0,0,.5),0 0 0 1px #3d3730}
 [data-theme="dark"] .slash .it .ic{background:#36322c}
 [data-theme="dark"] .slash .it.act{background:#2c3a55}
@@ -347,6 +342,154 @@ select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:
 [data-theme="dark"] .rem-scrim{background:rgba(0,0,0,.3)}
 [data-theme="dark"] .rem-alert{background:#2a2723;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 1px #3d3730}
 [data-theme="dark"] .ra-txt small{color:#a59c8f}
+
+/* ---------- window-style note popup ---------- */
+.ed-top{cursor:grab;user-select:none;-webkit-user-select:none}
+.ed-top.dragging{cursor:grabbing}
+.ed-top button{cursor:pointer}
+.lights{display:flex;gap:8px;align-items:center;padding:0 6px 0 2px;flex:none}
+.light{width:13px;height:13px;border-radius:50%;border:0;padding:0;position:relative;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25)}
+.light.red{background:#ff5f57}.light.yellow{background:#febc2e}.light.green{background:#28c840}
+.light::after{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:900;line-height:1;color:rgba(0,0,0,.55);opacity:0;transition:opacity .15s}
+.lights:hover .light::after{opacity:1}
+.light.red::after{content:"×"}.light.yellow::after{content:"–"}.light.green::after{content:"+"}
+.ed-popup.max{left:10px!important;top:10px!important;width:calc(100vw - 20px)!important;height:calc(100vh - 20px)!important;resize:none}
+.ed-popup.anim{transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+/* ---------- tags ---------- */
+.tag{--tc:#6366f1;display:inline-flex;align-items:center;gap:4px;height:21px;padding:0 9px;border:0;border-radius:999px;font:inherit;font-size:11px;font-weight:800;letter-spacing:.02em;color:#fff;white-space:nowrap;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 70%,#fff),var(--tc) 85%);box-shadow:0 2px 6px -2px color-mix(in srgb,var(--tc) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.4);text-shadow:0 1px 1px rgba(0,0,0,.18)}
+button.tag{cursor:pointer;transition:transform .15s,opacity .15s,box-shadow .15s}
+button.tag:hover{transform:translateY(-1px)}
+.tag.dim{opacity:.45}
+.tag.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--tc)}
+.tag.more{--tc:#94a3b8}
+.tag .x{opacity:.75;font-size:13px;margin-right:-3px;cursor:pointer}
+.tag .x:hover{opacity:1}
+.tdot{width:10px;height:10px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 22%,transparent);flex:none}
+.tagbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-6px 0 20px}
+.tagbar .tb-l{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px}
+.tagbar .tb-clear,.tagbar .tb-manage{border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;padding:3px 7px;border-radius:8px}
+.tagbar .tb-clear:hover,.tagbar .tb-manage:hover{background:rgba(0,0,0,.06);color:var(--ink)}
+.card .ctags{position:relative;display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;margin:-8px -6px 8px 20px}
+.ed-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 10px;min-height:22px}
+.ed-tags .add-tag{border:1px dashed rgba(0,0,0,.25);background:rgba(255,255,255,.45);border-radius:999px;height:22px;padding:0 10px;font-size:11.5px;font-weight:700;color:#4b5563}
+.ed-tags .add-tag:hover{background:rgba(255,255,255,.85)}
+.tagpick{width:250px;padding:8px}
+.tagpick .tp-in{width:100%;border:1px solid #ddd5c7;border-radius:9px;padding:7px 10px;font:inherit;font-size:14px;outline:none;margin-bottom:6px;background:#fff;color:inherit}
+.tagpick .tp-in:focus{border-color:var(--accent)}
+.tp-list{max-height:240px;overflow:auto}
+.tagpick .tp-it{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:7px 8px;border-radius:8px;font-size:14px;text-align:left}
+.tagpick .tp-it:hover{background:#f1ede5}
+.tp-name{flex:1;font-weight:600}
+.tp-ck{opacity:0;color:var(--accent);font-weight:900}
+.tp-it.on .tp-ck{opacity:1}
+.tagpick .tp-new{color:var(--accent);font-weight:700}
+.tp-empty{font-size:13px;color:#8a8174;padding:8px}
+.mt-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eee5d8}
+.mt-row .mt-n{flex:1;font-size:13px;color:#8a8174}
+/* ---------- cards, folders, drag & drop ---------- */
+.card:hover:not(.pinned) .pin{opacity:.45}
+.card.dragging,.folder.dragging{opacity:.35}
+.card.drop-before{box-shadow:inset 5px 0 0 var(--accent),0 10px 20px -8px rgba(0,0,0,.3)}
+.card.drop-after{box-shadow:inset -5px 0 0 var(--accent),0 10px 20px -8px rgba(0,0,0,.3)}
+.folder.drop-into{background:rgba(59,130,246,.12);outline:2px dashed var(--accent);outline-offset:-3px}
+.folder.drop-into .fi{transform:scale(1.08) translateY(-3px)}
+.folder.drop-before{box-shadow:inset 4px 0 0 var(--accent)}
+.folder.drop-after{box-shadow:inset -4px 0 0 var(--accent)}
+.crumbs a.drop-into{background:rgba(59,130,246,.15);outline:2px dashed var(--accent);border-radius:8px;padding:0 6px}
+.folders.sub{margin-bottom:26px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.split{display:inline-flex}
+.split .btn:first-child{border-top-right-radius:0;border-bottom-right-radius:0}
+.split .btn:last-child{border-top-left-radius:0;border-bottom-left-radius:0;padding:8px 10px;border-left:1px solid rgba(255,255,255,.35)}
+.sub-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px}
+/* ---------- daily log pad ---------- */
+.daily-hero{display:none}
+.ed-popup.daily .paper-head{display:none}
+.ed-popup.daily .daily-hero{display:flex;align-items:center;gap:14px;margin:16px 0 10px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.4));box-shadow:inset 0 1px 0 #fff,0 10px 24px -14px rgba(60,40,20,.45)}
+.dh-date{display:flex;align-items:center;gap:12px}
+.dh-day{font-size:46px;font-weight:800;line-height:1;letter-spacing:-.04em;color:#1f2a44}
+.dh-wd{font-weight:800;font-size:16px;color:#1f2a44}
+.dh-mo{font-size:12.5px;color:#6b7280;font-weight:700}
+.dh-greet{flex:1;text-align:center;font-size:14px;font-weight:700;color:#4b5563}
+.dh-ring{--p:0;position:relative;width:58px;height:58px;border-radius:50%;flex:none;background:conic-gradient(#22c55e calc(var(--p) * 1%),rgba(0,0,0,.09) 0);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dh-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.dh-ring b,.dh-ring small{position:relative;line-height:1.15}
+.dh-ring b{font-size:13px;font-weight:800;color:#1f2a44}
+.dh-ring small{font-size:9.5px;color:#6b7280;font-weight:700}
+.dh-nav{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.75);font-size:20px;font-weight:800;color:#374151;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dh-nav:hover:not(:disabled){background:#fff}
+.dh-nav:disabled{opacity:.3;cursor:default}
+.ed-popup.daily .ed h2{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#6b7280;margin:18px 0 6px;padding-bottom:5px;border-bottom:1.5px solid rgba(0,0,0,.08)}
+@media (max-width:680px){.dh-greet{display:none}.dh-day{font-size:38px}}
+/* ---------- more blocks & colours ---------- */
+.ed h3{font-family:var(--title);font-weight:700;font-size:15.5px;line-height:1.4;margin:6px 0 2px;color:#334155}
+.ed .callout{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;margin:8px 0;border-radius:14px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25)}
+.ed .callout[data-kind="warn"]{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
+.ed .callout[data-kind="success"]{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.32)}
+.ed .callout[data-kind="note"]{background:rgba(236,72,153,.1);border-color:rgba(236,72,153,.28)}
+.ed .co-ic{cursor:pointer;user-select:none;font-size:17px;line-height:var(--lh)}
+.ed .co-body{flex:1;min-width:0}
+.ed pre.codeblock{margin:8px 0;padding:12px 14px;border-radius:12px;background:#1e293b;color:#e2e8f0;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ed pre.codeblock code{background:none;color:inherit;padding:0;font-size:inherit}
+.ed table.tbl{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0;border:1px solid rgba(0,0,0,.12);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.45)}
+.ed .tbl th,.ed .tbl td{padding:6px 10px;text-align:left;vertical-align:top;border-right:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08);min-width:60px}
+.ed .tbl th{background:rgba(255,255,255,.65);font-weight:700;font-size:13.5px}
+.ed .tbl tr>*:last-child{border-right:0}
+.ed .tbl tr:last-child>td{border-bottom:0}
+.ed .hl-b{background:linear-gradient(100deg,rgba(96,165,250,.15),rgba(96,165,250,.5) 4%,rgba(96,165,250,.4) 92%,rgba(96,165,250,.2))}
+.ed .hl-o{background:linear-gradient(100deg,rgba(251,146,60,.15),rgba(251,146,60,.5) 4%,rgba(251,146,60,.4) 92%,rgba(251,146,60,.2))}
+.tc-a{font-weight:900;border-bottom:3px solid;border-image:linear-gradient(90deg,#e11d48,#f59e0b,#16a34a,#2563eb,#9333ea) 1;padding:0 2px}
+/* ---------- dark theme: dimmed note window + new pieces ---------- */
+[data-theme="dark"] .desk{background:rgba(0,0,0,.55)}
+[data-theme="dark"] .ed-popup{color:#ece6dc;color-scheme:dark;background-color:color-mix(in srgb,var(--cc) 30%,#1b1916);background-color:oklch(from var(--cc) .32 calc(c * 1.8) h);background-image:radial-gradient(circle at 12% 0%,rgba(255,255,255,.07),rgba(255,255,255,0) 50%),var(--noise);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+[data-theme="dark"] .ed-chrome{background:rgba(0,0,0,.22);border-bottom-color:rgba(255,255,255,.07)}
+[data-theme="dark"] .ed-status{color:#c9bfae}
+[data-theme="dark"] .ed-status.ok{color:#8fd8a5}
+[data-theme="dark"] .ed-status.warn{color:#f2c56b}
+[data-theme="dark"] .ed-popup .btn:not(.primary){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#ece6dc}
+[data-theme="dark"] .ed-popup .icon-btn:hover{background:rgba(255,255,255,.1)}
+[data-theme="dark"] .toolbar button{background:rgba(255,255,255,.08);color:#ece6dc}
+[data-theme="dark"] .toolbar button:hover{background:rgba(255,255,255,.16)}
+[data-theme="dark"] .toolbar button.on{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+[data-theme="dark"] .toolbar .sep{background:rgba(255,255,255,.14)}
+[data-theme="dark"] #edTitle,[data-theme="dark"] .dh-day,[data-theme="dark"] .dh-wd,[data-theme="dark"] .dh-ring b{color:#f5f0e6}
+[data-theme="dark"] #edTitle::placeholder,[data-theme="dark"] .ed.ph::before{color:rgba(255,255,255,.3)}
+[data-theme="dark"] .paper-date,[data-theme="dark"] .dh-mo,[data-theme="dark"] .dh-greet,[data-theme="dark"] .dh-ring small{color:rgba(255,255,255,.6)}
+[data-theme="dark"] .ed{color:#e6e0d4;caret-color:#ff9a8a}
+[data-theme="dark"] .ed h1,[data-theme="dark"] .ed h2,[data-theme="dark"] .ed h3{color:#f5efe3}
+[data-theme="dark"] .ed-popup.daily .ed h2{color:rgba(255,255,255,.55);border-bottom-color:rgba(255,255,255,.12)}
+[data-theme="dark"] .ed ul.todo>li::before{border-color:rgba(255,255,255,.55);background-color:rgba(255,255,255,.06)}
+[data-theme="dark"] .ed ul.todo>li[data-checked="true"]::before{background-color:#3b82f6;border-color:#3b82f6}
+[data-theme="dark"] .ed ul.todo>li[data-checked="true"]{color:rgba(255,255,255,.45);text-decoration-color:rgba(255,255,255,.4)}
+[data-theme="dark"] .ed blockquote{border-left-color:rgba(255,255,255,.35);color:#cfd6e2}
+[data-theme="dark"] .ed hr{background:rgba(255,255,255,.16)}
+[data-theme="dark"] .ed code{background:rgba(255,255,255,.1);color:#ffb38a}
+[data-theme="dark"] .ed pre.codeblock{background:rgba(0,0,0,.38)}
+[data-theme="dark"] .ed a{color:#8ab4ff}
+[data-theme="dark"] .ed mark{color:#1d1b18}
+[data-theme="dark"] .ed .hl-y{background:rgba(255,226,60,.85)}
+[data-theme="dark"] .ed .hl-g{background:rgba(130,225,130,.85)}
+[data-theme="dark"] .ed .hl-p{background:rgba(255,150,200,.85)}
+[data-theme="dark"] .ed .hl-b{background:rgba(125,180,255,.85)}
+[data-theme="dark"] .ed .hl-o{background:rgba(255,170,90,.85)}
+[data-theme="dark"] .ed .tg-arrow{color:rgba(255,255,255,.6)}
+[data-theme="dark"] .ed .tg-body{border-left-color:rgba(255,255,255,.2)}
+[data-theme="dark"] .ed .dd{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
+[data-theme="dark"] .ed .dd[data-state="done"]{background:rgba(90,190,120,.2);border-color:#4f9a66}
+[data-theme="dark"] .ed .dd[data-state="progress"]{background:rgba(240,180,80,.18);border-color:#a8813a}
+[data-theme="dark"] .ed a.file-att{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#e6e0d4}
+[data-theme="dark"] .ed table.tbl{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+[data-theme="dark"] .ed .tbl th,[data-theme="dark"] .ed .tbl td{border-color:rgba(255,255,255,.1)}
+[data-theme="dark"] .ed .tbl th{background:rgba(255,255,255,.08)}
+[data-theme="dark"] .ed [style*="color"]{filter:brightness(1.45) saturate(1.1)}
+[data-theme="dark"] .ed-tags .add-tag{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.75)}
+[data-theme="dark"] .ed-popup.daily .daily-hero{background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+[data-theme="dark"] .dh-ring{background:conic-gradient(#22c55e calc(var(--p) * 1%),rgba(255,255,255,.12) 0)}
+[data-theme="dark"] .dh-ring::before{background:#26231f}
+[data-theme="dark"] .dh-nav{background:rgba(255,255,255,.1);color:#ece6dc}
+[data-theme="dark"] .tagpick .tp-in{background:#1b1916;border-color:#3d3730}
+[data-theme="dark"] .tagpick .tp-it:hover{background:#36322c}
+[data-theme="dark"] .tagbar .tb-clear:hover,[data-theme="dark"] .tagbar .tb-manage:hover{background:rgba(255,255,255,.08)}
+[data-theme="dark"] .mt-row{border-bottom-color:#34302a}
 </style>
 </head>
 <body>
@@ -366,9 +509,10 @@ select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:
 <div id="editorView" class="desk hidden">
  <div class="ed-popup" id="edPopup" role="dialog" aria-modal="true">
   <div class="ed-chrome">
-    <div class="ed-top">
-      <button class="btn" id="edBack" title="Close (Esc)">✕ Close</button>
+    <div class="ed-top" id="edBar" title="Drag to move · double-click to expand">
+      <div class="lights"><button class="light red" id="edBack" title="Close (Esc)"></button><button class="light yellow" id="edFit" title="Default size"></button><button class="light green" id="edMax" title="Expand / restore"></button></div>
       <div class="ed-status" id="edStatus"></div>
+      <button class="icon-btn" id="edExpand" title="Expand / restore (or double-click the bar)">⤢</button>
       <button class="color-dot" id="edColor" title="Card color"></button>
       <button class="icon-btn" id="edMore" title="More options">⋯</button>
       <button class="btn primary" id="edSave" title="Save and close (Ctrl/Cmd+S saves without closing)">Save</button>
@@ -379,21 +523,28 @@ select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:
       <span class="sep"></span>
       <button data-cmd="h1" title="Heading 1"><b>H1</b></button>
       <button data-cmd="h2" title="Heading 2"><b>H2</b></button>
+      <button data-cmd="h3" title="Heading 3"><b>H3</b></button>
       <span class="sep"></span>
       <button data-cmd="bold" title="Bold (Ctrl/Cmd+B)"><b>B</b></button>
       <button data-cmd="italic" title="Italic (Ctrl/Cmd+I)"><i>I</i></button>
       <button data-cmd="underline" title="Underline (Ctrl/Cmd+U)"><u>U</u></button>
       <button data-cmd="strike" title="Strikethrough"><s>S</s></button>
+      <button data-cmd="color" title="Text color"><span class="tc-a">A</span></button>
       <span class="sep"></span>
       <button data-cmd="hl-y" title="Yellow highlighter"><span class="hl-dot" style="background:#ffe45c"></span></button>
       <button data-cmd="hl-g" title="Green highlighter"><span class="hl-dot" style="background:#94e494"></span></button>
       <button data-cmd="hl-p" title="Pink highlighter"><span class="hl-dot" style="background:#ffa3cf"></span></button>
+      <button data-cmd="hl-b" title="Blue highlighter"><span class="hl-dot" style="background:#93c5fd"></span></button>
+      <button data-cmd="hl-o" title="Orange highlighter"><span class="hl-dot" style="background:#fdba74"></span></button>
       <span class="sep"></span>
       <button data-cmd="ul" title="Bullet list (Tab / Shift+Tab to nest)">• List</button>
       <button data-cmd="ol" title="Numbered list">1. List</button>
       <button data-cmd="todo" title="Checklist">☑ To-do</button>
       <button data-cmd="toggle" title="Toggle block">▸ Toggle</button>
       <button data-cmd="dropdown" title="Dropdown selector">▾ Select</button>
+      <button data-cmd="callout" title="Callout box">💡 Callout</button>
+      <button data-cmd="table" title="Table (Tab moves to the next cell)">▦ Table</button>
+      <button data-cmd="codeblock" title="Code block">{ } Code</button>
       <span class="sep"></span>
       <button data-cmd="quote" title="Quote">❝</button>
       <button data-cmd="divider" title="Divider line">―</button>
@@ -405,10 +556,12 @@ select.sort{border:1px solid #ddd5c7;background:#fff;border-radius:10px;padding:
   </div>
   <div class="paper-wrap" id="edScroll">
     <div class="paper" id="paper">
+      <div class="daily-hero" id="dailyHero"></div>
       <div class="paper-head">
         <div class="paper-date" id="edDate"></div>
         <input id="edTitle" placeholder="Title…" autocomplete="off" maxlength="200">
       </div>
+      <div class="ed-tags" id="edTags"></div>
       <div id="ed" class="ed" contenteditable="true" spellcheck="true" data-ph="Start writing…  (type / for commands)"></div>
     </div>
   </div>
@@ -448,9 +601,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const LH = 32, DAY = 864e5, TRASH = '_trash', ATT = 'attachments', APPFILE = 'app-data.json';
-const PALETTE = ['#dbeafe','#d1fae5','#fde2ef','#ffe5cc','#e8e1ff','#fff4bf','#ffd9d0','#cdf3f1','#f2ddf6','#e2ecd6','#e0f2fe','#f6ead9'];
-const PALETTE_NAMES = ['Light blue','Mint green','Light pink','Peach','Lavender','Butter yellow','Light coral','Aqua','Lilac','Pale sage','Sky','Sand'];
+const PALETTE = ['#dbeafe','#d1fae5','#fde2ef','#ffe5cc','#e8e1ff','#fff4bf','#ffd9d0','#cdf3f1','#f2ddf6','#e2ecd6','#e0f2fe','#f6ead9','#ecfccb','#ffe4e6','#e0e7ff','#fef3c7'];
+const PALETTE_NAMES = ['Light blue','Mint green','Light pink','Peach','Lavender','Butter yellow','Light coral','Aqua','Lilac','Pale sage','Sky','Sand','Lime','Rose','Periwinkle','Cream'];
 const FOLDER_COLORS = {blue:['#a3d2fb','#56a8ee'],green:['#ade5b3','#55b866'],purple:['#d3b8f6','#9a6ad9'],orange:['#ffcd90','#f39a3d'],yellow:['#ffe692','#efbf2a'],red:['#ffaca6','#e45f57'],gray:['#d6d9de','#9ba1a9']};
+const TAG_COLORS = ['#6366f1','#ec4899','#f59e0b','#10b981','#0ea5e9','#8b5cf6','#ef4444','#14b8a6','#f97316','#84cc16','#d946ef','#06b6d4','#e11d48','#22c55e','#3b82f6','#a855f7'];
 
 const S = {
   fsSupported: typeof window.showDirectoryPicker === 'function',
@@ -458,7 +612,7 @@ const S = {
   root: null,            // directory handle with permission granted
   storedHandle: null,    // remembered handle (maybe needs permission)
   connected: false, syncing: false, lastSync: 0, persisted: false,
-  folders: [], appData: {updated: 0}, appDirty: false,
+  folders: [], tags: [], tagFilter: null, appData: {updated: 0}, appDirty: false,
   index: new Map(),      // id -> lightweight entry (no full content)
   purgeQ: [], lastColor: null,
   view: {name: 'home'}, sort: 'updated', query: '',
@@ -466,16 +620,34 @@ const S = {
 const stamp = x => Math.max(x.updated || 0, x.changedAt || 0);
 const folderById = id => S.folders.find(f => f.id === id);
 const sortedFolders = () => [...S.folders].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+const childFolders = pid => sortedFolders().filter(f => (f.parentId || null) === (pid || null));
+function fchain(f) { const out = []; let x = f, n = 0; while (x && n++ < 64) { out.unshift(x); x = x.parentId ? folderById(x.parentId) : null; } return out; }
+const fpath = f => fchain(f).map(x => x.dir).join('/');
+const fullName = f => fchain(f).map(x => x.name).join(' › ');
+function descendants(id) { const out = []; const walk = pid => S.folders.filter(f => f.parentId === pid).forEach(c => { out.push(c); walk(c.id); }); walk(id); return out; }
+const tagByName = n => S.tags.find(t => t.name.toLowerCase() === String(n || '').trim().toLowerCase());
+const hasTag = (e, n) => (e.tags || []).some(t => t.toLowerCase() === String(n).toLowerCase());
+function hsl2hex(h, s, l) { s /= 100; l /= 100; const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); }
+function newTagColor(pref) { const used = new Set(S.tags.map(t => t.color.toLowerCase())); if (pref && !used.has(pref)) return pref; return TAG_COLORS.find(c => !used.has(c)) || hsl2hex(Math.round(S.tags.length * 137.508) % 360, 68, 52); }
+async function ensureTag(name) {
+  name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 30); if (!name) return null;
+  let t = tagByName(name);
+  if (!t) { t = {name, color: newTagColor(name.toLowerCase() === 'daily log' ? '#f59e0b' : null)}; S.tags.push(t); await saveAppData(); }
+  return t;
+}
+function tagChip(name, extra = '') { const t = tagByName(name); return `<span class="tag" style="--tc:${t ? t.color : '#94a3b8'}">${esc(t ? t.name : name)}${extra}</span>`; }
+async function syncTagsFromNotes() { let added = false; for (const e of S.index.values()) for (const n of e.tags || []) if (n && !tagByName(n)) { S.tags.push({name: String(n).slice(0, 30), color: newTagColor()}); added = true; } if (added) await saveAppData(); }
 const toTs = v => { if (typeof v === 'number') return v; const t = Date.parse(v); return isNaN(t) ? null : t; };
 const ymd = ts => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const slug = s => (s || 'untitled').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'untitled';
 const noteFileName = n => `${ymd(n.created)}_${slug(n.title)}_${n.id}.json`;
 const idFromFile = name => (name.match(/_([a-z0-9]+)\.json$/i) || [])[1] || null;
 const safeDirName = n => (n || 'Folder').replace(/[\\/:*?"<>|\x00-\x1f]/g, '-').replace(/^[.\s]+|[.\s]+$/g, '').slice(0, 80) || 'Folder';
-function uniqueDir(name, exceptId) {
+function uniqueDir(name, exceptId, parentId = null) {
   const base = safeDirName(name); let d = base, i = 2;
-  const used = new Set(S.folders.filter(f => f.id !== exceptId).map(f => f.dir.toLowerCase()));
-  while (used.has(d.toLowerCase()) || d.toLowerCase() === TRASH) d = `${base} (${i++})`;
+  const used = new Set(S.folders.filter(f => f.id !== exceptId && (f.parentId || null) === (parentId || null)).map(f => f.dir.toLowerCase()));
+  used.add(parentId ? ATT : TRASH);
+  while (used.has(d.toLowerCase())) d = `${base} (${i++})`;
   return d;
 }
 const fmtBytes = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
@@ -508,7 +680,7 @@ function pickFile(accept) {
 function sanitize(html, paste = false) {
   const t = document.createElement('template'); t.innerHTML = html || '';
   t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,title,form,input,textarea,button,svg,video,audio,canvas,noscript').forEach(x => x.remove());
-  const allowed = new Set(['P','DIV','BR','H1','H2','UL','OL','LI','B','STRONG','I','EM','U','S','STRIKE','DEL','A','CODE','BLOCKQUOTE','HR','MARK','SPAN','PRE']);
+  const allowed = new Set(['P','DIV','BR','H1','H2','UL','OL','LI','B','STRONG','I','EM','U','S','STRIKE','DEL','A','CODE','BLOCKQUOTE','HR','MARK','SPAN','PRE','H3','TABLE','THEAD','TBODY','TR','TD','TH']);
   t.content.querySelectorAll('*').forEach(el => {
     for (const a of [...el.attributes]) {
       const n = a.name.toLowerCase();
@@ -517,7 +689,7 @@ function sanitize(html, paste = false) {
     }
     if (paste) {
       if (el.tagName === 'IMG' || el.tagName === 'FIGURE') el.remove();
-      else if (/^H[3-6]$/.test(el.tagName)) { const h = document.createElement('h2'); h.append(...el.childNodes); el.replaceWith(h); }
+      else if (/^H[3-6]$/.test(el.tagName)) { const h = document.createElement('h3'); h.append(...el.childNodes); el.replaceWith(h); }
       else if (!allowed.has(el.tagName)) el.replaceWith(...el.childNodes);
     }
   });
@@ -533,12 +705,14 @@ function buildEntry(note, prev = {}) {
   const t = document.createElement('template'); t.innerHTML = note.content || '';
   const f = t.content;
   const total = f.querySelectorAll('ul.todo > li').length, done = f.querySelectorAll('ul.todo > li[data-checked="true"]').length;
-  f.querySelectorAll('p,div,h1,h2,li,blockquote,hr,figure').forEach(el => el.append('\n'));
+  f.querySelectorAll('.co-ic').forEach(x => x.remove());
+  f.querySelectorAll('p,div,h1,h2,h3,li,blockquote,hr,figure,pre,tr').forEach(el => el.append('\n'));
+  f.querySelectorAll('td,th').forEach(el => el.append(' '));
   f.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
   const text = (f.textContent || '').replace(/[ ]/g, ' ').replace(/​/g, '').replace(/[ \t]+/g, ' ').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n').trim();
   return {
     ...prev, id: note.id, folderId: note.folderId, title: note.title || '', color: note.color || PALETTE[0], pinned: !!note.pinned,
-    created: note.created, updated: note.updated, changedAt: note.changedAt || 0, tags: note.tags || [],
+    created: note.created, updated: note.updated, changedAt: note.changedAt || 0, tags: note.tags || [], order: typeof note.order === 'number' ? note.order : null,
     preview: text.slice(0, 240), text: text.slice(0, 12000).toLowerCase(), checks: total ? [done, total] : null,
     size: (note.content || '').length + (note.title || '').length + 400,
     deletedAt: note.deletedAt || null, folderName: note.folderName || prev.folderName || ''
@@ -550,8 +724,8 @@ function normNote(d, fallbackTs) {
     id: String(d.id || '').replace(/[^a-z0-9]/gi, ''), folderId: d.folderId || null, folderName: d.folder || d.folderName || '',
     title: String(d.title || ''), content: typeof d.content === 'string' ? d.content : (d.text ? String(d.text).split('\n').map(l => `<p>${esc(l) || '<br>'}</p>`).join('') : ''),
     color: /^#[0-9a-f]{6}$/i.test(d.color || '') ? d.color : PALETTE[0], pinned: !!d.pinned, created,
-    updated: toTs(d.updated) || created, changedAt: toTs(d.changedAt) || 0, tags: Array.isArray(d.tags) ? d.tags.map(String) : [],
-    attachments: Array.isArray(d.attachments) ? d.attachments.map(String) : [], deletedAt: toTs(d.deletedAt) || null
+    updated: toTs(d.updated) || created, changedAt: toTs(d.changedAt) || 0, tags: Array.isArray(d.tags) ? d.tags.map(x => String(x).trim()).filter(Boolean) : [],
+    attachments: Array.isArray(d.attachments) ? d.attachments.map(String) : [], deletedAt: toTs(d.deletedAt) || null, order: Number.isFinite(d.order) ? d.order : null
   };
 }
 
@@ -588,7 +762,8 @@ async function verifyPerm(h, ask) {
   if ((await h.queryPermission(o)) === 'granted') return true;
   return ask ? (await h.requestPermission(o)) === 'granted' : false;
 }
-const dirH = (name, create = true, parent = S.root) => parent.getDirectoryHandle(name, {create});
+async function dirH(path, create = true, parent = S.root) { let d = parent; for (const seg of String(path).split('/').filter(Boolean)) d = await d.getDirectoryHandle(seg, {create}); return d; }
+async function parentOf(path) { const segs = String(path).split('/').filter(Boolean), last = segs.pop(); return {parent: segs.length ? await dirH(segs.join('/')) : S.root, name: last}; }
 async function attDir(folderDir, create = true) { return (await dirH(folderDir, create)).getDirectoryHandle(ATT, {create}); }
 async function writeFile(dir, name, data) {
   const fh = await dir.getFileHandle(name, {create: true});
@@ -616,6 +791,7 @@ function diskOp(fn) { const p = diskChain.then(fn); diskChain = p.catch(() => {}
 function diskNoteJSON(n, folderName) {
   const o = {app: 'paper-notes', version: 1, id: n.id, title: n.title, folder: folderName, folderId: n.folderId, color: n.color, pinned: !!n.pinned,
     created: new Date(n.created).toISOString(), updated: new Date(n.updated).toISOString(), tags: n.tags || [], attachments: n.attachments || [], content: n.content || ''};
+  if (typeof n.order === 'number') o.order = n.order;
   if (n.changedAt) o.changedAt = new Date(n.changedAt).toISOString();
   if (n.deletedAt) o.deletedAt = new Date(n.deletedAt).toISOString();
   return JSON.stringify(o, null, 2);
@@ -626,7 +802,7 @@ async function writeEntryToDisk(id) {
   const note = await DB.get('notes', id); if (!note) return;
   const rev = e.rev;
   const folder = folderById(note.folderId);
-  const dirName = note.deletedAt ? TRASH : folder?.dir;
+  const dirName = note.deletedAt ? TRASH : folder ? fpath(folder) : null;
   if (!dirName) throw new Error('Folder missing for note ' + id);
   const name = noteFileName(note);
   const fh = await writeFile(await dirH(dirName), name, diskNoteJSON(note, folder?.name || note.folderName || ''));
@@ -676,15 +852,16 @@ async function flushDirty() {
 }
 function appDataJSON() {
   return JSON.stringify({app: 'paper-notes', version: 1, updated: new Date(S.appData.updated || Date.now()).toISOString(),
-    folders: sortedFolders().map(f => ({id: f.id, name: f.name, color: f.color, order: f.order, dir: f.dir, created: f.created}))}, null, 2);
+    folders: sortedFolders().map(f => ({id: f.id, name: f.name, color: f.color, order: f.order, dir: f.dir, parentId: f.parentId || null, created: f.created})),
+    tags: S.tags.map(t => ({name: t.name, color: t.color}))}, null, 2);
 }
 async function saveAppData() {
   S.appData.updated = Date.now(); S.appDirty = true;
-  await meta.set('appData', {updated: S.appData.updated, folders: S.folders}); await meta.set('appDirty', true);
+  await meta.set('appData', {updated: S.appData.updated, folders: S.folders, tags: S.tags}); await meta.set('appDirty', true);
   if (S.connected) await writeAppData();
   updateBadge();
 }
-async function writeAppDataRaw() { for (const f of S.folders) await dirH(f.dir); await writeFile(S.root, APPFILE, appDataJSON()); }
+async function writeAppDataRaw() { for (const f of S.folders) await dirH(fpath(f)); await writeFile(S.root, APPFILE, appDataJSON()); }
 async function writeAppData() {
   try { await diskOp(writeAppDataRaw); S.appDirty = false; await meta.set('appDirty', false); return true; }
   catch (e) { onDiskError(e); return false; }
@@ -702,6 +879,7 @@ async function syncWithDisk() {
   finally { S.syncing = false; }
   await flushDirty();
   await purgeOldTrash();
+  await syncTagsFromNotes();
   updateBadge(); render();
   if (stats.imported || stats.updated) toast(`Synced with folder: ${stats.imported} new, ${stats.updated} updated notes`);
 }
@@ -720,17 +898,19 @@ async function syncInner() {
       if (!df || !df.id || merged.some(m => m.id === df.id)) continue;
       const cf = byId.get(df.id);
       merged.push(cf && cacheNewer ? cf : {id: String(df.id), name: String(df.name || df.dir || 'Folder'), color: FOLDER_COLORS[df.color] ? df.color : 'blue',
-        order: Number.isFinite(df.order) ? df.order : merged.length, dir: safeDirName(df.dir || df.name), created: toTs(df.created) || Date.now()});
+        order: Number.isFinite(df.order) ? df.order : merged.length, dir: safeDirName(df.dir || df.name), created: toTs(df.created) || Date.now(), parentId: df.parentId ? String(df.parentId) : null});
       byId.delete(df.id);
     }
     for (const cf of byId.values()) merged.push(cf);
     S.folders = merged;
+    if (Array.isArray(disk.tags)) for (const t of disk.tags) if (t && t.name && !tagByName(t.name)) S.tags.push({name: String(t.name).slice(0, 30), color: /^#[0-9a-f]{6}$/i.test(t.color || '') ? t.color : newTagColor()});
   }
   // 2) sub-folders on disk that the app doesn't know yet become folders
   const dirs = new Map();
   for await (const [name, h] of S.root.entries()) if (h.kind === 'directory' && name !== TRASH && !name.startsWith('.')) dirs.set(name, h);
   let maxOrder = Math.max(0, ...S.folders.map(f => f.order || 0));
-  for (const name of dirs.keys()) if (!S.folders.some(f => f.dir === name)) S.folders.push({id: uid(), name, color: 'blue', order: ++maxOrder, dir: name, created: Date.now()});
+  for (const name of dirs.keys()) if (!S.folders.some(f => !f.parentId && f.dir === name)) S.folders.push({id: uid(), name, color: 'blue', order: ++maxOrder, dir: name, parentId: null, created: Date.now()});
+  for (const f of S.folders) if (f.parentId && !folderById(f.parentId)) f.parentId = null;
   // 3) notes: compare every file with the cache; newer "updated" wins
   const seen = new Set();
   const scan = async (dirName, handle, folder) => {
@@ -761,7 +941,15 @@ async function syncInner() {
       } catch (err) { console.warn('Skipped file', name, err); }
     }
   };
-  for (const f of S.folders) await scan(f.dir, dirs.get(f.dir) || await dirH(f.dir), f);
+  const queue = S.folders.filter(f => !f.parentId), doneF = new Set();
+  while (queue.length) {
+    const f = queue.shift(); if (doneF.has(f.id)) continue; doneF.add(f.id);
+    const path = fpath(f), h = await dirH(path);
+    await scan(path, h, f);
+    for await (const [name, hh] of h.entries()) if (hh.kind === 'directory' && name !== ATT && !name.startsWith('.') && !S.folders.some(c => c.parentId === f.id && c.dir === name))
+      S.folders.push({id: uid(), name, color: f.color, order: ++maxOrder, dir: name, parentId: f.id, created: Date.now()});
+    queue.push(...S.folders.filter(c => c.parentId === f.id && !doneF.has(c.id)));
+  }
   try { await scan(TRASH, await dirH(TRASH, false), null); } catch {}
   // 4) notes in cache but not on disk
   const now = Date.now();
@@ -778,7 +966,7 @@ async function syncInner() {
   await DB.putMany('index', [...S.index.values()]);
   // 5) save merged folder list + any dirty notes
   S.appData.updated = Math.max(S.appData.updated || 0, now);
-  await meta.set('appData', {updated: S.appData.updated, folders: S.folders});
+  await meta.set('appData', {updated: S.appData.updated, folders: S.folders, tags: S.tags});
   await writeAppDataRaw(); S.appDirty = false; await meta.set('appDirty', false);
   for (const e of [...S.index.values()].filter(x => x.dirty)) { try { await writeEntryToDisk(e.id); } catch (err) { console.warn(err); } }
   return stats;
@@ -816,7 +1004,7 @@ async function chooseFolder() {
   S.storedHandle = h; await meta.set('dir', h); await meta.set('skipFolder', false);
   hideWelcome();
   if (old && !same) { // bring images along from the previous folder
-    await diskOp(async () => { for (const f of S.folders) { try { const src = await (await old.getDirectoryHandle(f.dir)).getDirectoryHandle(ATT); await copyDir(src, await (await h.getDirectoryHandle(f.dir, {create: true})).getDirectoryHandle(ATT, {create: true})); } catch {} } });
+    await diskOp(async () => { for (const f of S.folders) { try { const src = await (await dirH(fpath(f), false, old)).getDirectoryHandle(ATT); await copyDir(src, await (await dirH(fpath(f), true, h)).getDirectoryHandle(ATT, {create: true})); } catch {} } });
   }
   await connect(h);
   toast(`Notes folder connected: “${h.name}” ✓`);
@@ -870,14 +1058,14 @@ async function restoreNote(id) {
   if (!f) f = await createFolder(e.folderName || 'Restored notes', 'gray');
   const note = await DB.get('notes', id);
   if (S.connected && note?.attachments?.length) {
-    await diskOp(async () => { const t = await (await dirH(TRASH)).getDirectoryHandle(ATT).catch(() => null); if (t) await copyAttachments(note.attachments, t, await attDir(f.dir)); }).catch(console.warn);
+    await diskOp(async () => { const t = await (await dirH(TRASH)).getDirectoryHandle(ATT).catch(() => null); if (t) await copyAttachments(note.attachments, t, await attDir(fpath(f))); }).catch(console.warn);
   }
   return patchNote(id, {deletedAt: null, folderId: f.id, changedAt: Date.now()});
 }
 async function moveNote(id, toId) {
   const note = await DB.get('notes', id); const from = folderById(note.folderId), to = folderById(toId);
   if (!to || !note) return;
-  if (S.connected && from && note.attachments?.length) await diskOp(async () => copyAttachments(note.attachments, await attDir(from.dir), await attDir(to.dir))).catch(console.warn);
+  if (S.connected && from && note.attachments?.length) await diskOp(async () => copyAttachments(note.attachments, await attDir(fpath(from)), await attDir(fpath(to)))).catch(console.warn);
   return patchNote(id, {folderId: toId, changedAt: Date.now()});
 }
 async function duplicateNote(id) {
@@ -885,35 +1073,46 @@ async function duplicateNote(id) {
   await saveNote({...n, id: uid(), title: (n.title || 'Untitled') + ' (copy)', pinned: false, created: now, updated: now, changedAt: now, color: nextColor(), deletedAt: null});
   render(); toast('Note duplicated');
 }
-async function createFolder(name, color = 'blue') {
-  const f = {id: uid(), name, color, order: Math.max(0, ...S.folders.map(x => x.order || 0)) + 1, dir: uniqueDir(name), created: Date.now()};
+async function createFolder(name, color = 'blue', parentId = null) {
+  const f = {id: uid(), name, color, order: Math.max(0, ...S.folders.map(x => x.order || 0)) + 1, dir: uniqueDir(name, null, parentId), parentId: parentId || null, created: Date.now()};
   S.folders.push(f); await saveAppData(); return f;
 }
-async function renameFolder(f, name, color) {
-  if (name !== f.name) {
-    const newDir = uniqueDir(name, f.id);
-    if (S.connected && newDir !== f.dir) {
-      try {
-        await diskOp(async () => { const src = await dirH(f.dir); await copyDir(src, await dirH(newDir)); await rm(S.root, f.dir, true); });
-      } catch (e) { onDiskError(e); toast('Could not rename the folder on disk — nothing was changed.', 'warn'); return; }
-      const changed = []; for (const e of S.index.values()) if (e.dirDisk === f.dir) { e.dirDisk = newDir; e.diskMtime = null; changed.push(e); }
-      await DB.putMany('index', changed);
-    }
-    f.name = name; f.dir = newDir;
+async function relocateFolder(f, parentId, name) {
+  parentId = parentId || null;
+  const oldPath = fpath(f);
+  let newDir = uniqueDir(name, f.id, parentId);
+  if ((f.parentId || null) === parentId && newDir.toLowerCase() === f.dir.toLowerCase()) newDir = f.dir; // case-only rename: keep the folder on disk as is
+  const newPath = (parentId ? fpath(folderById(parentId)) + '/' : '') + newDir;
+  if (S.connected && newPath !== oldPath) {
+    try { await diskOp(async () => { await copyDir(await dirH(oldPath), await dirH(newPath)); const {parent, name: last} = await parentOf(oldPath); await rm(parent, last, true); }); }
+    catch (e) { onDiskError(e); toast('Could not update the folder on disk — nothing was changed.', 'warn'); return false; }
+    const changed = [];
+    for (const e of S.index.values()) if (e.dirDisk && (e.dirDisk === oldPath || e.dirDisk.startsWith(oldPath + '/'))) { e.dirDisk = newPath + e.dirDisk.slice(oldPath.length); e.diskMtime = null; changed.push(e); }
+    await DB.putMany('index', changed);
   }
-  f.color = color; await saveAppData(); render();
+  f.name = name; f.dir = newDir; f.parentId = parentId; await saveAppData(); return true;
+}
+async function renameFolder(f, name, color) { if (name !== f.name && !(await relocateFolder(f, f.parentId, name))) return; f.color = color; await saveAppData(); render(); }
+async function moveFolder(f, parentId) {
+  parentId = parentId || null;
+  if ((f.parentId || null) === parentId) return;
+  if (parentId === f.id || descendants(f.id).some(x => x.id === parentId)) { toast('A folder can’t go inside itself', 'warn'); return; }
+  if (needsConnection()) return;
+  if (await relocateFolder(f, parentId, f.name)) { render(); toast(parentId ? `Moved into “${folderById(parentId).name}”` : 'Moved to Home'); }
 }
 async function deleteFolder(f) {
-  const ids = [...S.index.values()].filter(e => e.folderId === f.id && !e.deletedAt).map(e => e.id);
-  for (const id of ids) await trashNote(id);
-  if (S.connected) {
-    const allSafe = ids.every(id => !S.index.get(id)?.dirty);
-    if (allSafe) await diskOp(async () => {
-      try { const a = await attDir(f.dir, false); await copyDir(a, await (await dirH(TRASH)).getDirectoryHandle(ATT, {create: true})); } catch (e) { if (e.name !== 'NotFoundError') throw e; }
-      await rm(S.root, f.dir, true);
+  const all = [f, ...descendants(f.id)], ids = new Set(all.map(x => x.id));
+  const noteIds = [...S.index.values()].filter(e => ids.has(e.folderId) && !e.deletedAt).map(e => e.id);
+  for (const id of noteIds) await trashNote(id);
+  if (S.connected && noteIds.every(id => !S.index.get(id)?.dirty)) {
+    const paths = all.map(fpath), top = fpath(f);
+    await diskOp(async () => {
+      const tAtt = await (await dirH(TRASH)).getDirectoryHandle(ATT, {create: true});
+      for (const p of paths) { try { await copyDir(await attDir(p, false), tAtt); } catch (e) { if (e.name !== 'NotFoundError') throw e; } }
+      const {parent, name} = await parentOf(top); await rm(parent, name, true);
     }).catch(e => { console.warn(e); toast('Folder removed from the app; some files stayed on disk to be safe.', 'warn'); });
   }
-  S.folders = S.folders.filter(x => x !== f); await saveAppData();
+  S.folders = S.folders.filter(x => !ids.has(x.id)); await saveAppData();
 }
 
 /* ============================== Status UI ============================== */
@@ -1053,14 +1252,22 @@ function render() {
 }
 function counts() { const c = {}; for (const e of S.index.values()) if (!e.deletedAt) c[e.folderId] = (c[e.folderId] || 0) + 1; return c; }
 function folderHTML(f, n, i) {
-  const [l, d] = FOLDER_COLORS[f.color] || FOLDER_COLORS.blue;
-  return `<div class="folder" role="button" tabindex="0" data-fid="${f.id}" style="--fl:${l};--fd:${d};animation-delay:${Math.min(i, 20) * 25}ms" title="${esc(f.name)}">
-    <div class="fi"><div class="back"></div><div class="sheet s2"></div><div class="sheet"></div><div class="front"><span class="count">${n}</span></div></div>
+  const [l, d] = FOLDER_COLORS[f.color] || FOLDER_COLORS.blue, subs = S.folders.filter(x => x.parentId === f.id).length;
+  return `<div class="folder" role="button" tabindex="0" draggable="true" data-fid="${f.id}" style="--fl:${l};--fd:${d};animation-delay:${Math.min(i, 20) * 25}ms" title="${esc(f.name)}">
+    <div class="fi"><div class="back"></div><div class="sheet s2"></div><div class="sheet"></div><div class="front"><span class="count">${n}${subs ? ` · 📁${subs}` : ''}</span></div></div>
     <div class="fname">${esc(f.name)}</div><button class="icon-btn more" data-fmenu="${f.id}" title="Folder options">⋯</button></div>`;
 }
+function tagBarHTML() {
+  if (!S.tags.length) return '';
+  const f = S.tagFilter && S.tagFilter.toLowerCase();
+  return `<div class="tagbar"><span class="tb-l">Tags</span>${S.tags.map(t => `<button class="tag ${f ? (t.name.toLowerCase() === f ? 'sel' : 'dim') : ''}" style="--tc:${t.color}" data-tagf="${esc(t.name)}">${esc(t.name)}</button>`).join('')}${f ? '<button class="tb-clear" data-tagf="">✕ Clear</button>' : ''}<button class="tb-manage" data-act="manageTags" title="Rename, recolor or delete tags">✎ Manage</button></div>`;
+}
 function renderHome(anim) {
-  const c = counts(), fs = sortedFolders();
-  view.innerHTML = `<div class="${anim ? 'view-in' : ''}"><div class="section-head"><h2>My folders</h2><button class="btn primary" data-act="newFolder">+ New Folder</button></div>
+  const c = counts(), fs = childFolders(null);
+  const tagged = S.tagFilter ? sortEntries([...S.index.values()].filter(e => !e.deletedAt && hasTag(e, S.tagFilter))) : null;
+  view.innerHTML = `<div class="${anim ? 'view-in' : ''}"><div class="section-head"><h2>My folders</h2><button class="btn" data-act="daily" title="Open or start today’s daily log">📅 Today’s log</button><button class="btn primary" data-act="newFolder">+ New Folder</button></div>
+    ${tagBarHTML()}
+    ${tagged ? `<p class="sub-label">Tagged “${esc(S.tagFilter)}” · ${tagged.length}</p>${tagged.length ? `<div class="board">${tagged.map((e, i) => cardHTML(e, i, true)).join('')}</div>` : '<div class="empty sm">No notes with this tag yet</div>'}<p class="sub-label" style="margin-top:30px">Folders</p>` : ''}
     ${fs.length ? `<div class="folders">${fs.map((f, i) => folderHTML(f, c[f.id] || 0, i)).join('')}
       <div class="folder new-folder" role="button" tabindex="0" data-act="newFolder" style="--fl:#eee;--fd:#ddd"><div class="fi"><div class="back"></div><div class="front">+</div></div><div class="fname">New Folder</div></div></div>`
     : `<div class="empty">No folders yet — make your first one 📁<small>Folders keep your project notes together. Click “+ New Folder”.</small></div>`}</div>`;
@@ -1069,36 +1276,48 @@ function tiltFor(id) { let h = 0; for (const ch of id) h = (h * 31 + ch.charCode
 function cardHTML(e, i, showFolder) {
   const ck = e.checks ? `<span class="chk ${e.checks[0] === e.checks[1] ? 'done' : ''}">☑ ${e.checks[0]}/${e.checks[1]} done</span>` : '';
   const fl = showFolder ? `<span class="fl">📁 ${esc(folderById(e.folderId)?.name || '')}</span>` : '';
-  const pv = (e.preview || '').split('\n').slice(0, 3).join('\n');
-  return `<div class="card ${e.pinned ? 'pinned' : ''}" tabindex="0" data-nid="${e.id}" style="--cc:${e.color};--tilt:${tiltFor(e.id)}deg;animation-delay:${Math.min(i, 24) * 22}ms">
-    <button class="pin" data-pin="${e.id}" title="${e.pinned ? 'Unpin' : 'Pin to top'}">📌</button>
-    <h3>${e.title ? esc(e.title) : '<span style="opacity:.45">Untitled</span>'}</h3>
+  const pv = (e.preview || '').split('\n').slice(0, 3).join('\n'), tags = e.tags || [];
+  const tg = tags.length ? `<div class="ctags">${tags.slice(0, 3).map(n => tagChip(n)).join('')}${tags.length > 3 ? `<span class="tag more">+${tags.length - 3}</span>` : ''}</div>` : '';
+  return `<div class="card ${e.pinned ? 'pinned' : ''}" tabindex="0" draggable="true" data-nid="${e.id}" style="--cc:${e.color};--tilt:${tiltFor(e.id)}deg;animation-delay:${Math.min(i, 24) * 22}ms">
+    ${tg}<h3>${e.title ? esc(e.title) : '<span style="opacity:.45">Untitled</span>'}</h3>
     <div class="pv">${esc(pv)}</div>
     <div class="meta"><span title="Created ${esc(dfLong.format(new Date(e.created)))} · last edited ${esc(fmtDate(e.updated))}">${fmtDate(e.created)}</span>${ck}${fl}</div>
+    <button class="pin" data-pin="${e.id}" title="${e.pinned ? 'Unpin' : 'Pin to top'}">📌</button>
     <button class="icon-btn menu-btn" data-cmenu="${e.id}" title="Note options">⋯</button></div>`;
 }
 function sortEntries(arr) {
-  const by = {updated: (a, b) => b.updated - a.updated, created: (a, b) => b.created - a.created, title: (a, b) => (a.title || '￿').localeCompare(b.title || '￿', undefined, {sensitivity: 'base', numeric: true})}[S.sort] || ((a, b) => b.updated - a.updated);
+  const by = {updated: (a, b) => b.updated - a.updated, created: (a, b) => b.created - a.created,
+    title: (a, b) => (a.title || '￿').localeCompare(b.title || '￿', undefined, {sensitivity: 'base', numeric: true}),
+    custom: (a, b) => ((a.order ?? 1e15) - (b.order ?? 1e15)) || (b.created - a.created)}[S.sort] || ((a, b) => b.updated - a.updated);
   return arr.sort((a, b) => (b.pinned - a.pinned) || by(a, b));
 }
 function renderFolder(id, anim) {
-  const f = folderById(id);
-  const notes = sortEntries([...S.index.values()].filter(e => e.folderId === id && !e.deletedAt));
+  const f = folderById(id), c = counts(), subs = childFolders(id);
+  let notes = [...S.index.values()].filter(e => e.folderId === id && !e.deletedAt);
+  if (S.tagFilter) notes = notes.filter(e => hasTag(e, S.tagFilter));
+  notes = sortEntries(notes);
   view.innerHTML = `<div class="${anim ? 'view-in' : ''}"><div class="section-head">
-      <div class="crumbs"><a data-act="home">Home</a><span>›</span><span class="cur">${esc(f.name)}</span></div>
-      <select class="sort" id="sortSel" title="Sort notes"><option value="updated">Last edited</option><option value="created">Date created</option><option value="title">Title A–Z</option></select>
+      <div class="crumbs">${crumbsHTML(f)}</div>
+      <select class="sort" id="sortSel" title="Sort notes"><option value="updated">Last edited</option><option value="created">Date created</option><option value="title">Title A–Z</option><option value="custom">My order (drag)</option></select>
       <button class="btn" data-fmenu="${f.id}" title="Folder options">⋯</button>
-      <button class="btn primary" data-act="newNote">+ New Note</button></div>
-    ${notes.length ? `<div class="board">${notes.map((e, i) => cardHTML(e, i)).join('')}</div>` : `<div class="empty">No notes yet — start writing ✏️<small>Click “+ New Note” to create your first page.</small></div>`}</div>`;
+      <button class="btn" data-act="newFolder" title="New folder inside this one">+ Folder</button>
+      <span class="split"><button class="btn primary" data-act="newNote">+ New Note</button><button class="btn primary" data-act="tplMenu" title="New from a template">▾</button></span></div>
+    ${tagBarHTML()}
+    ${subs.length ? `<div class="folders sub">${subs.map((x, i) => folderHTML(x, c[x.id] || 0, i)).join('')}</div>` : ''}
+    ${notes.length ? `<div class="board">${notes.map((e, i) => cardHTML(e, i)).join('')}</div>` : `<div class="empty">${S.tagFilter ? 'No notes with this tag here' : 'No notes yet — start writing ✏️'}<small>Click “+ New Note”, or ▾ for templates like the Daily log.</small></div>`}</div>`;
   const sel = $('#sortSel'); sel.value = S.sort;
   sel.onchange = () => { S.sort = sel.value; meta.set('sort', S.sort); renderFolder(id); };
+}
+function crumbsHTML(f) {
+  const chain = fchain(f);
+  return '<a data-act="home" data-crumb="home">Home</a>' + chain.map((c, i) => '<span>›</span>' + (i === chain.length - 1 ? `<span class="cur">${esc(c.name)}</span>` : `<a data-open="${c.id}" data-crumb="${c.id}">${esc(c.name)}</a>`)).join('');
 }
 function renderSearch() {
   const q = S.query.trim().toLowerCase(), terms = q.split(/\s+/).filter(Boolean);
   const res = [];
   for (const e of S.index.values()) {
     if (e.deletedAt) continue;
-    const t = (e.title || '').toLowerCase(), hay = t + '\n' + (e.text || '') + '\n' + (folderById(e.folderId)?.name || '').toLowerCase();
+    const t = (e.title || '').toLowerCase(), hay = t + '\n' + (e.text || '') + '\n' + (folderById(e.folderId)?.name || '').toLowerCase() + '\n' + (e.tags || []).join(' ').toLowerCase();
     if (terms.every(x => hay.includes(x))) res.push([terms.every(x => t.includes(x)) ? 1 : 0, e]);
   }
   res.sort((a, b) => (b[0] - a[0]) || (b[1].updated - a[1].updated));
@@ -1111,30 +1330,44 @@ function openFolder(id, el) {
   else { S.view = {name: 'folder', id}; renderFolder(id, true); }
 }
 async function newFolderFlow() {
+  const parentId = S.view.name === 'folder' && !S.query && folderById(S.view.id) ? S.view.id : null;
   const r = await folderDialog(); if (!r) return;
-  const f = await createFolder(r.name, r.color); render(); toast(`Folder “${f.name}” created`);
+  const f = await createFolder(r.name, r.color, parentId); render();
+  toast(`Folder “${f.name}” created${parentId ? ` inside “${folderById(parentId).name}”` : ''}`);
 }
 function folderMenu(id, x, y) {
   const f = folderById(id); if (!f) return;
   showMenu(x, y, [
     {icon: '📂', label: 'Open', action: () => openFolder(id)},
     {icon: '✏️', label: 'Rename', action: async () => { if (needsConnection()) return; const n = await askText('Rename folder', f.name, {ok: 'Rename'}); if (n && n !== f.name) await renameFolder(f, n, f.color); }},
+    {icon: '📁', label: 'New folder inside', action: async () => { const r = await folderDialog(); if (r) { await createFolder(r.name, r.color, f.id); render(); toast(`Folder “${r.name}” created inside “${f.name}”`); } }},
+    {icon: '↪️', label: 'Move to…', action: () => folderMoveDialog(f)},
     {label: 'Folder color', swatches: Object.entries(FOLDER_COLORS).map(([k, [l, d]]) => [`linear-gradient(${l},${d})`, k, k === f.color]), onPick: (c, k) => { f.color = k; saveAppData(); render(); }},
     '-',
     {icon: '🗑', label: 'Delete folder…', danger: true, action: async () => {
       if (needsConnection()) return;
-      const n = counts()[f.id] || 0;
-      if (await confirmBox(`Delete “${f.name}”?`, n ? `Its <b>${n}</b> note${n > 1 ? 's' : ''} will move to <b>Recently deleted</b>, where you can restore them for 30 days.` : 'This empty folder will be removed.', 'Delete folder')) {
-        await deleteFolder(f); S.view = {name: 'home'}; render(); toast('Folder deleted');
+      const all = [f, ...descendants(f.id)], ids = new Set(all.map(z => z.id)), subs = all.length - 1;
+      const n = [...S.index.values()].filter(e => ids.has(e.folderId) && !e.deletedAt).length;
+      if (await confirmBox(`Delete “${f.name}”?`, `${subs ? `It has <b>${subs}</b> folder${subs > 1 ? 's' : ''} inside. ` : ''}${n ? `Its <b>${n}</b> note${n > 1 ? 's' : ''} will move to <b>Recently deleted</b>, where you can restore them for 30 days.` : 'There are no notes in it.'}`, 'Delete folder')) {
+        const parent = f.parentId; await deleteFolder(f);
+        if (S.view.name === 'folder' && ids.has(S.view.id)) S.view = parent && folderById(parent) ? {name: 'folder', id: parent} : {name: 'home'};
+        render(); toast('Folder deleted');
       }
     }},
   ]);
+}
+async function folderMoveDialog(f) {
+  const bad = new Set([f.id, ...descendants(f.id).map(z => z.id)]);
+  const opts = S.folders.filter(z => !bad.has(z.id) && z.id !== f.parentId).sort((a, b) => fullName(a).localeCompare(fullName(b)));
+  const v = await modal(`<h3>Move “${esc(f.name)}” to…</h3><div>${f.parentId ? '<button class="move-item" data-v="__home">🏠 Home (top level)</button>' : ''}${opts.map(z => { const [l, d] = FOLDER_COLORS[z.color] || FOLDER_COLORS.blue; return `<button class="move-item" data-v="${z.id}"><span class="mini-folder" style="--fl:${l};--fd:${d}"></span>${esc(fullName(z))}</button>`; }).join('') || (f.parentId ? '' : '<p>Create another folder first.</p>')}</div><div class="actions"><button class="btn" data-v="null">Cancel</button></div>`);
+  if (v) await moveFolder(f, v === '__home' ? null : v);
 }
 function cardMenu(id, x, y) {
   const e = S.index.get(id); if (!e) return;
   showMenu(x, y, [
     {icon: '📖', label: 'Open', action: () => openNote(id)},
     {icon: '📌', label: e.pinned ? 'Unpin' : 'Pin to top', action: () => togglePin(id)},
+    {icon: '🏷', label: 'Tags…', action: () => openTagPicker(x, y, () => S.index.get(id)?.tags || [], cardTagToggle(id))},
     {icon: '⧉', label: 'Duplicate', action: () => duplicateNote(id)},
     {icon: '📂', label: 'Move to another folder…', action: () => moveDialog(id)},
     {icon: '⬇️', label: 'Export as Markdown', action: () => exportMarkdown(id)},
@@ -1142,6 +1375,65 @@ function cardMenu(id, x, y) {
     '-',
     {icon: '🗑', label: 'Delete', danger: true, action: () => confirmDeleteNote(id)},
   ]);
+}
+const cardTagToggle = id => async name => {
+  const e = S.index.get(id); if (!e) return;
+  const tags = hasTag(e, name) ? e.tags.filter(t => t.toLowerCase() !== name.toLowerCase()) : [...(e.tags || []), name];
+  await patchNote(id, {tags, changedAt: Date.now()}); render();
+};
+function templateMenu(x, y) {
+  const fid = S.view.id;
+  showMenu(x, y, [
+    {icon: '📄', label: 'Blank note', action: () => newNote(fid)},
+    {icon: '📅', label: 'Daily log (today)', action: () => openTodaysLog(fid)},
+    {icon: '🤝', label: 'Meeting notes', action: () => newNote(fid, 'meeting')},
+    {icon: '🗂', label: 'Project plan', action: () => newNote(fid, 'project')},
+  ]);
+}
+function openTagPicker(x, y, getSel, toggle) {
+  closeMenu();
+  const m = document.createElement('div'); m.className = 'ctx tagpick';
+  m.innerHTML = '<input type="text" class="tp-in" placeholder="Search or create a tag…" maxlength="30"><div class="tp-list"></div>';
+  const inp = m.querySelector('.tp-in'), list = m.querySelector('.tp-list');
+  const isOn = n => getSel().some(t => t.toLowerCase() === n.toLowerCase());
+  const draw = () => {
+    const q = inp.value.trim(), ql = q.toLowerCase();
+    list.innerHTML = S.tags.filter(t => t.name.toLowerCase().includes(ql)).map(t => `<button class="tp-it ${isOn(t.name) ? 'on' : ''}" data-tn="${esc(t.name)}"><span class="tdot" style="--tc:${t.color}"></span><span class="tp-name">${esc(t.name)}</span><span class="tp-ck">✓</span></button>`).join('')
+      + (q && !tagByName(q) ? `<button class="tp-it tp-new" data-create="1">＋ Create “${esc(q)}”</button>` : '')
+      + (!S.tags.length && !q ? '<div class="tp-empty">No tags yet — type a name to create one.</div>' : '');
+  };
+  const create = async () => { const t = await ensureTag(inp.value); inp.value = ''; if (t && !isOn(t.name)) await toggle(t.name); draw(); inp.focus(); };
+  list.addEventListener('click', async ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.create) return create(); await toggle(b.dataset.tn); draw(); inp.focus(); });
+  inp.addEventListener('input', draw);
+  inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); if (inp.value.trim()) create(); } });
+  document.body.append(m); menuEl = m; draw();
+  const r = m.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px'; m.style.top = Math.max(8, Math.min(y, innerHeight - 300)) + 'px';
+  setTimeout(() => { document.addEventListener('pointerdown', menuOutside, true); inp.focus(); });
+}
+async function retagNotes(oldName, newName) {
+  for (const e of [...S.index.values()]) if (hasTag(e, oldName)) {
+    const tags = e.tags.filter(t => t.toLowerCase() !== oldName.toLowerCase()); if (newName) tags.push(newName);
+    await patchNote(e.id, {tags, changedAt: Date.now()});
+  }
+  if (S.tagFilter && S.tagFilter.toLowerCase() === oldName.toLowerCase()) S.tagFilter = newName || null;
+}
+async function manageTags() {
+  const count = n => [...S.index.values()].filter(e => !e.deletedAt && hasTag(e, n)).length;
+  const body = () => S.tags.length ? S.tags.map((t, i) => `<div class="mt-row"><button class="tag" style="--tc:${t.color}" data-mtc="${i}" title="Change color">${esc(t.name)}</button><span class="mt-n">${count(t.name)} note${count(t.name) === 1 ? '' : 's'}</span><button class="btn" data-mtr="${i}">Rename</button><button class="icon-btn" data-mtd="${i}" title="Delete tag">🗑</button></div>`).join('') : '<p>No tags yet. Create one from a note (🏷 + Tag) or a card’s ⋯ menu.</p>';
+  await modal(`<h3>🏷 Tags</h3><p class="small">Click a tag to change its color. Each tag gets its own color.</p><div id="mtList">${body()}</div><div class="actions"><button class="btn" data-v="null">Done</button></div>`, {wide: true, onOpen: m => {
+    const redraw = () => { m.querySelector('#mtList').innerHTML = body(); render(); };
+    m.addEventListener('click', async ev => {
+      const c = ev.target.closest('[data-mtc]'), rn = ev.target.closest('[data-mtr]'), dl = ev.target.closest('[data-mtd]');
+      if (c) { const t = S.tags[c.dataset.mtc], r = c.getBoundingClientRect(); showMenu(r.left, r.bottom + 6, [{label: 'Tag color', swatches: TAG_COLORS.map(x => [x, x, x === t.color]), onPick: async x => { t.color = x; await saveAppData(); redraw(); }}]); }
+      if (rn) {
+        const t = S.tags[rn.dataset.mtr], nn = ((await askText('Rename tag', t.name, {ok: 'Rename'})) || '').trim().replace(/\s+/g, ' ').slice(0, 30), clash = nn && tagByName(nn);
+        if (clash && clash !== t) toast('A tag with that name already exists', 'warn');
+        else if (nn && nn !== t.name) { await retagNotes(t.name, nn); t.name = nn; await saveAppData(); redraw(); }
+      }
+      if (dl) { const t = S.tags[dl.dataset.mtd]; if (await confirmBox(`Delete tag “${esc(t.name)}”?`, 'It will be removed from every note. The notes themselves stay.', 'Delete tag')) { await retagNotes(t.name, null); S.tags = S.tags.filter(x => x !== t); await saveAppData(); redraw(); } }
+    });
+  }});
 }
 async function togglePin(id) { const e = S.index.get(id); await patchNote(id, {pinned: !e.pinned, changedAt: Date.now()}); render(); }
 async function setColor(id, c) { await patchNote(id, {color: c, changedAt: Date.now()}); if (ED.note?.id === id) $('#edPopup').style.setProperty('--cc', c); render(); }
@@ -1151,9 +1443,9 @@ async function confirmDeleteNote(id) {
   await trashNote(id); render(); toast('Moved to Recently deleted'); return true;
 }
 async function moveDialog(id) {
-  const e = S.index.get(id), others = sortedFolders().filter(f => f.id !== e.folderId);
+  const e = S.index.get(id), others = S.folders.filter(f => f.id !== e.folderId).sort((a, b) => fullName(a).localeCompare(fullName(b)));
   if (!others.length) { toast('Create another folder first'); return null; }
-  const v = await modal(`<h3>Move to folder</h3><div>${others.map(f => { const [l, d] = FOLDER_COLORS[f.color] || FOLDER_COLORS.blue; return `<button class="move-item" data-v="${f.id}"><span class="mini-folder" style="--fl:${l};--fd:${d}"></span>${esc(f.name)}</button>`; }).join('')}</div><div class="actions"><button class="btn" data-v="null">Cancel</button></div>`);
+  const v = await modal(`<h3>Move to folder</h3><div>${others.map(f => { const [l, d] = FOLDER_COLORS[f.color] || FOLDER_COLORS.blue; return `<button class="move-item" data-v="${f.id}"><span class="mini-folder" style="--fl:${l};--fd:${d}"></span>${esc(fullName(f))}</button>`; }).join('')}</div><div class="actions"><button class="btn" data-v="null">Cancel</button></div>`);
   if (!v) return null;
   await moveNote(id, v); render(); toast(`Moved to “${folderById(v).name}”`); return v;
 }
@@ -1161,17 +1453,85 @@ async function moveDialog(id) {
 /* view interactions (event delegation) */
 view.addEventListener('click', e => {
   const t = e.target;
-  const act = t.closest('[data-act]')?.dataset.act;
+  const actEl = t.closest('[data-act]'), act = actEl?.dataset.act;
   if (act === 'newFolder') return newFolderFlow();
   if (act === 'newNote') return newNote(S.view.id);
+  if (act === 'daily') return openTodaysLog();
+  if (act === 'manageTags') return manageTags();
+  if (act === 'tplMenu') { const r = actEl.getBoundingClientRect(); return templateMenu(r.right - 220, r.bottom + 4); }
   if (act === 'home') { S.view = {name: 'home'}; return renderHome(true); }
   if (act === 'clearSearch') { S.query = ''; $('#q').value = ''; return render(); }
+  const tf = t.closest('[data-tagf]');
+  if (tf) { const v = tf.dataset.tagf; S.tagFilter = v && !(S.tagFilter && S.tagFilter.toLowerCase() === v.toLowerCase()) ? v : null; return render(); }
+  const op = t.closest('[data-open]'); if (op) return openFolder(op.dataset.open);
   const fm = t.closest('[data-fmenu]'); if (fm) { e.stopPropagation(); const r = fm.getBoundingClientRect(); return folderMenu(fm.dataset.fmenu, r.left, r.bottom + 4); }
   const pin = t.closest('[data-pin]'); if (pin) { e.stopPropagation(); return togglePin(pin.dataset.pin); }
   const cm = t.closest('[data-cmenu]'); if (cm) { e.stopPropagation(); const r = cm.getBoundingClientRect(); return cardMenu(cm.dataset.cmenu, r.left, r.bottom + 4); }
   const fol = t.closest('[data-fid]'); if (fol) return openFolder(fol.dataset.fid, fol);
   const card = t.closest('[data-nid]'); if (card) return openNote(card.dataset.nid);
 });
+/* drag & drop: cards → folders / breadcrumbs / reorder · folders → folders / reorder */
+let DRAG = null;
+function clearDrop() { $$('.drop-into,.drop-before,.drop-after').forEach(x => x.classList.remove('drop-into', 'drop-before', 'drop-after')); }
+function dropTarget(e) {
+  if (!DRAG) return null;
+  const crumb = e.target.closest('[data-crumb]');
+  if (crumb) { const id = crumb.dataset.crumb === 'home' ? null : crumb.dataset.crumb; return DRAG.kind === 'note' && !id ? null : {el: crumb, type: 'into', id}; }
+  const fol = e.target.closest('.folder[data-fid]');
+  if (fol) {
+    const fid = fol.dataset.fid;
+    if (DRAG.kind === 'folder') {
+      if (fid === DRAG.id || descendants(DRAG.id).some(x => x.id === fid)) return null;
+      const r = fol.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, df = folderById(DRAG.id), tf = folderById(fid);
+      if ((df.parentId || null) === (tf.parentId || null) && (px < .25 || px > .75)) return {el: fol, type: px < .25 ? 'before' : 'after', id: fid};
+    }
+    return {el: fol, type: 'into', id: fid};
+  }
+  const card = e.target.closest('.card[data-nid]');
+  if (card && DRAG.kind === 'note' && card.dataset.nid !== DRAG.id && S.view.name === 'folder' && !S.query && !S.tagFilter) {
+    const r = card.getBoundingClientRect(); return {el: card, type: e.clientX < r.left + r.width / 2 ? 'before' : 'after', id: card.dataset.nid};
+  }
+  return null;
+}
+view.addEventListener('dragstart', e => {
+  const card = e.target.closest?.('.card[data-nid]'), fol = e.target.closest?.('.folder[data-fid]'), el = card || fol;
+  if (!el) return;
+  resetTilt(tiltCard); tiltCard = null;
+  DRAG = card ? {kind: 'note', id: card.dataset.nid, el} : {kind: 'folder', id: fol.dataset.fid, el};
+  e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', DRAG.id);
+  requestAnimationFrame(() => el.classList.add('dragging'));
+});
+view.addEventListener('dragend', () => { DRAG?.el.classList.remove('dragging'); DRAG = null; clearDrop(); });
+view.addEventListener('dragover', e => { const t = dropTarget(e); clearDrop(); if (!t) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; t.el.classList.add('drop-' + t.type); });
+view.addEventListener('dragleave', e => { if (!view.contains(e.relatedTarget)) clearDrop(); });
+view.addEventListener('drop', async e => {
+  const t = dropTarget(e), d = DRAG; clearDrop(); if (!t || !d) return;
+  e.preventDefault();
+  if (d.kind === 'note') {
+    if (t.type === 'into') { if (S.index.get(d.id)?.folderId !== t.id) { await moveNote(d.id, t.id); render(); toast(`Moved to “${folderById(t.id).name}”`); } }
+    else await reorderNote(d.id, t.id, t.type === 'after');
+  } else {
+    const f = folderById(d.id);
+    if (t.type === 'into') await moveFolder(f, t.id); else await reorderFolder(f, folderById(t.id), t.type === 'after');
+  }
+});
+async function reorderNote(dragId, targetId, after) {
+  const list = sortEntries([...S.index.values()].filter(e => e.folderId === S.view.id && !e.deletedAt)), rest = list.filter(e => e.id !== dragId);
+  let i = rest.findIndex(e => e.id === targetId); if (i < 0) return; if (after) i++;
+  const prev = rest[i - 1], next = rest[i];
+  if (S.sort === 'custom' && list.every(e => typeof e.order === 'number')) {
+    await patchNote(dragId, {order: prev && next ? (prev.order + next.order) / 2 : prev ? prev.order + 1000 : next ? next.order - 1000 : 1000});
+  } else {
+    const ids = rest.map(e => e.id); ids.splice(i, 0, dragId);
+    for (let k = 0; k < ids.length; k++) if (S.index.get(ids[k]).order !== (k + 1) * 1000) await patchNote(ids[k], {order: (k + 1) * 1000});
+  }
+  S.sort = 'custom'; meta.set('sort', 'custom'); render();
+}
+async function reorderFolder(f, target, after) {
+  const sib = childFolders(target.parentId || null).filter(x => x.id !== f.id);
+  let i = sib.indexOf(target); if (after) i++; sib.splice(i, 0, f);
+  sib.forEach((x, k) => { x.order = k + 1; }); await saveAppData(); render();
+}
 view.addEventListener('contextmenu', e => {
   const fol = e.target.closest('[data-fid]'), card = e.target.closest('[data-nid]');
   if (fol) { e.preventDefault(); folderMenu(fol.dataset.fid, e.clientX, e.clientY); }
@@ -1236,7 +1596,7 @@ async function openSettings() {
 async function exportBackup() {
   const notes = await DB.all('notes');
   const data = {app: 'paper-notes', kind: 'backup', version: 1, exportedAt: new Date().toISOString(),
-    folders: sortedFolders().map(f => ({id: f.id, name: f.name, color: f.color, order: f.order, dir: f.dir, created: f.created})), notes, reminders: REM.list};
+    folders: sortedFolders().map(f => ({id: f.id, name: f.name, color: f.color, order: f.order, dir: f.dir, created: f.created, parentId: f.parentId || null})), tags: S.tags, notes, reminders: REM.list};
   download(`paper-notes-backup-${ymd(Date.now())}.json`, JSON.stringify(data, null, 1), 'application/json');
   toast('Backup downloaded ✓');
 }
@@ -1245,7 +1605,7 @@ async function importBackup() {
   let data; try { data = JSON.parse(await file.text()); } catch { toast('That file isn’t a valid backup.', 'warn'); return; }
   if (!data || !Array.isArray(data.notes)) { toast('That file isn’t a Paper Notes backup.', 'warn'); return; }
   let added = 0, updated = 0, fallback = null;
-  for (const df of data.folders || []) if (df?.id && !folderById(df.id)) S.folders.push({id: String(df.id), name: String(df.name || 'Folder'), color: FOLDER_COLORS[df.color] ? df.color : 'blue', order: Math.max(0, ...S.folders.map(x => x.order || 0)) + 1, dir: uniqueDir(df.dir || df.name), created: toTs(df.created) || Date.now()});
+  for (const df of data.folders || []) if (df?.id && !folderById(df.id)) S.folders.push({id: String(df.id), name: String(df.name || 'Folder'), color: FOLDER_COLORS[df.color] ? df.color : 'blue', order: Math.max(0, ...S.folders.map(x => x.order || 0)) + 1, dir: uniqueDir(df.dir || df.name, null, df.parentId || null), created: toTs(df.created) || Date.now(), parentId: df.parentId ? String(df.parentId) : null});
   for (const raw of data.notes) {
     if (!raw || !raw.id) continue;
     const n = normNote(raw); n.folderName = raw.folderName || n.folderName;
@@ -1255,6 +1615,8 @@ async function importBackup() {
     const entry = buildEntry(n, e || {}); entry.dirty = true; entry.rev = (e?.rev || 0) + 1;
     await DB.saveNote(n, entry); S.index.set(n.id, entry); e ? updated++ : added++;
   }
+  if (Array.isArray(data.tags)) for (const t of data.tags) if (t && t.name && !tagByName(t.name)) S.tags.push({name: String(t.name).slice(0, 30), color: /^#[0-9a-f]{6}$/i.test(t.color || '') ? t.color : newTagColor()});
+  await syncTagsFromNotes();
   if (Array.isArray(data.reminders)) importReminders(data.reminders); // restored reminders start paused
   await saveAppData(); if (S.connected) await flushDirty();
   render(); toast(`Backup restored: ${added} new, ${updated} updated notes ✓`, '', 5000);
@@ -1290,26 +1652,88 @@ async function openNote(id) {
   if (!note) { toast('Could not find that note', 'warn'); return; }
   showEditor(note, false);
 }
-function newNote(folderId) {
-  const now = Date.now();
-  showEditor({id: uid(), folderId, title: '', content: '', color: nextColor(), pinned: false, created: now, updated: now, changedAt: 0, tags: [], attachments: []}, true);
+const TEMPLATES = {
+  daily: {tags: ['Daily log'], title: () => 'Daily log — ' + dfLong.format(new Date()), html: () => `<h2>🎯 Top priorities</h2><ul class="todo"><li data-checked="false"><br></li><li data-checked="false"><br></li><li data-checked="false"><br></li></ul><h2>📝 Log</h2><ul><li>${dfTime.format(new Date())} — </li></ul><h2>✅ Wins</h2><ul><li><br></li></ul><h2>💡 Notes &amp; ideas</h2><p><br></p><h2>🌡 Check-in</h2><p><span class="dd" contenteditable="false" data-label="Mood" data-options="😄 Great|🙂 Good|😐 Okay|😕 Low" data-value="🙂 Good">Mood: 🙂 Good</span>&nbsp; <span class="dd" contenteditable="false" data-label="Energy" data-options="⚡ High|🔋 Medium|🪫 Low" data-value="🔋 Medium">Energy: 🔋 Medium</span></p>`},
+  meeting: {tags: ['Meeting'], title: () => 'Meeting — ' + dfDay.format(new Date()), html: () => `<p><b>Date:</b> ${esc(dfLong.format(new Date()))}</p><p><b>Attendees:</b> </p><h2>Agenda</h2><ul><li><br></li></ul><h2>Notes</h2><p><br></p><h2>Decisions</h2><ul><li><br></li></ul><h2>Action items</h2><ul class="todo"><li data-checked="false"><br></li></ul>`},
+  project: {tags: ['Project'], title: () => 'Project plan', html: () => `<p><span class="dd" contenteditable="false" data-label="Status" data-options="Not started|In progress|Blocked|Done" data-value="Not started">Status: Not started</span></p><h2>🎯 Goal</h2><p><br></p><h2>🧭 Milestones</h2><ul class="todo"><li data-checked="false"><br></li><li data-checked="false"><br></li></ul><h2>⚠️ Risks</h2><ul><li><br></li></ul><h2>📎 Notes</h2><p><br></p>`},
+};
+async function leaveCurrentNote() { if (ED.note) { await doSave(); await ED.saving; } }
+async function newNote(folderId, tpl) {
+  await leaveCurrentNote();
+  const t = tpl && TEMPLATES[tpl], now = Date.now(), tags = [];
+  if (t) for (const n of t.tags) { const tg = await ensureTag(n); if (tg) tags.push(tg.name); }
+  showEditor({id: uid(), folderId, title: t ? t.title() : '', content: t ? t.html() : '', color: nextColor(), pinned: false, created: now, updated: now, changedAt: 0, tags, attachments: []}, true);
+  if (t) { ED.isNew = false; markDirty(); }
+}
+async function openTodaysLog(folderId) {
+  await leaveCurrentNote();
+  const today = new Date().toDateString();
+  const ex = [...S.index.values()].find(e => !e.deletedAt && hasTag(e, 'Daily log') && new Date(e.created).toDateString() === today);
+  if (ex) return openNote(ex.id);
+  let fid = folderId || (S.view.name === 'folder' && folderById(S.view.id) ? S.view.id : null);
+  if (!fid) fid = (S.folders.find(f => !f.parentId && f.name === 'Daily log') || await createFolder('Daily log', 'orange')).id;
+  return newNote(fid, 'daily');
 }
 function showEditor(note, isNew) {
   closeMenu();
-  ED.note = note; ED.isNew = isNew; ED.dirty = false; ED.from = S.query ? 'search' : 'folder';
+  ED.urls.forEach(u => URL.revokeObjectURL(u)); ED.urls.clear(); ED.io.disconnect(); ED.observed = new WeakSet();
+  const wasOpen = !edView.classList.contains('hidden');
+  ED.note = note; ED.isNew = isNew; ED.dirty = false; if (!wasOpen) ED.from = S.query ? 'search' : 'folder';
+  note.tags = note.tags || [];
   edTitle.value = note.title || '';
   ed.innerHTML = sanitize(note.content) || '<p><br></p>';
   hydrate();
   $('#edDate').textContent = dfLong.format(new Date(note.created));
   $('#edBack').title = 'Close (Esc) — your note is kept';
-  $('#edPopup').style.setProperty('--cc', note.color);
+  const pp = $('#edPopup'); pp.style.setProperty('--cc', note.color); pp.classList.remove('closing');
+  renderEdTags(); applyDailyMode();
   const e = S.index.get(note.id);
   setStatus(isNew ? 'New page' : e?.dirty ? (S.connected ? 'Waiting to save to folder…' : statusFor('local')[0]) : statusFor(S.connected ? 'disk' : 'local')[0], e?.dirty && !S.connected && S.mode === 'fs' ? 'warn' : '');
-  $('#edPopup').classList.remove('closing');
-  edView.classList.remove('hidden', 'leaving'); const pp = $('#edPopup'); pp.style.animation = 'none'; void pp.offsetWidth; pp.style.animation = ''; $('#edScroll').scrollTop = 0; document.body.style.overflow = 'hidden';
+  edView.classList.remove('hidden', 'leaving');
+  if (!wasOpen) { pp.style.animation = 'none'; void pp.offsetWidth; pp.style.animation = ''; winApply(winClamp(winLoad() || winDefault())); }
+  $('#edScroll').scrollTop = 0; document.body.style.overflow = 'hidden';
   updatePh();
-  setTimeout(() => { if (isNew) edTitle.focus(); else placeCaret(ed, true); }, 80);
+  setTimeout(() => {
+    if (isNew && !note.title) return edTitle.focus();
+    const blank = note.content && [...ed.querySelectorAll('li,p')].find(x => !x.textContent.trim() && !x.querySelector('.dd'));
+    if (isNew && blank) placeCaret(blank, false); else placeCaret(ed, true);
+  }, 80);
 }
+/* tags inside the open note */
+function renderEdTags() {
+  const n = ED.note; if (!n) return;
+  $('#edTags').innerHTML = (n.tags || []).map(t => tagChip(t, `<span class="x" data-untag="${esc(t)}" title="Remove tag">×</span>`)).join('') + '<button class="add-tag" id="edAddTag" title="Add or create a tag">🏷 + Tag</button>';
+}
+function toggleEdTag(name) {
+  const n = ED.note; if (!n) return;
+  n.tags = hasTag(n, name) ? n.tags.filter(t => t.toLowerCase() !== name.toLowerCase()) : [...(n.tags || []), name];
+  ED.isNew = false; renderEdTags(); applyDailyMode(); markDirty();
+}
+$('#edTags').addEventListener('click', e => {
+  const x = e.target.closest('[data-untag]'); if (x) return toggleEdTag(x.dataset.untag);
+  const b = e.target.closest('#edAddTag'); if (b) { const r = b.getBoundingClientRect(); openTagPicker(r.left, r.bottom + 6, () => ED.note?.tags || [], name => toggleEdTag(name)); }
+});
+/* daily log pad */
+const isDaily = n => hasTag(n || {}, 'Daily log');
+function applyDailyMode() { const on = !!ED.note && isDaily(ED.note); $('#edPopup').classList.toggle('daily', on); if (on) renderDailyHero(); }
+const todoCount = () => [ed.querySelectorAll('ul.todo > li[data-checked="true"]').length, ed.querySelectorAll('ul.todo > li').length];
+function renderDailyHero() {
+  const n = ED.note, d = new Date(n.created), logs = [...S.index.values()].filter(e => !e.deletedAt && isDaily(e) && e.id !== n.id);
+  const prev = logs.filter(e => e.created < n.created).sort((a, b) => b.created - a.created)[0], next = logs.filter(e => e.created > n.created).sort((a, b) => a.created - b.created)[0];
+  const isToday = d.toDateString() === new Date().toDateString(), h = new Date().getHours();
+  const greet = isToday ? (h < 12 ? 'Good morning ☀️' : h < 17 ? 'Good afternoon 🌤' : 'Good evening 🌙') : 'Looking back 📖 · <button class="linkish" data-dh="today">Go to today</button>';
+  $('#dailyHero').innerHTML = `<button class="dh-nav" data-dh="${prev ? prev.id : ''}" ${prev ? '' : 'disabled'} title="Previous log">‹</button>
+    <div class="dh-date"><div class="dh-day">${d.getDate()}</div><div><div class="dh-wd">${d.toLocaleDateString(undefined, {weekday: 'long'})}</div><div class="dh-mo">${d.toLocaleDateString(undefined, {month: 'long', year: 'numeric'})}</div></div></div>
+    <div class="dh-greet">${greet}</div><div class="dh-ring" id="dhRing" title="Checklist progress"></div>
+    <button class="dh-nav" data-dh="${next ? next.id : ''}" ${next ? '' : 'disabled'} title="Next log">›</button>`;
+  updateDailyRing();
+}
+function updateDailyRing() { const r = $('#dhRing'); if (!r) return; const [done, total] = todoCount(); r.style.setProperty('--p', total ? Math.round(done / total * 100) : 0); r.innerHTML = `<b>${total ? done + '/' + total : '–'}</b><small>done</small>`; }
+$('#dailyHero').addEventListener('click', async e => {
+  const b = e.target.closest('[data-dh]'); if (!b || b.disabled || !b.dataset.dh) return;
+  if (b.dataset.dh === 'today') return openTodaysLog(ED.note?.folderId);
+  await leaveCurrentNote(); openNote(b.dataset.dh);
+});
 function statusFor(r) {
   if (r === 'disk') return ['Saved to folder ✓', 'ok'];
   if (r === 'error') return ['Saved locally – will retry writing to folder…', 'warn'];
@@ -1325,7 +1749,7 @@ function serialize() {
 }
 function markDirty() {
   if (!ED.note) return;
-  ED.dirty = true; setStatus('Editing…');
+  ED.dirty = true; setStatus('Editing…'); if ($('#edPopup').classList.contains('daily')) updateDailyRing();
   clearTimeout(ED.timer); ED.timer = setTimeout(doSave, 800);
 }
 async function doSave() {
@@ -1375,10 +1799,53 @@ $('#edMore').onclick = e => {
   ]);
 };
 
+/* window behaviour: drag by the top bar, resize from the corner, expand / restore */
+const WIN_KEY = 'pn-win';
+function winLoad() { try { const g = JSON.parse(localStorage.getItem(WIN_KEY)); return g && g.w ? g : null; } catch { return null; } }
+function winSave(g) { try { localStorage.setItem(WIN_KEY, JSON.stringify(g)); } catch {} }
+function winDefault() { const w = Math.min(880, innerWidth - 48), h = Math.min(Math.round(innerHeight * .92), 980); return {x: Math.round((innerWidth - w) / 2), y: Math.max(8, Math.round((innerHeight - h) / 2)), w, h, max: false}; }
+function winClamp(g) { const w = Math.min(Math.max(g.w, 380), innerWidth), h = Math.min(Math.max(g.h, 300), innerHeight); return {...g, w, h, x: Math.min(Math.max(g.x, 60 - w), innerWidth - 100), y: Math.min(Math.max(g.y, 0), innerHeight - 50)}; }
+function winApply(g, animate) {
+  const pp = $('#edPopup'); ED.win = g;
+  if (animate) { pp.classList.add('anim'); clearTimeout(ED.animT); ED.animT = setTimeout(() => pp.classList.remove('anim'), 300); }
+  pp.classList.toggle('max', !!g.max);
+  Object.assign(pp.style, {left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px'});
+  $('#edExpand').textContent = g.max ? '⤡' : '⤢';
+}
+function winToggleMax() { const g = {...ED.win, max: !ED.win.max}; winApply(g, true); winSave(g); }
+$('#edBar').addEventListener('pointerdown', e => {
+  if (e.button !== 0 || e.target.closest('button,input,select,a') || innerWidth <= 680 || !ED.win || ED.win.max) return;
+  const pp = $('#edPopup'), bar = e.currentTarget, sx = e.clientX, sy = e.clientY, g0 = {...ED.win};
+  bar.setPointerCapture(e.pointerId); bar.classList.add('dragging');
+  const move = ev => { const g = winClamp({...g0, x: g0.x + ev.clientX - sx, y: g0.y + ev.clientY - sy}); pp.style.left = g.x + 'px'; pp.style.top = g.y + 'px'; ED.win = g; };
+  const up = () => { bar.classList.remove('dragging'); bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); winSave(ED.win); };
+  bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+});
+$('#edBar').addEventListener('dblclick', e => { if (!e.target.closest('button,input,select')) winToggleMax(); });
+$('#edMax').onclick = winToggleMax; $('#edExpand').onclick = winToggleMax;
+$('#edFit').onclick = () => { const g = winDefault(); winApply(g, true); winSave(g); };
+new ResizeObserver(() => {
+  const pp = $('#edPopup'); if (!ED.note || !ED.win || ED.win.max || pp.classList.contains('anim')) return;
+  const w = pp.offsetWidth, h = pp.offsetHeight;
+  if (Math.abs(w - ED.win.w) > 2 || Math.abs(h - ED.win.h) > 2) { ED.win = {...ED.win, w, h}; clearTimeout(ED.winT); ED.winT = setTimeout(() => winSave(ED.win), 300); }
+}).observe($('#edPopup'));
+window.addEventListener('resize', () => { if (ED.note && ED.win && !ED.win.max) winApply(winClamp(ED.win)); });
+
 /* selection helpers */
 function selNode() { const s = getSelection(); if (!s.rangeCount) return null; const n = s.getRangeAt(0).startContainer; return n.nodeType === 3 ? n.parentElement : n; }
 function closestInEd(q) { const n = selNode(); if (!n || !ed.contains(n)) return null; const r = n.closest(q); return r && ed.contains(r) ? r : null; }
-function placeCaret(el, end) { ed.focus(); const r = document.createRange(); r.selectNodeContents(el); r.collapse(!end); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function placeCaret(el, end) {
+  ed.focus(); let n = el;
+  if (end) while (n.lastElementChild && n.lastChild === n.lastElementChild && !/^(BR|HR|IMG|FIGURE|TABLE|PRE)$/.test(n.lastElementChild.tagName) && n.lastElementChild.getAttribute('contenteditable') !== 'false') n = n.lastElementChild;
+  const r = document.createRange(); r.selectNodeContents(n); r.collapse(!end); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+function exitList() { // put the caret on a fresh line just below the list (keeps the list item as it is)
+  const li = closestInEd('li'); if (!li) return;
+  let list = li.closest('ul,ol'); while (list.parentElement && list.parentElement.closest('ul,ol') && ed.contains(list.parentElement.closest('ul,ol'))) list = list.parentElement.closest('ul,ol');
+  if (!li.textContent.trim() && !li.querySelector('img,figure,.dd')) li.remove();
+  const p = document.createElement('p'); p.innerHTML = '<br>'; list.after(p); if (!list.querySelector('li')) list.remove();
+  placeCaret(p, false);
+}
 function saveRange() { const s = getSelection(); return s.rangeCount && ed.contains(s.anchorNode) ? s.getRangeAt(0).cloneRange() : null; }
 function restoreRange(r) { ed.focus(); if (r) { const s = getSelection(); s.removeAllRanges(); s.addRange(r); } else placeCaret(ed, true); }
 function ensureSel() { const s = getSelection(); if (!s.rangeCount || !ed.contains(s.anchorNode)) placeCaret(ed, true); }
@@ -1401,13 +1868,18 @@ function run(cmd) {
   else switch (cmd) {
     case 'h1': block('H1'); break;
     case 'h2': block('H2'); break;
+    case 'h3': block('H3'); break;
     case 'p': exec('formatBlock', 'P'); break;
     case 'quote': block('BLOCKQUOTE'); break;
     case 'todo': makeTodo(); break;
     case 'toggle': insertToggle(); break;
     case 'divider': exec('insertHTML', '<hr><p><br></p>'); break;
     case 'code': inlineCode(); break;
-    case 'hl-y': case 'hl-g': case 'hl-p': highlight(cmd.slice(3)); break;
+    case 'codeblock': insertBlock(`<pre class="codeblock"><code>${esc(getSelection().toString()) || '// code'}</code></pre><p><br></p>`, 'code'); break;
+    case 'callout': insertBlock(`<div class="callout" data-kind="info"><span class="co-ic" contenteditable="false">💡</span><div class="co-body"><p>${esc(getSelection().toString()) || 'Something worth remembering…'}</p></div></div><p><br></p>`, '.co-body p'); break;
+    case 'table': insertBlock('<table class="tbl"><thead><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr></thead><tbody>' + '<tr><td><br></td><td><br></td><td><br></td></tr>'.repeat(2) + '</tbody></table><p><br></p>', 'th'); break;
+    case 'hl-y': case 'hl-g': case 'hl-p': case 'hl-b': case 'hl-o': highlight(cmd.slice(3)); break;
+    case 'color': textColorMenu(); return;
     case 'dropdown': insertDropdown(); return;
     case 'link': insertLink(); return;
     case 'image': insertImage(); return;
@@ -1415,7 +1887,32 @@ function run(cmd) {
   }
   fixLists(); updatePh(); markDirty(); updateToolbar();
 }
-function block(tag) { const cur = closestInEd('h1,h2,blockquote'); exec('formatBlock', cur && cur.tagName === tag ? 'P' : tag); }
+function insertBlock(html, focusSel) {
+  exitList();
+  exec('insertHTML', html.replace(/^<(\w+)/, '<$1 data-new="1"'));
+  hydrate();
+  const el = ed.querySelector('[data-new]'); if (!el) return; el.removeAttribute('data-new');
+  const target = el.querySelector(focusSel); if (!target) return;
+  const r = document.createRange(); r.selectNodeContents(target); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
+function tableTab(cell, back) {
+  const tbl = cell.closest('table'), cells = [...tbl.querySelectorAll('th,td')], i = cells.indexOf(cell) + (back ? -1 : 1);
+  if (i < 0) return;
+  if (i >= cells.length) { const row = tbl.rows[tbl.rows.length - 1], nr = row.cloneNode(true); [...nr.cells].forEach(c => { c.innerHTML = '<br>'; }); (row.parentElement.tagName === 'THEAD' ? (tbl.tBodies[0] || tbl.createTBody()).appendChild(nr) : row.after(nr)); markDirty(); return placeCaret(nr.cells[0], false); }
+  const r = document.createRange(); r.selectNodeContents(cells[i]); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
+const TEXT_COLORS = [['Default', ''], ['Red', '#e11d48'], ['Orange', '#ea580c'], ['Amber', '#ca8a04'], ['Green', '#16a34a'], ['Teal', '#0d9488'], ['Blue', '#2563eb'], ['Indigo', '#4f46e5'], ['Purple', '#9333ea'], ['Pink', '#db2777'], ['Gray', '#64748b']];
+function textColorMenu() {
+  const range = saveRange(); if (!range || range.collapsed) { toast('Select some text first, then pick a color 🎨'); return; }
+  const b = $('#toolbar [data-cmd="color"]').getBoundingClientRect();
+  showMenu(b.left, b.bottom + 6, [{label: 'Text color', swatches: TEXT_COLORS.map(([n, c]) => [c || 'linear-gradient(135deg,#fff 42%,#e11d48 46%,#e11d48 54%,#fff 58%)', n, false]), onPick: (c, name) => {
+    restoreRange(range); const col = TEXT_COLORS.find(x => x[0] === name)?.[1];
+    if (col) { exec('styleWithCSS', true); exec('foreColor', col); exec('styleWithCSS', false); }
+    else ed.querySelectorAll('[style*="color"],font[color]').forEach(el => { if (!range.intersectsNode(el)) return; el.style.color = ''; el.removeAttribute('color'); if (!el.getAttribute('style') && /^(SPAN|FONT)$/.test(el.tagName)) unwrap(el); });
+    markDirty();
+  }}]);
+}
+function block(tag) { const cur = closestInEd('h1,h2,h3,blockquote'); exec('formatBlock', cur && cur.tagName === tag ? 'P' : tag); }
 function makeTodo() {
   const ul = closestInEd('ul');
   if (ul && ul.classList.contains('todo')) { exec('insertUnorderedList'); return; }
@@ -1429,7 +1926,7 @@ function highlight(c) {
   if (m && m.contains(s.getRangeAt(0).endContainer)) { if (m.classList.contains('hl-' + c)) unwrap(m); else m.className = 'hl-' + c; return; }
   const div = document.createElement('div'); div.append(s.getRangeAt(0).cloneContents());
   div.querySelectorAll('mark').forEach(unwrap);
-  if (div.querySelector('p,div,li,h1,h2,ul,ol,blockquote,figure')) { exec('styleWithCSS', true); exec('hiliteColor', {y: '#fff08a', g: '#bff0bf', p: '#ffd0e6'}[c]); exec('styleWithCSS', false); return; }
+  if (div.querySelector('p,div,li,h1,h2,ul,ol,blockquote,figure')) { exec('styleWithCSS', true); exec('hiliteColor', {y: '#fff08a', g: '#bff0bf', p: '#ffd0e6', b: '#bfdbfe', o: '#fed7aa'}[c]); exec('styleWithCSS', false); return; }
   exec('insertHTML', `<mark class="hl-${c}">${div.innerHTML}</mark>`);
 }
 function inlineCode() {
@@ -1437,7 +1934,7 @@ function inlineCode() {
   exec('insertHTML', `<code>${esc(getSelection().toString() || 'code')}</code>​`);
 }
 function insertToggle() {
-  const li = closestInEd('li'); if (li) { exec(li.parentElement.tagName === 'OL' ? 'insertOrderedList' : 'insertUnorderedList'); } // leave the list first
+  exitList();
   exec('insertHTML', '<div class="toggle" data-open="1" data-new="1"><div class="tg-head"><span class="tg-arrow" contenteditable="false"></span><span class="tg-title">Toggle title</span></div><div class="tg-body"><p>Hidden details go here…</p></div></div><p><br></p>');
   hydrate();
   const tg = ed.querySelector('.toggle[data-new]');
@@ -1492,7 +1989,7 @@ function canAttach() {
 async function saveAttachment(file) {
   const folder = folderById(ED.note.folderId);
   const name = `${uid()}-${(file.name || 'image.png').replace(/[^\w.\-]+/g, '_').slice(-60)}`;
-  await diskOp(async () => writeFile(await attDir(folder.dir), name, file));
+  await diskOp(async () => writeFile(await attDir(fpath(folder)), name, file));
   return name;
 }
 async function insertImage(file) {
@@ -1515,9 +2012,9 @@ async function attachFile() {
 }
 async function attachmentURL(name) {
   const folder = folderById(ED.note?.folderId); if (!folder || !S.connected) throw new Error('not connected');
-  const key = folder.dir + '/' + name; if (ED.urls.has(key)) return ED.urls.get(key);
+  const key = fpath(folder) + '/' + name; if (ED.urls.has(key)) return ED.urls.get(key);
   let fh;
-  try { fh = await (await attDir(folder.dir, false)).getFileHandle(name); }
+  try { fh = await (await attDir(fpath(folder), false)).getFileHandle(name); }
   catch { fh = await (await (await dirH(TRASH, false)).getDirectoryHandle(ATT)).getFileHandle(name); }
   const url = URL.createObjectURL(await fh.getFile()); ED.urls.set(key, url); return url;
 }
@@ -1536,7 +2033,7 @@ async function loadPhoto(fig) {
 function snapFig(fig) { const lh = parseFloat(getComputedStyle(paper).getPropertyValue('--lh')) || 26; fig.style.marginBottom = '0px'; const h = fig.offsetHeight; fig.style.marginBottom = (Math.ceil(h / lh) * lh - h) + 'px'; }
 function reloadPhotos() { ED.io.disconnect(); ED.observed = new WeakSet(); hydrate(); }
 function hydrate() {
-  ed.querySelectorAll('.tg-arrow,a.file-att').forEach(a => a.setAttribute('contenteditable', 'false'));
+  ed.querySelectorAll('.tg-arrow,a.file-att,.co-ic').forEach(a => a.setAttribute('contenteditable', 'false'));
   ed.querySelectorAll('.dd').forEach(dd => { if (!dd.querySelector('select')) hydrateDD(dd); });
   ed.querySelectorAll('figure.photo').forEach(f => { f.setAttribute('contenteditable', 'false'); if (!ED.observed.has(f)) { ED.observed.add(f); ED.io.observe(f); } });
 }
@@ -1559,10 +2056,13 @@ ed.addEventListener('keydown', e => {
   }
   if (e.key === 'Tab') {
     e.preventDefault();
+    const cell = closestInEd('td,th'); if (cell) return tableTab(cell, e.shiftKey);
+    if (closestInEd('pre')) { exec('insertText', '  '); markDirty(); return; }
     if (closestInEd('li')) { exec(e.shiftKey ? 'outdent' : 'indent'); fixLists(); } else if (!e.shiftKey) exec('insertText', '    ');
     markDirty(); return;
   }
   if (e.key === 'Enter' && !e.shiftKey) {
+    if (closestInEd('pre')) { e.preventDefault(); exec('insertLineBreak'); markDirty(); return; }
     const t = closestInEd('.tg-title');
     if (t) { e.preventDefault(); const tg = t.closest('.toggle'); tg.dataset.open = '1'; const body = tg.querySelector('.tg-body'); let p = body.firstElementChild; if (!p) { p = document.createElement('p'); p.innerHTML = '<br>'; body.append(p); } placeCaret(p, false); return; }
     const li = closestInEd('ul.todo > li');
@@ -1572,6 +2072,8 @@ ed.addEventListener('keydown', e => {
 ed.addEventListener('click', e => {
   const li = e.target.closest('ul.todo > li');
   if (li && e.target === li && e.offsetX < 21) { li.dataset.checked = li.dataset.checked === 'true' ? 'false' : 'true'; markDirty(); return; }
+  const coi = e.target.closest('.co-ic');
+  if (coi) { const c = coi.closest('.callout'), kinds = [['info', '💡'], ['warn', '⚠️'], ['success', '✅'], ['note', '📌']], i = (kinds.findIndex(k => k[0] === c.dataset.kind) + 1) % kinds.length; c.dataset.kind = kinds[i][0]; coi.textContent = kinds[i][1]; markDirty(); return; }
   if (e.target.closest('.tg-arrow')) { const tg = e.target.closest('.toggle'); tg.dataset.open = tg.dataset.open === '1' ? '0' : '1'; markDirty(); return; }
   if (e.target.closest('.dd-edit')) { e.preventDefault(); editDropdown(e.target.closest('.dd')); return; }
   const fa = e.target.closest('a.file-att'); if (fa) { e.preventDefault(); openAttachment(fa.dataset.att); return; }
@@ -1599,21 +2101,25 @@ function updateToolbar() {
   const set = (k, on) => tb.querySelector(`[data-cmd="${k}"]`)?.classList.toggle('on', !!on);
   if (!ed.contains(getSelection().anchorNode)) return;
   set('bold', st('bold')); set('italic', st('italic')); set('underline', st('underline')); set('strike', st('strikeThrough'));
-  set('h1', closestInEd('h1')); set('h2', closestInEd('h2')); set('quote', closestInEd('blockquote'));
+  set('h1', closestInEd('h1')); set('h2', closestInEd('h2')); set('h3', closestInEd('h3')); set('quote', closestInEd('blockquote'));
   set('todo', closestInEd('ul.todo')); set('ul', closestInEd('ul:not(.todo)')); set('ol', closestInEd('ol'));
 }
 
 /* "/" slash command menu */
 const SLASH = [
-  {k: 'h1', ic: 'H1', t: 'Heading 1', kw: 'title big header'}, {k: 'h2', ic: 'H2', t: 'Heading 2', kw: 'subtitle header'},
+  {k: 'h1', ic: 'H1', t: 'Heading 1', kw: 'title big header'}, {k: 'h2', ic: 'H2', t: 'Heading 2', kw: 'subtitle header'}, {k: 'h3', ic: 'H3', t: 'Heading 3', kw: 'small header'},
   {k: 'p', ic: '¶', t: 'Plain text', kw: 'paragraph normal'},
   {k: 'ul', ic: '•', t: 'Bullet list', kw: 'unordered list'}, {k: 'ol', ic: '1.', t: 'Numbered list', kw: 'ordered list'},
   {k: 'todo', ic: '☑', t: 'To-do list', kw: 'checkbox check task'}, {k: 'toggle', ic: '▸', t: 'Toggle block', kw: 'collapse dropdown section details'},
   {k: 'dropdown', ic: '▾', t: 'Dropdown selector', kw: 'select status option'},
+  {k: 'callout', ic: '💡', t: 'Callout box', kw: 'info warning note box'}, {k: 'table', ic: '▦', t: 'Table', kw: 'grid rows columns'},
+  {k: 'codeblock', ic: '{}', t: 'Code block', kw: 'snippet pre multi line'},
   {k: 'quote', ic: '❝', t: 'Quote', kw: 'blockquote'}, {k: 'divider', ic: '―', t: 'Divider', kw: 'line hr separator'},
   {k: 'code', ic: '&lt;/&gt;', t: 'Inline code', kw: 'monospace'}, {k: 'link', ic: '🔗', t: 'Link', kw: 'url'},
   {k: 'image', ic: '🖼', t: 'Image', kw: 'photo picture'}, {k: 'file', ic: '📎', t: 'Attach file', kw: 'attachment'},
+  {k: 'color', ic: 'A', t: 'Text color', kw: 'colour red blue green font'},
   {k: 'hl-y', ic: '🖍', t: 'Highlight yellow', kw: 'marker'}, {k: 'hl-g', ic: '🖍', t: 'Highlight green', kw: 'marker'}, {k: 'hl-p', ic: '🖍', t: 'Highlight pink', kw: 'marker'},
+  {k: 'hl-b', ic: '🖍', t: 'Highlight blue', kw: 'marker'}, {k: 'hl-o', ic: '🖍', t: 'Highlight orange', kw: 'marker'},
   {k: 'bold', ic: 'B', t: 'Bold', kw: 'strong'}, {k: 'strike', ic: 'S', t: 'Strikethrough', kw: 'cross'},
 ];
 S.slash = null;
@@ -1700,6 +2206,10 @@ function htmlToMd(html) {
       const tag = c.tagName;
       if (tag === 'H1') out.push({s: '# ' + inline(c).trim()});
       else if (tag === 'H2') out.push({s: '## ' + inline(c).trim()});
+      else if (tag === 'H3') out.push({s: '### ' + inline(c).trim()});
+      else if (tag === 'PRE') out.push({s: '```\n' + c.textContent.replace(/\u200b/g, '') + '\n```'});
+      else if (tag === 'TABLE') { const rows = [...c.rows].map(r => '| ' + [...r.cells].map(x => inline(x).trim().replace(/\|/g, '\\|') || ' ').join(' | ') + ' |'); if (rows.length) { rows.splice(1, 0, '| ' + [...c.rows[0].cells].map(() => '---').join(' | ') + ' |'); out.push({s: rows.join('\n')}); } }
+      else if (c.classList.contains('callout')) out.push({s: '> ' + (c.querySelector('.co-ic')?.textContent || '💡') + ' ' + inline(c.querySelector('.co-body') || c).trim()});
       else if (tag === 'HR') out.push({s: '---'});
       else if (tag === 'BLOCKQUOTE') out.push({s: inline(c).trim().split('\n').map(l => '> ' + l).join('\n')});
       else if (tag === 'UL' || tag === 'OL') list(c, 0);
@@ -1846,10 +2356,13 @@ function importReminders(arr) {
 
 /* ============================== Boot ============================== */
 async function repairOrphans() {
+  for (const f of S.folders) if (f.parentId && !folderById(f.parentId)) f.parentId = null;
   const orphans = [...S.index.values()].filter(e => !e.deletedAt && !folderById(e.folderId));
-  if (!orphans.length) return;
-  const f = S.folders.find(x => x.name === 'Unsorted') || await createFolder('Unsorted', 'gray');
-  for (const e of orphans) await patchNote(e.id, {folderId: f.id, changedAt: Date.now()});
+  if (orphans.length) {
+    const f = S.folders.find(x => x.name === 'Unsorted' && !x.parentId) || await createFolder('Unsorted', 'gray');
+    for (const e of orphans) await patchNote(e.id, {folderId: f.id, changedAt: Date.now()});
+  }
+  await syncTagsFromNotes();
 }
 window.addEventListener('beforeunload', e => { if (ED.note && (ED.dirty || ED.timer)) { doSave(); e.preventDefault(); e.returnValue = ''; } });
 document.addEventListener('visibilitychange', () => {
@@ -1862,7 +2375,7 @@ async function boot() {
   try { navigator.storage?.persist?.().then(p => { S.persisted = p; }); } catch {}
   const [appData, entries, handle, appDirty, skip, purgeQ, lastColor, sort, seenUns] = await Promise.all(
     [meta.get('appData'), DB.all('index'), meta.get('dir'), meta.get('appDirty'), meta.get('skipFolder'), meta.get('purgeQ'), meta.get('lastColor'), meta.get('sort'), meta.get('seenUnsupported')]);
-  S.folders = appData?.folders || []; S.appData.updated = appData?.updated || 0; S.appDirty = !!appDirty;
+  S.folders = appData?.folders || []; S.tags = Array.isArray(appData?.tags) ? appData.tags : []; S.appData.updated = appData?.updated || 0; S.appDirty = !!appDirty;
   entries.forEach(e => S.index.set(e.id, e));
   S.purgeQ = purgeQ || []; S.lastColor = lastColor || null; S.sort = sort || 'updated';
   await repairOrphans();
