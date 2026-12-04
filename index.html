@@ -760,13 +760,60 @@ button.tag:hover{transform:translateY(-1px)}
   [data-theme="mono"] .ed-popup{border:0;border-radius:0;box-shadow:none}
   [data-theme="mono"] .section-head h2{font-size:28px}[data-theme="mono"] .crumbs{font-size:24px}
 }
+/* ---------- agent-ready blocks: code bar, diagrams, note links, secrets, backlinks, history ---------- */
+.ed pre.codeblock{position:relative;white-space:pre;overflow-x:auto;overflow-wrap:normal;word-break:normal;tab-size:4;padding-top:8px}
+.ed .cb-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;left:0;margin:0 -6px 4px;user-select:none;font:600 11.5px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;white-space:normal}
+.ed .cb-bar button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;border-radius:6px;padding:5px 9px;cursor:pointer;background:rgba(255,255,255,.08);color:rgba(226,232,240,.7)}
+.ed .cb-bar button:hover{background:rgba(255,255,255,.16);color:#fff}
+.ed .cb-bar .cb-lang{background:transparent;padding-left:6px}
+.ed .mm-view{margin:-2px 0 10px;padding:16px;border-radius:12px;background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.08);overflow-x:auto;text-align:center;user-select:none;line-height:1.3}
+.ed .mm-view svg{max-width:100%;height:auto}
+.ed .mm-err{font:14px/1.45 var(--ui);color:#b42318;text-align:left}
+.ed .callout[data-kind="danger"]{background:rgba(239,68,68,.11);border-color:rgba(239,68,68,.38)}
+.ed a.note-link{color:#6d28d9;text-decoration:none;background:rgba(109,40,217,.07);border-bottom:1.5px solid rgba(109,40,217,.35);border-radius:4px 4px 2px 2px;padding:0 3px;cursor:pointer}
+.ed a.note-link:hover{background:rgba(109,40,217,.14)}
+.ed a.note-link.missing{color:#9a3412;background:rgba(234,88,12,.07);border-bottom:1.5px dashed rgba(234,88,12,.5)}
+.ed .secret{filter:blur(5px);background:rgba(120,120,120,.14);border-radius:4px;cursor:pointer;transition:filter .15s}
+.ed .secret.shown{filter:none;background:rgba(239,68,68,.1)}
+.ed-secret{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff4e5;border:1px solid #f5c07a;color:#7a4a05;font:14.5px/1.45 var(--ui)}
+.ed-secret span{flex:1;min-width:220px}
+.ed-secret .btn{padding:5px 12px}
+.ed-secret .linkish{color:inherit}
+.ed-backlinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:22px 0 0;padding-top:12px;border-top:1px dashed rgba(0,0,0,.16);font:14px/1.3 var(--ui)}
+.ed-backlinks .bl-l{color:#6b7280;font-weight:700;margin-right:4px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.ed-backlinks .bl-it{border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.65);border-radius:999px;padding:4px 11px;cursor:pointer;font:inherit;color:inherit}
+.ed-backlinks .bl-it:hover{background:#fff}
+.vh{display:flex;flex-direction:column;gap:6px;max-height:60vh;overflow:auto;margin:4px 0 6px}
+.vh-item{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;background:rgba(0,0,0,.04)}
+.vh-meta{flex:1;min-width:0}.vh-meta b{display:block}
+.vh-meta small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vh-prev{margin:0 0 8px;padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.1);max-height:300px;overflow:auto;min-height:0!important;line-height:1.6}
+.last-backup.stale b{color:#b45309}
+.badge.stale::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#f59e0b;margin-left:7px;vertical-align:1px}
+.db-blocked{position:fixed;top:0;left:0;right:0;z-index:999;background:#fff4e5;color:#7a4a05;padding:10px 16px;font:15px/1.45 system-ui,sans-serif;text-align:center;border-bottom:1px solid #f5c07a}
+[data-theme="dark"] .ed .mm-view{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+[data-theme="dark"] .ed a.note-link{color:#c4b5fd;background:rgba(167,139,250,.12);border-bottom-color:rgba(167,139,250,.45)}
+[data-theme="dark"] .ed a.note-link.missing{color:#fdba74;background:rgba(251,146,60,.1)}
+[data-theme="dark"] .ed-secret{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.4);color:#fcd9a0}
+[data-theme="dark"] .ed-backlinks{border-top-color:rgba(255,255,255,.15)}
+[data-theme="dark"] .ed-backlinks .bl-it{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
+[data-theme="dark"] .vh-item{background:rgba(255,255,255,.05)}
+[data-theme="mono"] .ed .callout[data-kind="danger"]{background:var(--pp);border-width:2.5px;border-left-width:8px}
+[data-theme="mono"] .ed .cb-bar button{color:var(--pp);background:transparent;border:1px solid currentColor;border-radius:0;opacity:.8}
+[data-theme="mono"] .ed .mm-view{background:var(--pp);border:1.5px solid var(--ik);border-radius:0}
+[data-theme="mono"] .ed a.note-link{color:var(--ik);background:none;border-bottom:2px solid var(--ik);border-radius:0}
+[data-theme="mono"] .ed a.note-link.missing{border-bottom-style:dashed}
+[data-theme="mono"] .ed-secret{background:var(--pp);border:2px solid var(--ik);border-radius:0;color:var(--ik)}
+[data-theme="mono"] .ed-backlinks{border-top:1.5px dashed var(--ik)}
+[data-theme="mono"] .ed-backlinks .bl-it{border:1.5px solid var(--ik);border-radius:0;background:var(--pp)}
+[data-theme="mono"] .vh-item{background:var(--pp);border:1.5px solid var(--ik);border-radius:0}
 </style>
 </head>
 <body>
 <div id="app">
   <header class="topbar">
     <div class="brand" id="brand" title="Home"><span class="emo">📓</span><i data-ico="book"></i> Paper Notes<span class="mast-date" id="mastDate"></span></div>
-    <div class="search"><input id="q" type="search" placeholder="Search all notes…" autocomplete="off"></div>
+    <div class="search"><input id="q" type="search" placeholder="Search all notes…" autocomplete="off" aria-label="Search all notes"></div>
     <span id="badge" class="badge hidden"></span>
     <button class="icon-btn" id="monoBtn" title="Black &amp; white mode" aria-pressed="false"><svg class="ico-always" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
     <button class="icon-btn" id="themeBtn" title="Dark theme">🌙</button>
@@ -784,9 +831,10 @@ button.tag:hover{transform:translateY(-1px)}
       <div class="lights"><button class="light red" id="edBack" title="Close (Esc)"></button><button class="light yellow" id="edFit" title="Default size"></button><button class="light green" id="edMax" title="Expand / restore"></button></div>
       <div class="ed-status" id="edStatus"></div>
       <button class="icon-btn" id="edExpand" title="Expand / restore (or double-click the bar)">⤢</button>
-      <button class="color-dot" id="edColor" title="Card color"></button>
+      <button class="icon-btn" id="edOutline" title="Outline — jump to a heading" aria-label="Outline">☰</button>
+      <button class="color-dot" id="edColor" title="Card color" aria-label="Card color"></button>
       <button class="icon-btn" id="edMore" title="More options">⋯</button>
-      <button class="btn primary" id="edSave" title="Save and close (Ctrl/Cmd+S saves without closing)">Save</button>
+      <button class="btn primary" id="edSave" data-testid="save-note" title="Save and close (Ctrl/Cmd+S saves without closing)">Save</button>
     </div>
     <div class="toolbar" id="toolbar">
       <button data-cmd="undo" title="Undo (Ctrl/Cmd+Z)">↶</button>
@@ -830,10 +878,12 @@ button.tag:hover{transform:translateY(-1px)}
       <div class="daily-hero" id="dailyHero"></div>
       <div class="paper-head">
         <div class="paper-date" id="edDate"></div>
-        <input id="edTitle" placeholder="Title…" autocomplete="off" maxlength="200">
+        <input id="edTitle" placeholder="Title…" autocomplete="off" maxlength="200" aria-label="Note title" data-testid="note-title">
       </div>
       <div class="ed-tags" id="edTags"></div>
-      <div id="ed" class="ed" contenteditable="true" spellcheck="true" data-ph="Start writing…  (type / for commands)"></div>
+      <div class="ed-secret hidden" id="edSecret" role="alert"></div>
+      <div id="ed" class="ed" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Note body" data-save-state="saved" data-ph="Start writing…  (type / for commands)"></div>
+      <div class="ed-backlinks hidden" id="edBacklinks"></div>
     </div>
   </div>
  </div>
@@ -1045,7 +1095,8 @@ function buildEntry(note, prev = {}) {
   const t = document.createElement('template'); t.innerHTML = note.content || '';
   const f = t.content;
   const total = f.querySelectorAll('ul.todo > li').length, done = f.querySelectorAll('ul.todo > li[data-checked="true"]').length;
-  f.querySelectorAll('.co-ic').forEach(x => x.remove());
+  const links = [...new Set([...f.querySelectorAll('a.note-link[data-note]')].map(a => a.dataset.note))];
+  f.querySelectorAll('.co-ic,.deco').forEach(x => x.remove());
   f.querySelectorAll('p,div,h1,h2,h3,li,blockquote,hr,figure,pre,tr').forEach(el => el.append('\n'));
   f.querySelectorAll('td,th').forEach(el => el.append(' '));
   f.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
@@ -1053,7 +1104,7 @@ function buildEntry(note, prev = {}) {
   return {
     ...prev, id: note.id, folderId: note.folderId, title: note.title || '', color: note.color || PALETTE[0], pinned: !!note.pinned,
     created: note.created, updated: note.updated, changedAt: note.changedAt || 0, tags: note.tags || [], order: typeof note.order === 'number' ? note.order : null,
-    preview: text.slice(0, 240), text: text.slice(0, 12000).toLowerCase(), checks: total ? [done, total] : null,
+    preview: text.slice(0, 240), text: text.slice(0, 12000).toLowerCase(), checks: total ? [done, total] : null, links,
     size: (note.content || '').length + (note.title || '').length + 400,
     deletedAt: note.deletedAt || null, folderName: note.folderName || prev.folderName || ''
   };
@@ -1074,9 +1125,16 @@ const DB = {
   db: null,
   open() {
     return new Promise((res, rej) => {
-      const r = indexedDB.open('paper-notes', 1);
-      r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('meta'); d.createObjectStore('notes', {keyPath: 'id'}); d.createObjectStore('index', {keyPath: 'id'}); };
-      r.onsuccess = () => { this.db = r.result; res(); };
+      const r = indexedDB.open('paper-notes', 2);
+      r.onupgradeneeded = () => { // v1: meta, notes, index · v2 adds versions (note history). Existing stores and data are kept as they are.
+        const d = r.result, has = n => d.objectStoreNames.contains(n);
+        if (!has('meta')) d.createObjectStore('meta');
+        if (!has('notes')) d.createObjectStore('notes', {keyPath: 'id'});
+        if (!has('index')) d.createObjectStore('index', {keyPath: 'id'});
+        if (!has('versions')) d.createObjectStore('versions', {keyPath: 'vid'}).createIndex('noteId', 'noteId');
+      };
+      r.onblocked = () => dbBlockedNotice(); // another JotUp tab still has the old version open
+      r.onsuccess = () => { this.db = r.result; this.db.onversionchange = () => { this.db.close(); location.reload(); }; document.getElementById('dbBlocked')?.remove(); res(); };
       r.onerror = () => rej(r.error);
     });
   },
@@ -1093,7 +1151,15 @@ const DB = {
   putMany(s, vals) { return this.run(s, 'readwrite', t => { const st = t.objectStore(s); vals.forEach(v => st.put(v)); }); },
   saveNote(note, entry) { return this.run(['notes', 'index'], 'readwrite', t => { if (note) t.objectStore('notes').put(note); t.objectStore('index').put(entry); }); },
   removeNote(id) { return this.run(['notes', 'index'], 'readwrite', t => { t.objectStore('notes').delete(id); t.objectStore('index').delete(id); }); },
+  del(s, k) { return this.run(s, 'readwrite', t => t.objectStore(s).delete(k)); },
+  versionsOf(id) { return this.run('versions', 'readonly', t => t.objectStore('versions').index('noteId').getAll(id)).then(v => v || []); },
 };
+function dbBlockedNotice() {
+  if (document.getElementById('dbBlocked')) return;
+  const d = document.createElement('div'); d.id = 'dbBlocked'; d.className = 'db-blocked'; d.setAttribute('role', 'alert');
+  d.textContent = 'JotUp is updating its storage. Please close or reload your other JotUp tabs to continue — your notes are safe.';
+  document.body.prepend(d);
+}
 const meta = {get: k => DB.get('meta', k), set: (k, v) => DB.put('meta', v, k)};
 
 /* ============================== Disk (File System Access API) ============================== */
@@ -1198,6 +1264,7 @@ function appDataJSON() {
 async function saveAppData() {
   S.appData.updated = Date.now(); S.appDirty = true;
   await meta.set('appData', {updated: S.appData.updated, folders: S.folders, tags: S.tags}); await meta.set('appDirty', true);
+  TABS?.postMessage({t: 'app'});
   if (S.connected) await writeAppData();
   updateBadge();
 }
@@ -1317,7 +1384,7 @@ async function purgeOldTrash() {
 }
 async function deleteForever(id) {
   const e = S.index.get(id); if (!e) return;
-  S.index.delete(id); await DB.removeNote(id);
+  S.index.delete(id); await DB.removeNote(id); await dropVersions(id).catch(console.warn);
   if (e.fileName && e.dirDisk) {
     const p = {dir: e.dirDisk, file: e.fileName};
     const queue = async () => { S.purgeQ.push(p); await meta.set('purgeQ', S.purgeQ); };
@@ -1371,12 +1438,27 @@ function needsConnection() {
 }
 
 /* ============================== Note & folder operations ============================== */
-async function saveNote(note) {
+async function saveNote(note, {reason, force} = {}) {
   const prev = S.index.get(note.id) || {};
+  await keepVersion(note, reason, force).catch(err => console.warn('Version not kept', err)); // history never blocks a save
   const e = buildEntry(note, prev); e.dirty = true; e.rev = (prev.rev || 0) + 1;
   await DB.saveNote(note, e); S.index.set(note.id, e);
+  window.dispatchEvent(new CustomEvent('jotup:saved', {detail: {id: note.id}}));
+  TABS?.postMessage({t: 'note', id: note.id});
   return queueWrite(note.id);
 }
+/* version history: the text as it was before a change. Edits keep one version per 10 minutes; API changes and restores always keep one. */
+const VERS = {keep: 40, gap: 10 * 60e3};
+async function keepVersion(note, reason, force) {
+  const old = await DB.get('notes', note.id);
+  if (!old || (old.content === note.content && old.title === note.title) || !(old.content || old.title)) return;
+  const list = await DB.versionsOf(note.id), last = list.reduce((a, v) => Math.max(a, v.savedAt || 0), 0);
+  if (!force && list.length && Date.now() - last < VERS.gap) return;
+  await DB.put('versions', {vid: uid(), noteId: note.id, ts: old.updated || Date.now(), savedAt: Date.now(), title: old.title || '', content: old.content || '', reason: reason || 'edit'});
+  const extra = list.sort((a, b) => a.savedAt - b.savedAt).slice(0, Math.max(0, list.length + 1 - VERS.keep));
+  for (const v of extra) await DB.del('versions', v.vid);
+}
+async function dropVersions(id) { for (const v of await DB.versionsOf(id).catch(() => [])) await DB.del('versions', v.vid); }
 async function patchNote(id, patch) {
   const note = await DB.get('notes', id); if (!note) return;
   Object.assign(note, patch);
@@ -1459,7 +1541,7 @@ async function deleteFolder(f) {
 function updateBadge() {
   const b = $('#badge'); b.classList.remove('hidden', 'ok', 'warn', 'info');
   const dirty = S.connected ? [...S.index.values()].filter(e => e.dirty).length : 0;
-  if (!S.fsSupported || S.mode === 'cache') { b.classList.add('info'); b.innerHTML = dual('💾', 'disk') + ' Browser only'; b.title = 'Notes are stored in this browser only. Click for backup options.'; b.onclick = openSettings; }
+  if (!S.fsSupported || S.mode === 'cache') { b.classList.add('info'); b.classList.toggle('stale', lastBackupStale()); b.innerHTML = dual('💾', 'disk') + ' Browser only'; b.title = `Notes are stored in this browser only · last backup: ${S.lastBackup ? fmtDate(S.lastBackup) : 'never'}. Click for backup options.`; b.onclick = openSettings; }
   else if (S.connected) { b.classList.add('ok'); b.textContent = S.syncing ? '⟳ Syncing…' : dirty ? `⟳ Saving ${dirty}…` : `✓ ${S.root.name}`; b.title = 'Saving to folder: ' + S.root.name; b.onclick = openSettings; }
   else { b.classList.add('warn'); b.textContent = '⚠ Not saved to folder'; b.title = 'Click to reconnect your notes folder'; b.onclick = () => reconnect(); }
 }
@@ -1606,14 +1688,14 @@ window.addEventListener('resize', closeMenu);
 const view = $('#view');
 function render() {
   updateBadge(); renderBanner();
-  if (S.query) return renderSearch();
+  if (S.query) { renderSearch(); return syncHash(); }
   if (S.view.name === 'folder' && folderById(S.view.id)) return renderFolder(S.view.id);
   S.view = {name: 'home'}; renderHome();
 }
 function counts() { const c = {}; for (const e of S.index.values()) if (!e.deletedAt) c[e.folderId] = (c[e.folderId] || 0) + 1; return c; }
 function folderHTML(f, n, i) {
   const [l, d] = FOLDER_COLORS[f.color] || FOLDER_COLORS.blue, subs = S.folders.filter(x => x.parentId === f.id).length;
-  return `<div class="folder" role="button" tabindex="0" draggable="true" data-fid="${f.id}" data-fc="${esc(f.color)}" style="--fl:${l};--fd:${d};animation-delay:${Math.min(i, 20) * 25}ms" title="${esc(f.name)}">
+  return `<div class="folder" role="button" tabindex="0" draggable="true" aria-label="Open folder: ${esc(f.name)}" data-fid="${f.id}" data-fc="${esc(f.color)}" style="--fl:${l};--fd:${d};animation-delay:${Math.min(i, 20) * 25}ms" title="${esc(f.name)}">
     <div class="fi"><div class="back"></div><div class="sheet s2"></div><div class="sheet"></div><div class="front"><span class="count">${n}${subs ? ` · ${dual('📁', 'folder')}${subs}` : ''}</span></div></div>
     <div class="fname">${esc(f.name)}</div><button class="icon-btn more" data-fmenu="${f.id}" title="Folder options">⋯</button></div>`;
 }
@@ -1625,12 +1707,13 @@ function tagBarHTML() {
 function renderHome(anim) {
   const c = counts(), fs = childFolders(null);
   const tagged = S.tagFilter ? sortEntries([...S.index.values()].filter(e => !e.deletedAt && hasTag(e, S.tagFilter))) : null;
-  view.innerHTML = `<div class="${anim ? 'view-in' : ''}"><div class="section-head"><h2>My folders</h2><button class="btn" data-act="daily" title="Open or start today’s daily log">${dual('📅', 'cal')} Today’s log</button><button class="btn primary" data-act="newFolder">+ New Folder</button></div>
+  view.innerHTML = `<div class="${anim ? 'view-in' : ''}"><div class="section-head"><h2>My folders</h2><button class="btn" data-act="daily" title="Open or start today’s daily log">${dual('📅', 'cal')} Today’s log</button><button class="btn primary" data-act="newFolder" data-testid="new-folder">+ New Folder</button></div>
     ${tagBarHTML()}
     ${tagged ? `<p class="sub-label">Tagged “${esc(S.tagFilter)}” · ${tagged.length}</p>${tagged.length ? `<div class="board">${tagged.map((e, i) => cardHTML(e, i, true)).join('')}</div>` : '<div class="empty sm">No notes with this tag yet</div>'}<p class="sub-label" style="margin-top:30px">Folders</p>` : ''}
     ${fs.length ? `<div class="folders">${fs.map((f, i) => folderHTML(f, c[f.id] || 0, i)).join('')}
-      <div class="folder new-folder" role="button" tabindex="0" data-act="newFolder" style="--fl:#eee;--fd:#ddd"><div class="fi"><div class="back"></div><div class="front">+</div></div><div class="fname">New Folder</div></div></div>`
+      <div class="folder new-folder" role="button" tabindex="0" aria-label="New folder" data-act="newFolder" style="--fl:#eee;--fd:#ddd"><div class="fi"><div class="back"></div><div class="front">+</div></div><div class="fname">New Folder</div></div></div>`
     : `<div class="empty">No folders yet — make your first one ${dual('📁', 'folder')}<small>Folders keep your project notes together. Click “+ New Folder”.</small></div>`}</div>`;
+  syncHash();
 }
 function tiltFor(id) { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) | 0; return ((Math.abs(h) % 1000) / 1000 * 3.6 - 1.8).toFixed(2); }
 function cardHTML(e, i, showFolder) {
@@ -1638,7 +1721,7 @@ function cardHTML(e, i, showFolder) {
   const fl = showFolder ? `<span class="fl">${dual('📁', 'folder')} ${esc(folderById(e.folderId)?.name || '')}</span>` : '';
   const pv = (e.preview || '').split('\n').slice(0, 3).join('\n'), tags = e.tags || [];
   const tg = tags.length ? `<div class="ctags">${tags.slice(0, 3).map(n => tagChip(n)).join('')}${tags.length > 3 ? `<span class="tag more">+${tags.length - 3}</span>` : ''}</div>` : '';
-  return `<div class="card ${e.pinned ? 'pinned' : ''}" tabindex="0" draggable="true" data-nid="${e.id}" data-pat="${patOf(e.color)}" style="--cc:${e.color};--tilt:${tiltFor(e.id)}deg;animation-delay:${Math.min(i, 24) * 22}ms">
+  return `<div class="card ${e.pinned ? 'pinned' : ''}" role="button" tabindex="0" draggable="true" aria-label="Open note: ${esc(e.title || 'Untitled')}" data-nid="${e.id}" data-pat="${patOf(e.color)}" style="--cc:${e.color};--tilt:${tiltFor(e.id)}deg;animation-delay:${Math.min(i, 24) * 22}ms">
     ${tg}<h3>${e.title ? esc(e.title) : '<span style="opacity:.45">Untitled</span>'}</h3>
     <div class="pv">${esc(pv)}</div>
     <div class="meta"><span title="Created ${esc(dfLong.format(new Date(e.created)))} · last edited ${esc(fmtDate(e.updated))}">${fmtDate(e.created)}</span>${ck}${fl}</div>
@@ -1660,28 +1743,32 @@ function renderFolder(id, anim) {
       <div class="crumbs">${crumbsHTML(f)}</div>
       <select class="sort" id="sortSel" title="Sort notes"><option value="updated">Last edited</option><option value="created">Date created</option><option value="title">Title A–Z</option><option value="custom">My order (drag)</option></select>
       <button class="btn" data-fmenu="${f.id}" title="Folder options">⋯</button>
-      <button class="btn" data-act="newFolder" title="New folder inside this one">+ Folder</button>
-      <span class="split"><button class="btn primary" data-act="newNote">+ New Note</button><button class="btn primary" data-act="tplMenu" title="New from a template">▾</button></span></div>
+      <button class="btn" data-act="newFolder" data-testid="new-folder" title="New folder inside this one">+ Folder</button>
+      <span class="split"><button class="btn primary" data-act="newNote" data-testid="new-note">+ New Note</button><button class="btn primary" data-act="tplMenu" title="New from a template">▾</button></span></div>
     ${tagBarHTML()}
     ${subs.length ? `<div class="folders sub">${subs.map((x, i) => folderHTML(x, c[x.id] || 0, i)).join('')}</div>` : ''}
     ${notes.length ? `<div class="board">${notes.map((e, i) => cardHTML(e, i)).join('')}</div>` : `<div class="empty">${S.tagFilter ? 'No notes with this tag here' : `No notes yet — start writing ${dual('✏️', 'pencil')}`}<small>Click “+ New Note”, or ▾ for templates like the Daily log.</small></div>`}</div>`;
   const sel = $('#sortSel'); sel.value = S.sort;
   sel.onchange = () => { S.sort = sel.value; meta.set('sort', S.sort); renderFolder(id); };
+  syncHash();
 }
 function crumbsHTML(f) {
   const chain = fchain(f);
   return '<a data-act="home" data-crumb="home">Home</a>' + chain.map((c, i) => '<span>›</span>' + (i === chain.length - 1 ? `<span class="cur">${esc(c.name)}</span>` : `<a data-open="${c.id}" data-crumb="${c.id}">${esc(c.name)}</a>`)).join('');
 }
-function renderSearch() {
-  const q = S.query.trim().toLowerCase(), terms = q.split(/\s+/).filter(Boolean);
-  const res = [];
+function searchEntries(query) {
+  const terms = String(query || '').trim().toLowerCase().split(/\s+/).filter(Boolean), res = [];
+  if (!terms.length) return [];
   for (const e of S.index.values()) {
     if (e.deletedAt) continue;
     const t = (e.title || '').toLowerCase(), hay = t + '\n' + (e.text || '') + '\n' + (folderById(e.folderId)?.name || '').toLowerCase() + '\n' + (e.tags || []).join(' ').toLowerCase();
     if (terms.every(x => hay.includes(x))) res.push([terms.every(x => t.includes(x)) ? 1 : 0, e]);
   }
-  res.sort((a, b) => (b[0] - a[0]) || (b[1].updated - a[1].updated));
-  const shown = res.slice(0, 300).map(r => r[1]);
+  return res.sort((a, b) => (b[0] - a[0]) || (b[1].updated - a[1].updated)).map(r => r[1]);
+}
+function renderSearch() {
+  const res = searchEntries(S.query);
+  const shown = res.slice(0, 300);
   view.innerHTML = `<div class="section-head"><div class="crumbs"><a data-act="clearSearch">Home</a><span>›</span><span class="cur">Search: “${esc(S.query)}”</span></div><span style="color:var(--muted);font-size:15.5px">${res.length} found${res.length > 300 ? ' (showing 300)' : ''}</span></div>
     ${shown.length ? `<div class="board">${shown.map((e, i) => cardHTML(e, i, true)).join('')}</div>` : `<div class="empty">Nothing found 🔍<small>Try a different word.</small></div>`}`;
 }
@@ -1701,6 +1788,7 @@ function folderMenu(id, x, y) {
     {icon: '📂', label: 'Open', action: () => openFolder(id)},
     {icon: '✏️', label: 'Rename', action: async () => { if (needsConnection()) return; const n = await askText('Rename folder', f.name, {ok: 'Rename'}); if (n && n !== f.name) await renameFolder(f, n, f.color); }},
     {icon: '📁', label: 'New folder inside', action: async () => { const r = await folderDialog(); if (r) { await createFolder(r.name, r.color, f.id); render(); toast(`Folder “${r.name}” created inside “${f.name}”`); } }},
+    {icon: '⬆️', label: 'Import Markdown file…', action: () => importMdFile(f.id)},
     {icon: '↪️', label: 'Move to…', action: () => folderMoveDialog(f)},
     {label: 'Folder color', swatches: Object.entries(FOLDER_COLORS).map(([k, [l, d]]) => [`linear-gradient(${l},${d})`, k, k === f.color]), onPick: (c, k) => { f.color = k; saveAppData(); render(); }},
     '-',
@@ -1731,6 +1819,7 @@ function cardMenu(id, x, y) {
     {icon: '⧉', label: 'Duplicate', action: () => duplicateNote(id)},
     {icon: '📂', label: 'Move to another folder…', action: () => moveDialog(id)},
     {icon: '⬇️', label: 'Export as Markdown', action: () => exportMarkdown(id)},
+    {icon: '🕘', label: 'Version history…', action: () => versionDialog(id)},
     {label: 'Card color', swatches: PALETTE.map((c, i) => [c, PALETTE_NAMES[i], c === e.color]), onPick: c => setColor(id, c)},
     '-',
     {icon: '🗑', label: 'Delete', danger: true, action: () => confirmDeleteNote(id)},
@@ -1748,6 +1837,8 @@ function templateMenu(x, y) {
     {icon: '📅', label: 'Daily log (today)', action: () => openTodaysLog(fid)},
     {icon: '🤝', label: 'Meeting notes', action: () => newNote(fid, 'meeting')},
     {icon: '🗂', label: 'Project plan', action: () => newNote(fid, 'project')},
+    {icon: '📘', label: 'Runbook', action: () => newNote(fid, 'runbook')},
+    {icon: '🧪', label: 'Dry-run report', action: () => newNote(fid, 'dryrun')},
   ]);
 }
 function openTagPicker(x, y, getSel, toggle) {
@@ -1941,8 +2032,9 @@ async function openSettings() {
     <div><h4>Appearance</h4><div class="row"><div class="seg" id="sTheme">${[['system', '🖥 System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']].map(([k, l]) => `<button data-theme-pick="${k}" class="${pref === k ? 'sel' : ''}">${l}</button>`).join('')}</div>
       <div class="seg" id="sMono">${[['0', '🎨 Colour'], ['1', '◐ Black & white']].map(([k, l]) => `<button data-mono-pick="${k}" class="${(getMono() ? '1' : '0') === k ? 'sel' : ''}">${l}</button>`).join('')}</div></div></div>
     <div class="set-sec"><h4>Notes folder</h4>${folderState}<div class="row">${S.fsSupported ? `${S.storedHandle && !S.connected ? '<button class="btn primary" id="sRe">🔓 Reconnect</button>' : ''}<button class="btn" id="sChange">📁 ${S.storedHandle ? 'Change folder…' : 'Choose folder…'}</button>` : ''}</div></div>
-    <div class="set-sec"><h4>Backup</h4><p class="small">One .json file with all folders and notes (including Recently deleted). Images stay as files in each folder’s /attachments/.</p>
-      <div class="row"><button class="btn ${S.connected ? '' : 'primary big'}" id="sExp">⬇ Export backup</button><button class="btn" id="sImp">⬆ Import backup</button></div></div>
+    <div class="set-sec"><h4>Backup</h4><p class="small"><b>Export all</b> makes one .zip: <code>backup.json</code> (everything, for restoring) plus every note as a Markdown file in its folder. Images stay as files in each folder’s /attachments/.</p>
+      <p class="small last-backup ${lastBackupStale() ? 'stale' : ''}">Last backup: <b>${S.lastBackup ? esc(fmtDate(S.lastBackup)) : 'never'}</b>${lastBackupStale() ? ' — time for a fresh one' : ''}</p>
+      <div class="row"><button class="btn ${S.connected ? '' : 'primary big'}" id="sZip">⬇ Export all (.zip)</button><button class="btn" id="sExp">⬇ Backup (.json only)</button><button class="btn" id="sImp">⬆ Import backup…</button></div></div>
     <div class="set-sec"><h4>Export a note as Markdown</h4>${live.length ? `<div class="row"><select id="sMd" style="flex:1;min-width:200px">${opts}</select><button class="btn" id="sMdBtn">⬇ .md</button></div>` : '<p class="small">No notes yet.</p>'}</div>
     <div class="set-sec"><h4>Storage</h4><p class="small">${S.folders.length} folders · ${live.length} notes · ${all.length - live.length} in Recently deleted · about ${fmtBytes(bytes)} of notes${est}${S.persisted ? ' · protected from automatic clearing ✓' : ''}</p></div>
     <div class="actions"><button class="btn" data-v="null">Close</button></div>`, {wide: true, onOpen: (m, close) => {
@@ -1951,20 +2043,32 @@ async function openSettings() {
       m.querySelector('#sRe')?.addEventListener('click', () => { close(); reconnect(); });
       m.querySelector('#sChange')?.addEventListener('click', () => { close(); chooseFolder(); });
       m.querySelector('#sExp').onclick = exportBackup;
+      m.querySelector('#sZip').onclick = exportAll;
       m.querySelector('#sImp').onclick = () => { close(); importBackup(); };
       m.querySelector('#sMdBtn')?.addEventListener('click', () => exportMarkdown(m.querySelector('#sMd').value));
     }});
 }
-async function exportBackup() {
+async function backupData() {
   const notes = await DB.all('notes');
-  const data = {app: 'paper-notes', kind: 'backup', version: 1, exportedAt: new Date().toISOString(),
+  return {app: 'paper-notes', kind: 'backup', version: 1, exportedAt: new Date().toISOString(),
     folders: sortedFolders().map(f => ({id: f.id, name: f.name, color: f.color, order: f.order, dir: f.dir, created: f.created, parentId: f.parentId || null})), tags: S.tags, notes, reminders: REM.list};
-  download(`paper-notes-backup-${ymd(Date.now())}.json`, JSON.stringify(data, null, 1), 'application/json');
-  toast('Backup downloaded ✓');
+}
+async function markBackedUp() { S.lastBackup = Date.now(); await meta.set('lastBackup', S.lastBackup); updateBadge(); }
+const lastBackupStale = () => !S.lastBackup || Date.now() - S.lastBackup > 7 * DAY;
+async function exportBackup() {
+  download(`paper-notes-backup-${ymd(Date.now())}.json`, JSON.stringify(await backupData(), null, 1), 'application/json');
+  await markBackedUp(); toast('Backup downloaded ✓');
+}
+async function exportAll() {
+  download(`jotup-export-${ymd(Date.now())}.zip`, await buildExportZip());
+  toast('Exported everything ✓ — backup.json + Markdown files');
 }
 async function importBackup() {
-  const file = await pickFile('.json,application/json'); if (!file) return;
-  let data; try { data = JSON.parse(await file.text()); } catch { toast('That file isn’t a valid backup.', 'warn'); return; }
+  const file = await pickFile('.json,.zip,application/json,application/zip'); if (!file) return;
+  let data; try { data = await readBackupFile(file); } catch (e) { toast(e.message && !/JSON/.test(e.message) ? e.message : 'That file isn’t a valid backup.', 'warn', 5000); return; }
+  return importBackupData(data);
+}
+async function importBackupData(data) {
   if (!data || !Array.isArray(data.notes)) { toast('That file isn’t a Paper Notes backup.', 'warn'); return; }
   let added = 0, updated = 0, fallback = null;
   for (const df of data.folders || []) if (df?.id && !folderById(df.id)) S.folders.push({id: String(df.id), name: String(df.name || 'Folder'), color: FOLDER_COLORS[df.color] ? df.color : 'blue', order: Math.max(0, ...S.folders.map(x => x.order || 0)) + 1, dir: uniqueDir(df.dir || df.name, null, df.parentId || null), created: toTs(df.created) || Date.now(), parentId: df.parentId ? String(df.parentId) : null});
@@ -1982,6 +2086,7 @@ async function importBackup() {
   if (Array.isArray(data.reminders)) importReminders(data.reminders); // restored reminders start paused
   await saveAppData(); if (S.connected) await flushDirty();
   render(); toast(`Backup restored: ${added} new, ${updated} updated notes ✓`, '', 5000);
+  return {added, updated};
 }
 function openTrash() {
   const items = [...S.index.values()].filter(e => e.deletedAt).sort((a, b) => b.deletedAt - a.deletedAt);
@@ -2017,6 +2122,8 @@ async function openNote(id) {
 const TEMPLATES = {
   daily: {tags: ['Daily log'], title: () => 'Daily log — ' + dfLong.format(new Date()), html: () => `<h2>🎯 Top priorities</h2><ul class="todo"><li data-checked="false"><br></li><li data-checked="false"><br></li><li data-checked="false"><br></li></ul><h2>📝 Log</h2><ul><li>${dfTime.format(new Date())} — </li></ul><h2>✅ Wins</h2><ul><li><br></li></ul><h2>💡 Notes &amp; ideas</h2><p><br></p><h2>🌡 Check-in</h2><p><span class="dd" contenteditable="false" data-label="Mood" data-options="😄 Great|🙂 Good|😐 Okay|😕 Low" data-value="🙂 Good">Mood: 🙂 Good</span>&nbsp; <span class="dd" contenteditable="false" data-label="Energy" data-options="⚡ High|🔋 Medium|🪫 Low" data-value="🔋 Medium">Energy: 🔋 Medium</span></p>`},
   meeting: {tags: ['Meeting'], title: () => 'Meeting — ' + dfDay.format(new Date()), html: () => `<p><b>Date:</b> ${esc(dfLong.format(new Date()))}</p><p><b>Attendees:</b> </p><h2>Agenda</h2><ul><li><br></li></ul><h2>Notes</h2><p><br></p><h2>Decisions</h2><ul><li><br></li></ul><h2>Action items</h2><ul class="todo"><li data-checked="false"><br></li></ul>`},
+  runbook: {tags: ['Runbook'], title: () => 'Runbook', html: () => `<h2>🎯 Goal</h2><p><br></p><h2>⚡ Quick start</h2><ol><li><br></li></ol><pre class="codeblock" data-lang="bash"><code># the commands, in order</code></pre><h2>🛠 Setup</h2><ul class="todo"><li data-checked="false"><br></li></ul><h2>🧯 Troubleshooting</h2><div class="toggle" data-open="1"><div class="tg-head"><span class="tg-arrow" contenteditable="false"></span><span class="tg-title">Symptom → fix</span></div><div class="tg-body"><p><br></p></div></div><h2>💡 Lessons</h2><ul><li><br></li></ul>`},
+  dryrun: {tags: ['Dry run'], title: () => 'Dry-run report — ' + dfDay.format(new Date()), html: () => `<p><span class="dd" contenteditable="false" data-label="Result" data-options="Not started|Running|Passed|Failed" data-value="Not started">Result: Not started</span></p><h2>🎯 Scope</h2><p><br></p><h2>🧪 Environment</h2><ul><li><b>Date:</b> ${esc(dfLong.format(new Date()))}</li><li><b>Data set:</b> </li><li><b>Command:</b> </li></ul><h2>🪜 Steps</h2><ol><li><br></li></ol><h2>📊 Results</h2><table class="tbl"><thead><tr><th>Check</th><th>Expected</th><th>Actual</th><th>OK?</th></tr></thead><tbody><tr><td><br></td><td><br></td><td><br></td><td><br></td></tr></tbody></table><h2>🐞 Issues found</h2><ul class="todo"><li data-checked="false"><br></li></ul><h2>➡️ Next steps</h2><ul class="todo"><li data-checked="false"><br></li></ul>`},
   project: {tags: ['Project'], title: () => 'Project plan', html: () => `<p><span class="dd" contenteditable="false" data-label="Status" data-options="Not started|In progress|Blocked|Done" data-value="Not started">Status: Not started</span></p><h2>🎯 Goal</h2><p><br></p><h2>🧭 Milestones</h2><ul class="todo"><li data-checked="false"><br></li><li data-checked="false"><br></li></ul><h2>⚠️ Risks</h2><ul><li><br></li></ul><h2>📎 Notes</h2><p><br></p>`},
 };
 async function leaveCurrentNote() { if (ED.note) { await doSave(); await ED.saving; } }
@@ -2054,7 +2161,7 @@ function showEditor(note, isNew) {
   edView.classList.remove('hidden', 'leaving');
   if (!wasOpen) { pp.style.animation = 'none'; void pp.offsetWidth; pp.style.animation = ''; winApply(winClamp(winLoad() || winDefault())); }
   $('#edScroll').scrollTop = 0; document.body.style.overflow = 'hidden';
-  updatePh();
+  updatePh(); setSaveState('saved'); ED.secretOk = false; scanSecrets(); renderBacklinks(); syncHash();
   setTimeout(() => {
     if (isNew && !note.title) return edTitle.focus();
     const blank = note.content && [...ed.querySelectorAll('li,p')].find(x => !x.textContent.trim() && !x.querySelector('.dd'));
@@ -2104,14 +2211,17 @@ function statusFor(r) {
 function setStatus(text, cls = '') { const s = $('#edStatus'); s.textContent = text; s.className = 'ed-status ' + cls; }
 function serialize() {
   const c = ed.cloneNode(true);
+  c.querySelectorAll('.deco').forEach(x => x.remove()); // copy buttons, diagram drawings: shown, never stored
+  c.querySelectorAll('.secret.shown').forEach(x => x.classList.remove('shown'));
   c.querySelectorAll('.dd').forEach(d => { d.textContent = `${d.dataset.label}: ${d.dataset.value}`; });
   c.querySelectorAll('figure.photo').forEach(f => { f.removeAttribute('style'); f.querySelectorAll('.att-ph').forEach(x => x.remove()); const img = f.querySelector('img'); if (img) { img.removeAttribute('src'); img.removeAttribute('style'); } });
   const html = c.innerHTML.trim();
   return /^(<p>(<br>)?<\/p>|<br>)?$/.test(html) ? '' : html;
 }
+const setSaveState = st => { ed.dataset.saveState = st; };
 function markDirty() {
   if (!ED.note) return;
-  ED.dirty = true; setStatus('Editing…'); if ($('#edPopup').classList.contains('daily')) updateDailyRing();
+  ED.dirty = true; setSaveState('dirty'); setStatus('Editing…'); if ($('#edPopup').classList.contains('daily')) updateDailyRing();
   clearTimeout(ED.timer); ED.timer = setTimeout(doSave, 800);
 }
 async function doSave() {
@@ -2121,11 +2231,11 @@ async function doSave() {
   ED.dirty = false;
   n.title = edTitle.value.trim(); n.content = serialize(); n.updated = Date.now();
   n.attachments = [...new Set([...n.content.matchAll(/data-att="([^"]+)"/g)].map(m => m[1]))];
-  if (ED.isNew && !n.title && !htmlHasContent(n.content)) { setStatus('New page'); return ED.saving; }
+  if (ED.isNew && !n.title && !htmlHasContent(n.content)) { setStatus('New page'); setSaveState('saved'); return ED.saving; }
   ED.isNew = false; setStatus('Saving…');
-  const copy = {...n};
-  ED.saving = ED.saving.then(() => saveNote(copy)).then(r => { if (ED.note === n && !ED.dirty) { const [t, c] = statusFor(r); setStatus(t, c); } return r; })
-    .catch(err => { console.error(err); setStatus('⚠ Could not save – retrying…', 'warn'); if (ED.note === n) { ED.dirty = true; ED.timer = setTimeout(doSave, 3000); } });
+  const copy = {...n}, opts = ED.saveReason ? {reason: ED.saveReason, force: true} : {}; ED.saveReason = null;
+  ED.saving = ED.saving.then(() => saveNote(copy, opts)).then(r => { if (ED.note === n && !ED.dirty) { const [t, c] = statusFor(r); setStatus(t, c); setSaveState('saved'); syncHash(); } return r; })
+    .catch(err => { console.error(err); setStatus('⚠ Could not save – retrying…', 'warn'); if (ED.note === n) { setSaveState('error'); ED.dirty = true; ED.timer = setTimeout(doSave, 3000); } });
   return ED.saving;
 }
 async function ensureSaved() { if (!S.index.has(ED.note.id)) { ED.isNew = false; ED.dirty = true; } await doSave(); await ED.saving; }
@@ -2151,6 +2261,7 @@ $('#edMore').onclick = e => {
     {icon: '📌', label: n.pinned ? 'Unpin' : 'Pin to top', action: async () => { await ensureSaved(); await patchNote(n.id, {pinned: !n.pinned, changedAt: Date.now()}); toast(n.pinned ? 'Pinned 📌' : 'Unpinned'); }},
     {icon: '📂', label: 'Move to another folder…', action: async () => { await ensureSaved(); const v = await moveDialog(n.id); if (v) render(); }},
     {icon: '⬇️', label: 'Export as Markdown', action: async () => { await ensureSaved(); exportMarkdown(n.id); }},
+    {icon: '🕘', label: 'Version history…', action: async () => { await ensureSaved(); versionDialog(n.id); }},
     {label: 'Card color', swatches: PALETTE.map((c, i) => [c, PALETTE_NAMES[i], c === n.color]), onPick: async c => { await ensureSaved(); setColor(n.id, c); }},
     '-',
     {icon: '🗑', label: 'Delete note', danger: true, action: async () => {
@@ -2238,7 +2349,8 @@ function run(cmd) {
     case 'divider': exec('insertHTML', '<hr><p><br></p>'); break;
     case 'code': inlineCode(); break;
     case 'codeblock': insertBlock(`<pre class="codeblock"><code>${esc(getSelection().toString()) || '// code'}</code></pre><p><br></p>`, 'code'); break;
-    case 'callout': insertBlock(`<div class="callout" data-kind="info"><span class="co-ic" contenteditable="false">💡</span><div class="co-body"><p>${esc(getSelection().toString()) || 'Something worth remembering…'}</p></div></div><p><br></p>`, '.co-body p'); break;
+    case 'callout': case 'callout-warn': case 'callout-danger': case 'callout-success': { const k = cmd.split('-')[1] || 'info'; insertBlock(calloutHTML(k, `<p>${esc(getSelection().toString()) || {info: 'Something worth remembering…', warn: 'Be careful: …', danger: 'Don’t: …', success: 'Done: …'}[k]}</p>`) + '<p><br></p>', '.co-body p'); break; }
+    case 'mermaid': insertBlock('<pre class="codeblock" data-lang="mermaid"><code>graph TD\n  A[Start] --&gt; B[Done]</code></pre><p><br></p>', 'code'); break;
     case 'table': insertBlock('<table class="tbl"><thead><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr></thead><tbody>' + '<tr><td><br></td><td><br></td><td><br></td></tr>'.repeat(2) + '</tbody></table><p><br></p>', 'th'); break;
     case 'hl-y': case 'hl-g': case 'hl-p': case 'hl-b': case 'hl-o': highlight(cmd.slice(3)); break;
     case 'color': textColorMenu(); return;
@@ -2330,7 +2442,7 @@ function hydrateDD(dd) {
   const opts = (dd.dataset.options || '').split('|').filter(Boolean);
   if (!opts.includes(dd.dataset.value)) dd.dataset.value = opts[0] || '';
   dd.setAttribute('contenteditable', 'false'); dd.dataset.state = ddState(dd.dataset.value);
-  dd.innerHTML = `<span class="dd-l">${esc(dd.dataset.label || '')}:</span><select>${opts.map(o => `<option ${o === dd.dataset.value ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select><button type="button" class="dd-edit" title="Edit options">✎</button>`;
+  dd.innerHTML = `<span class="dd-l">${esc(dd.dataset.label || '')}:</span><select aria-label="${esc(dd.dataset.label || 'Choose')}">${opts.map(o => `<option ${o === dd.dataset.value ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select><button type="button" class="dd-edit" title="Edit options">✎</button>`;
   dd.querySelector('select').onchange = ev => { dd.dataset.value = ev.target.value; dd.dataset.state = ddState(ev.target.value); markDirty(); };
 }
 async function insertLink() {
@@ -2395,7 +2507,9 @@ async function loadPhoto(fig) {
 function snapFig(fig) { const lh = parseFloat(getComputedStyle(paper).getPropertyValue('--lh')) || 26; fig.style.marginBottom = '0px'; const h = fig.offsetHeight; fig.style.marginBottom = (Math.ceil(h / lh) * lh - h) + 'px'; }
 function reloadPhotos() { ED.io.disconnect(); ED.observed = new WeakSet(); hydrate(); }
 function hydrate() {
-  ed.querySelectorAll('.tg-arrow,a.file-att,.co-ic').forEach(a => a.setAttribute('contenteditable', 'false'));
+  ed.querySelectorAll('.tg-arrow,a.file-att,.co-ic,a.note-link').forEach(a => a.setAttribute('contenteditable', 'false'));
+  ed.querySelectorAll('pre.codeblock').forEach(decorateCode);
+  ed.querySelectorAll('.mm-view').forEach(v => { if (!v.previousElementSibling?.matches('pre.codeblock[data-lang="mermaid"]')) v.remove(); });
   ed.querySelectorAll('.dd').forEach(dd => { if (!dd.querySelector('select')) hydrateDD(dd); });
   ed.querySelectorAll('figure.photo').forEach(f => { f.setAttribute('contenteditable', 'false'); if (!ED.observed.has(f)) { ED.observed.add(f); ED.io.observe(f); } });
 }
@@ -2405,6 +2519,9 @@ edTitle.addEventListener('input', markDirty);
 edTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); placeCaret(ed.firstElementChild || ed, false); } });
 ed.addEventListener('input', e => {
   updatePh();
+  if (e.inputType === 'insertText' && e.data === ']') convertNoteLinkAtCaret();
+  clearTimeout(ED.secT); ED.secT = setTimeout(scanSecrets, 500);
+  const mm = closestInEd('pre.codeblock[data-lang="mermaid"]'); if (mm) queueMermaid(mm);
   if (S.slash) updateSlash(); else if (e.inputType === 'insertText' && e.data === '/') openSlash();
   markDirty();
 });
@@ -2432,10 +2549,16 @@ ed.addEventListener('keydown', e => {
   }
 });
 ed.addEventListener('click', e => {
+  const cp = e.target.closest('.cb-copy');
+  if (cp) { e.preventDefault(); navigator.clipboard.writeText(codeText(cp.closest('pre'))).then(() => { cp.textContent = 'Copied ✓'; setTimeout(() => { cp.textContent = 'Copy'; }, 1400); }, () => toast('Couldn’t copy — select the code and press Cmd/Ctrl+C', 'warn')); return; }
+  const lg = e.target.closest('.cb-lang');
+  if (lg) { e.preventDefault(); const pre = lg.closest('pre'); askText('Code language', pre.dataset.lang || '', {label: 'Shown on the block; “mermaid” draws a diagram', placeholder: 'e.g. bash, sql, python, mermaid', ok: 'Set'}).then(v => { if (v === null) return; v = v.trim().toLowerCase().replace(/[^\w+#.-]/g, ''); if (v) pre.dataset.lang = v; else delete pre.dataset.lang; decorateCode(pre); markDirty(); }); return; }
+  const nl = e.target.closest('a.note-link'); if (nl) { e.preventDefault(); openNoteLink(nl); return; }
+  const sec = e.target.closest('.secret'); if (sec) { sec.classList.toggle('shown'); return; }
   const li = e.target.closest('ul.todo > li');
   if (li && e.target === li && e.offsetX < 21) { li.dataset.checked = li.dataset.checked === 'true' ? 'false' : 'true'; markDirty(); return; }
   const coi = e.target.closest('.co-ic');
-  if (coi) { const c = coi.closest('.callout'), kinds = [['info', '💡'], ['warn', '⚠️'], ['success', '✅'], ['note', '📌']], i = (kinds.findIndex(k => k[0] === c.dataset.kind) + 1) % kinds.length; c.dataset.kind = kinds[i][0]; coi.textContent = kinds[i][1]; markDirty(); return; }
+  if (coi) { const c = coi.closest('.callout'), kinds = Object.entries(CALLOUT_KINDS), i = (kinds.findIndex(k => k[0] === c.dataset.kind) + 1) % kinds.length; c.dataset.kind = kinds[i][0]; coi.textContent = kinds[i][1]; markDirty(); return; }
   if (e.target.closest('.tg-arrow')) { const tg = e.target.closest('.toggle'); tg.dataset.open = tg.dataset.open === '1' ? '0' : '1'; markDirty(); return; }
   if (e.target.closest('.dd-edit')) { e.preventDefault(); editDropdown(e.target.closest('.dd')); return; }
   const fa = e.target.closest('a.file-att'); if (fa) { e.preventDefault(); openAttachment(fa.dataset.att); return; }
@@ -2447,8 +2570,10 @@ ed.addEventListener('paste', e => {
   if (items.length) { e.preventDefault(); insertImage(items[0]); return; }
   const html = e.clipboardData.getData('text/html'), txt = e.clipboardData.getData('text/plain');
   e.preventDefault();
-  const tables = !/<table/i.test(html) && textTablesToHTML(txt); // a table drawn in text (e.g. copied from Claude) → real table
-  if (tables) exec('insertHTML', tables);
+  const md = !html && looksLikeMarkdown(txt) && mdToHtml(txt); // Markdown (e.g. copied from Claude) → headings, lists, code…
+  const tables = !md && !/<table/i.test(html) && textTablesToHTML(txt); // a table drawn in text (e.g. copied from Claude) → real table
+  if (md) exec('insertHTML', withTail(md));
+  else if (tables) exec('insertHTML', tables);
   else if (html) exec('insertHTML', sanitize(html, true)); else exec('insertText', txt);
 });
 ed.addEventListener('drop', e => { const f = [...(e.dataTransfer?.files || [])].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); insertImage(f); } });
@@ -2476,7 +2601,9 @@ const SLASH = [
   {k: 'ul', ic: '•', t: 'Bullet list', kw: 'unordered list'}, {k: 'ol', ic: '1.', t: 'Numbered list', kw: 'ordered list'},
   {k: 'todo', ic: '☑', t: 'To-do list', kw: 'checkbox check task'}, {k: 'toggle', ic: '▸', t: 'Toggle block', kw: 'collapse dropdown section details'},
   {k: 'dropdown', ic: '▾', t: 'Dropdown selector', kw: 'select status option'},
-  {k: 'callout', ic: '💡', t: 'Callout box', kw: 'info warning note box'}, {k: 'table', ic: '▦', t: 'Table', kw: 'grid rows columns'},
+  {k: 'callout', ic: '💡', t: 'Callout box', kw: 'info warning note box'}, {k: 'callout-warn', ic: '⚠️', t: 'Warning callout', kw: 'caution alert careful'},
+  {k: 'callout-danger', ic: '🛑', t: 'Danger callout', kw: 'error stop critical'}, {k: 'callout-success', ic: '✅', t: 'Success callout', kw: 'done tip ok'},
+  {k: 'table', ic: '▦', t: 'Table', kw: 'grid rows columns'}, {k: 'mermaid', ic: '◇', t: 'Diagram (Mermaid)', kw: 'flowchart chart graph sequence'},
   {k: 'codeblock', ic: '{}', t: 'Code block', kw: 'snippet pre multi line'},
   {k: 'quote', ic: '❝', t: 'Quote', kw: 'blockquote'}, {k: 'divider', ic: '―', t: 'Divider', kw: 'line hr separator'},
   {k: 'code', ic: '&lt;/&gt;', t: 'Inline code', kw: 'monospace'}, {k: 'link', ic: '🔗', t: 'Link', kw: 'url'},
@@ -2547,33 +2674,33 @@ function htmlToMd(html) {
       case 'CODE': return '`' + c.textContent.replace(/​/g, '') + '`';
       case 'MARK': return `==${s}==`;
       case 'BR': return '  \n';
-      case 'A': return c.classList.contains('file-att') ? `[${s.trim()}](attachments/${c.dataset.att})` : `[${s}](${c.getAttribute('href')})`;
+      case 'A': return c.classList.contains('note-link') ? `[[${c.textContent.trim()}]]` : c.classList.contains('file-att') ? `[${s.trim()}](attachments/${c.dataset.att})` : `[${s}](${c.getAttribute('href')})`;
       case 'SPAN': return c.classList.contains('dd') ? `**${c.dataset.label}:** ${c.dataset.value}` : s;
       default: return s;
     }
   }).join('');
   const out = [];
-  const list = (l, depth) => {
-    let i = 1; const todo = l.classList.contains('todo');
+  const list = (l, depth, top = l) => {
+    let i = Number(l.getAttribute('start')) || 1; const todo = l.classList.contains('todo');
     for (const li of l.children) {
-      if (li.tagName === 'UL' || li.tagName === 'OL') { list(li, depth + 1); continue; }
+      if (li.tagName === 'UL' || li.tagName === 'OL') { list(li, depth + 1, top); continue; }
       const clone = li.cloneNode(true); clone.querySelectorAll(':scope > ul, :scope > ol').forEach(x => x.remove());
       const pre = '  '.repeat(depth) + (todo ? `- [${li.dataset.checked === 'true' ? 'x' : ' '}] ` : l.tagName === 'OL' ? `${i++}. ` : '- ');
-      out.push({li: true, s: pre + inline(clone).trim()});
-      [...li.children].filter(x => x.tagName === 'UL' || x.tagName === 'OL').forEach(x => list(x, depth + 1));
+      out.push({li: top, s: pre + inline(clone).trim()});
+      [...li.children].filter(x => x.tagName === 'UL' || x.tagName === 'OL').forEach(x => list(x, depth + 1, top));
     }
   };
   const blocks = n => {
     for (const c of n.childNodes) {
       if (c.nodeType === 3) { if (c.data.trim()) out.push({s: c.data.trim()}); continue; }
-      if (c.nodeType !== 1) continue;
+      if (c.nodeType !== 1 || c.classList.contains('deco')) continue;
       const tag = c.tagName;
       if (tag === 'H1') out.push({s: '# ' + inline(c).trim()});
       else if (tag === 'H2') out.push({s: '## ' + inline(c).trim()});
       else if (tag === 'H3') out.push({s: '### ' + inline(c).trim()});
-      else if (tag === 'PRE') out.push({s: '```\n' + c.textContent.replace(/\u200b/g, '') + '\n```'});
+      else if (tag === 'PRE') out.push({s: '```' + (c.dataset.lang || '') + '\n' + codeText(c) + '\n```'});
       else if (tag === 'TABLE') { const rows = [...c.rows].map(r => '| ' + [...r.cells].map(x => inline(x).trim().replace(/\|/g, '\\|') || ' ').join(' | ') + ' |'); if (rows.length) { rows.splice(1, 0, '| ' + [...c.rows[0].cells].map(() => '---').join(' | ') + ' |'); out.push({s: rows.join('\n')}); } }
-      else if (c.classList.contains('callout')) out.push({s: '> ' + (c.querySelector('.co-ic')?.textContent || '💡') + ' ' + inline(c.querySelector('.co-body') || c).trim()});
+      else if (c.classList.contains('callout')) out.push({s: `> [!${CALLOUT_MD[c.dataset.kind] || 'INFO'}]\n` + htmlToMd((c.querySelector('.co-body') || c).innerHTML).split('\n').map(l => l ? '> ' + l : '>').join('\n')});
       else if (tag === 'HR') out.push({s: '---'});
       else if (tag === 'BLOCKQUOTE') out.push({s: inline(c).trim().split('\n').map(l => '> ' + l).join('\n')});
       else if (tag === 'UL' || tag === 'OL') list(c, 0);
@@ -2584,13 +2711,562 @@ function htmlToMd(html) {
     }
   };
   blocks(t.content);
-  return out.map((o, i) => (i ? (o.li && out[i - 1].li ? '\n' : '\n\n') : '') + o.s).join('');
+  return out.map((o, i) => (i ? (o.li && out[i - 1].li === o.li ? '\n' : '\n\n') : '') + o.s).join('');
 }
 async function exportMarkdown(id) {
   const n = await DB.get('notes', id); if (!n) return;
   const md = `# ${n.title || 'Untitled'}\n\n_${dfLong.format(new Date(n.created))} · last edited ${fmtDate(n.updated)}_\n\n${htmlToMd(n.content)}\n`;
   download(`${slug(n.title)}.md`, md, 'text/markdown'); toast('Markdown file downloaded ✓');
 }
+
+/* ============================== Markdown → editor markup ============================== */
+const CALLOUT_KINDS = {info: '💡', warn: '⚠️', danger: '🛑', success: '✅', note: '📌'};
+const CALLOUT_MD = {info: 'INFO', warn: 'WARNING', danger: 'DANGER', success: 'SUCCESS', note: 'NOTE'};
+const CALLOUT_FROM = {INFO: 'info', IMPORTANT: 'info', NOTE: 'note', WARNING: 'warn', WARN: 'warn', DANGER: 'danger', CAUTION: 'danger', ERROR: 'danger', SUCCESS: 'success', TIP: 'success', DONE: 'success'};
+const calloutHTML = (kind, inner) => `<div class="callout" data-kind="${kind}"><span class="co-ic" contenteditable="false">${CALLOUT_KINDS[kind] || '💡'}</span><div class="co-body">${inner || '<p><br></p>'}</div></div>`;
+const unesc = s => String(s).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const safeHref = u => { u = String(u || '').trim(); return /^(https?:|mailto:|tel:|#\/)/i.test(u) ? u : null; };
+function noteByTitle(title) {
+  const t = String(title).trim().toLowerCase();
+  return [...S.index.values()].filter(e => !e.deletedAt && (e.title || '').trim().toLowerCase() === t).sort((a, b) => b.updated - a.updated)[0] || null;
+}
+function noteLinkHTML(title) {
+  const e = noteByTitle(title);
+  return e ? `<a class="note-link" contenteditable="false" data-note="${e.id}" href="#/n/${e.id}">${esc(title)}</a>`
+    : `<a class="note-link missing" contenteditable="false" data-title="${esc(title)}" href="#/">${esc(title)}</a>`;
+}
+// inline emphasis on already-escaped text (snake_case and 2*3*4 are left alone)
+const mdFmt = s => s
+  .replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/g, '<u>$1</u>')
+  .replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '<b>$1</b>')
+  .replace(/(^|[^\w])__(?=\S)([\s\S]*?\S)__(?!\w)/g, '$1<b>$2</b>')
+  .replace(/(^|[^*\w])\*(?=[^\s*])([^*\n]*?[^\s*])\*(?![*\w])/g, '$1<i>$2</i>')
+  .replace(/(^|[^\w])_(?=[^\s_])([^_\n]*?[^\s_])_(?!\w)/g, '$1<i>$2</i>')
+  .replace(/~~(?=\S)([\s\S]*?\S)~~/g, '<s>$1</s>')
+  .replace(/==(?=\S)([\s\S]*?\S)==/g, '<mark class="hl-y">$1</mark>');
+function mdInline(src) {
+  const keep = [], K = h => `\u0001${keep.push(h) - 1}\u0002`;
+  let s = String(src ?? '').replace(/`([^`\n]+)`/g, (_, c) => K(`<code>${esc(c)}</code>`));
+  s = esc(s)
+    .replace(/\[\[([^[\]\n]{1,120})\]\]/g, (_, t) => K(noteLinkHTML(unesc(t).trim())))
+    .replace(/!\[([^\]\n]*)\]\(([^)\s]+)\)/g, (m, alt, u) => { const h = safeHref(unesc(u)); return h ? K(`<a href="${esc(h)}">${alt || 'image'}</a>`) : alt; })
+    .replace(/\[([^\]\n]+)\]\(([^)\s]+)(?:\s+&quot;[^\n]*?&quot;)?\)/g, (m, text, u) => { const h = safeHref(unesc(u)); return h ? K(`<a href="${esc(h)}">${mdFmt(text)}</a>`) : text; })
+    .replace(/&lt;(https?:\/\/[^\s&]+)&gt;/g, (_, u) => K(`<a href="${u}">${u}</a>`))
+    .replace(/(^|[\s(])(https?:\/\/[^\s<\u0001\u0002]*[^\s<.,;:!?)\u0001\u0002])/g, (_, pre, u) => pre + K(`<a href="${u}">${u}</a>`));
+  s = mdFmt(s);
+  while (/\u0001\d+\u0002/.test(s)) s = s.replace(/\u0001(\d+)\u0002/g, (_, i) => keep[i]);
+  return s;
+}
+const MD = {
+  fence: /^\s{0,3}(`{3,}|~{3,})\s*([\w+#.-]*)[^`]*$/,
+  heading: /^\s{0,3}(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/,
+  hr: /^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/,
+  item: /^(\s*)([-*+•]|\d{1,9}[.)])\s+(.*)$/,
+  quote: /^\s{0,3}>\s?(.*)$/,
+  details: /^\s*<details(\s+open)?\s*>\s*(?:<summary>([\s\S]*?)<\/summary>)?\s*$/i,
+  box: /^\s*[┌┏╔╭│┃║]/,
+};
+const mdIsSep = l => /-/.test(l) && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(l);
+const mdCells = l => { let t = l.trim(); if (t.startsWith('|')) t = t.slice(1); if (t.endsWith('|') && !t.endsWith('\\|')) t = t.slice(0, -1); return t.split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|')); };
+const mdTableStart = (l, next) => l.includes('|') && next !== undefined && mdIsSep(next) && mdCells(l).length === mdCells(next).length;
+const mdStartsBlock = (l, next) => MD.fence.test(l) || MD.heading.test(l) || MD.hr.test(l) || MD.item.test(l) || MD.quote.test(l) || MD.details.test(l) || MD.box.test(l) || mdTableStart(l, next);
+function mdRenderList(nodes) {
+  let html = '', grp = [];
+  const flush = () => {
+    if (!grp.length) return;
+    const k = grp[0].kind, items = grp.map(n => `<li${k === 'todo' ? ` data-checked="${n.checked ? 'true' : 'false'}"` : ''}>${n.lines.map(mdInline).join('<br>') || '<br>'}${n.kids.length ? mdRenderList(n.kids) : ''}</li>`).join('');
+    html += k === 'ol' ? `<ol${grp[0].start > 1 ? ` start="${grp[0].start}"` : ''}>${items}</ol>` : `<ul${k === 'todo' ? ' class="todo"' : ''}>${items}</ul>`;
+    grp = [];
+  };
+  for (const n of nodes) { if (grp.length && grp[0].kind !== n.kind) flush(); grp.push(n); }
+  flush(); return html;
+}
+function mdToHtml(md) {
+  const lines = String(md ?? '').replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n'), out = [];
+  for (let i = 0; i < lines.length;) {
+    const l = lines[i]; let m;
+    if (!l.trim()) { i++; continue; }
+    if ((m = l.match(MD.fence))) { // ```lang … ```
+      const close = new RegExp(`^\\s{0,3}${m[1][0] === '`' ? '`' : '~'}{${m[1].length},}\\s*$`), lang = m[2].toLowerCase(), buf = [];
+      for (i++; i < lines.length && !close.test(lines[i]); i++) buf.push(lines[i]);
+      i++;
+      out.push(`<pre class="codeblock"${lang ? ` data-lang="${esc(lang)}"` : ''}><code>${esc(buf.join('\n'))}</code></pre>`);
+      continue;
+    }
+    if (MD.box.test(l)) { // a table Claude drew with ┌─┬─┐
+      let j = i; while (j < lines.length && (MD.box.test(lines[j]) || (/^[\s\u2500-\u257F]+$/.test(lines[j]) && /[─━═]/.test(lines[j])))) j++;
+      const t = textTablesToHTML(lines.slice(i, j).join('\n'));
+      if (t) { out.push(t.replace(/(<p><br><\/p>)+$/, '')); i = j; continue; }
+    }
+    if ((m = l.match(MD.heading))) { const n = Math.min(m[1].length, 3); out.push(`<h${n}>${mdInline(m[2]) || '<br>'}</h${n}>`); i++; continue; }
+    if (MD.hr.test(l)) { out.push('<hr>'); i++; continue; }
+    if (mdTableStart(l, lines[i + 1])) {
+      const head = mdCells(l), rows = [], n = head.length; let j = i + 2;
+      while (j < lines.length && lines[j].trim() && lines[j].includes('|')) rows.push(mdCells(lines[j++]));
+      const cell = (tag, v) => `<${tag}>${mdInline(v) || '<br>'}</${tag}>`, pad = r => Array.from({length: n}, (_, k) => r[k] || '');
+      out.push(`<table class="tbl"><thead><tr>${head.map(v => cell('th', v)).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${pad(r).map(v => cell('td', v)).join('')}</tr>`).join('')}</tbody></table>`);
+      i = j; continue;
+    }
+    if ((m = l.match(MD.details))) { // <details><summary>…</summary> … </details> → toggle
+      let summary = m[2], j = i + 1, depth = 1; const body = [];
+      if (summary === undefined && j < lines.length) { const sm = lines[j].match(/^\s*<summary>([\s\S]*?)<\/summary>\s*$/i); if (sm) { summary = sm[1]; j++; } }
+      for (; j < lines.length; j++) { if (/^\s*<details[\s>]/i.test(lines[j])) depth++; if (/^\s*<\/details>\s*$/i.test(lines[j]) && !--depth) break; body.push(lines[j]); }
+      out.push(`<div class="toggle" data-open="${m[1] ? 1 : 0}"><div class="tg-head"><span class="tg-arrow" contenteditable="false"></span><span class="tg-title">${mdInline(summary || 'Details') || 'Details'}</span></div><div class="tg-body">${mdToHtml(body.join('\n')) || '<p><br></p>'}</div></div>`);
+      i = j + 1; continue;
+    }
+    if (MD.quote.test(l)) { // > quote, > [!WARNING] callout, or > 💡 callout
+      const inner = []; let j = i;
+      while (j < lines.length && lines[j].trim() && MD.quote.test(lines[j])) inner.push(lines[j++].match(MD.quote)[1]);
+      i = j;
+      const first = inner[0] || '', km = first.match(/^\[!(\w+)\][+-]?\s*(.*)$/), kind = km && CALLOUT_FROM[km[1].toUpperCase()];
+      if (kind) { out.push(calloutHTML(kind, mdToHtml([km[2], ...inner.slice(1)].join('\n')))); continue; }
+      const em = Object.entries(CALLOUT_KINDS).find(([, ic]) => first.startsWith(ic + ' '));
+      if (em) { out.push(calloutHTML(em[0], mdToHtml([first.slice(em[1].length).trim(), ...inner.slice(1)].join('\n')))); continue; }
+      out.push(`<blockquote>${inner.map(x => mdInline(x)).join('<br>')}</blockquote>`);
+      continue;
+    }
+    if (MD.item.test(l)) { // bullet / numbered / to-do lists, nested by indentation
+      const root = {indent: -1, kids: []}, stack = [root]; let last = null, j = i;
+      while (j < lines.length) {
+        const x = lines[j];
+        if (!x.trim()) { let k = j + 1; while (k < lines.length && !lines[k].trim()) k++; if (k < lines.length && MD.item.test(lines[k])) { j = k; continue; } break; }
+        const im = x.match(MD.item);
+        if (im) {
+          const indent = im[1].length; let text = im[3], kind = /\d/.test(im[2]) ? 'ol' : 'ul', checked = null;
+          const tm = kind === 'ul' && text.match(/^\[([ xX])\](?:\s+(.*))?$/);
+          if (tm) { kind = 'todo'; checked = tm[1] !== ' '; text = tm[2] || ''; }
+          while (stack.length > 1 && indent <= stack[stack.length - 1].indent) stack.pop();
+          last = {indent, kind, checked, start: kind === 'ol' ? parseInt(im[2], 10) : 1, lines: [text], kids: []};
+          stack[stack.length - 1].kids.push(last); stack.push(last); j++; continue;
+        }
+        if (last && (/^\s{2,}/.test(x) || !mdStartsBlock(x, lines[j + 1]))) { last.lines.push(x.trim()); j++; continue; }
+        break;
+      }
+      out.push(mdRenderList(root.kids)); i = j; continue;
+    }
+    const buf = [l]; // paragraph: single line breaks are kept
+    for (i++; i < lines.length && lines[i].trim() && !mdStartsBlock(lines[i], lines[i + 1]); i++) buf.push(lines[i]);
+    out.push(`<p>${buf.map(x => mdInline(x.replace(/\s+$/, '').replace(/\\$/, ''))).join('<br>')}</p>`);
+  }
+  return out.join('');
+}
+const looksLikeMarkdown = t => /^\s{0,3}(#{1,6}\s+\S|```|~~~|>\s?\S|[-*+•]\s+\S|\d{1,3}[.)]\s+\S|\|.*\|\s*$)/m.test(t) || /\*\*[^*\n]+\*\*|\[[^\]\n]+\]\((https?:|mailto:)|\[\[[^\]\n]+\]\]/.test(t);
+const withTail = h => /(<\/(table|pre|ul|ol|div|blockquote)>|<hr>)$/.test(h) ? h + '<p><br></p>' : h; // somewhere to keep typing
+
+/* ============================== Editor extras: code blocks, diagrams, note links, secrets, outline ============================== */
+const codeText = pre => { const c = pre.querySelector('code'); if (c) return c.textContent.replace(/\u200b/g, ''); const x = pre.cloneNode(true); x.querySelectorAll('.deco').forEach(d => d.remove()); return x.textContent.replace(/\u200b/g, ''); };
+function decorateCode(pre) { // language label + Copy button: shown in the editor, never saved
+  let bar = pre.querySelector(':scope > .cb-bar');
+  if (!bar) { pre.insertAdjacentHTML('afterbegin', '<span class="cb-bar deco" contenteditable="false"><button type="button" class="cb-lang" title="Set the language">code</button><button type="button" class="cb-copy" aria-label="Copy code">Copy</button></span>'); bar = pre.firstElementChild; }
+  const lang = pre.dataset.lang || '', lb = bar.querySelector('.cb-lang'), want = lang || 'code';
+  if (lb.textContent !== want) lb.textContent = want;
+  lb.setAttribute('aria-label', lang ? `Language: ${lang} (change)` : 'Set code language');
+  if (lang === 'mermaid') queueMermaid(pre); else if (pre.nextElementSibling?.classList.contains('mm-view')) pre.nextElementSibling.remove();
+}
+// Mermaid diagrams: the library (~1.5 MB) loads only when a note has a diagram, pinned and integrity-checked.
+const MERMAID = {src: 'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js', sri: 'sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO'};
+let mermaidP = null;
+function loadMermaid() {
+  return mermaidP ||= new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = MERMAID.src; sc.integrity = MERMAID.sri; sc.crossOrigin = 'anonymous'; sc.referrerPolicy = 'no-referrer';
+    sc.onload = () => { try { const dark = document.documentElement.dataset.ink === 'dark'; window.mermaid.initialize({startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'neutral', fontFamily: 'inherit'}); res(window.mermaid); } catch (e) { rej(e); } };
+    sc.onerror = () => { mermaidP = null; rej(new Error('Couldn’t load the diagram library — are you offline?')); };
+    document.head.append(sc);
+  });
+}
+const mmTimers = new WeakMap(), mmSrc = new WeakMap();
+function queueMermaid(pre) { clearTimeout(mmTimers.get(pre)); mmTimers.set(pre, setTimeout(() => renderMermaid(pre), 300)); }
+async function renderMermaid(pre) {
+  if (!pre.isConnected || pre.dataset.lang !== 'mermaid') return;
+  const src = codeText(pre).trim();
+  let view = pre.nextElementSibling;
+  if (!view?.classList.contains('mm-view')) { view = document.createElement('div'); view.className = 'mm-view deco'; view.setAttribute('contenteditable', 'false'); view.setAttribute('role', 'img'); view.setAttribute('aria-label', 'Diagram'); pre.after(view); }
+  if (mmSrc.get(pre) === src && view.childElementCount) return;
+  mmSrc.set(pre, src);
+  if (!src) { view.textContent = ''; return; }
+  try { const m = await loadMermaid(), {svg} = await m.render('mm' + uid(), src); if (mmSrc.get(pre) === src) view.innerHTML = svg; }
+  catch (e) { view.innerHTML = `<div class="mm-err">⚠ ${esc(String(e?.message || 'This diagram has an error').split('\n')[0])}</div>`; document.querySelectorAll('body > [id^="dmm"]').forEach(x => x.remove()); }
+}
+new MutationObserver(muts => { // blocks added by paste, the API or templates work at once (no manual hydrate())
+  if (ED.hydrateQ || !muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && !n.classList.contains('deco') && !n.closest?.('.deco')))) return;
+  ED.hydrateQ = true; queueMicrotask(() => { ED.hydrateQ = false; if (ED.note) hydrate(); });
+}).observe(ed, {childList: true, subtree: true});
+
+/* [[Note title]] links between notes, and backlinks */
+function convertNoteLinkAtCaret() {
+  const sel = getSelection(); if (!sel.rangeCount) return;
+  const r = sel.getRangeAt(0), n = r.startContainer;
+  if (n.nodeType !== 3 || n.parentElement.closest('pre,code,a')) return;
+  const m = n.data.slice(0, r.startOffset).match(/\[\[([^[\]\n]{1,120})\]\]$/); if (!m || !m[1].trim()) return;
+  const range = document.createRange(); range.setStart(n, r.startOffset - m[0].length); range.setEnd(n, r.startOffset);
+  const t = document.createElement('template'); t.innerHTML = noteLinkHTML(m[1].trim());
+  const a = t.content.firstChild; range.deleteContents(); range.insertNode(a);
+  const sp = document.createTextNode('\u00a0'); a.after(sp);
+  const c = document.createRange(); c.setStart(sp, 1); c.collapse(true); sel.removeAllRanges(); sel.addRange(c);
+  markDirty();
+}
+async function openNoteLink(a) {
+  const id = a.dataset.note;
+  if (id) { const e = S.index.get(id); if (!e || e.deletedAt) { toast('That note was deleted', 'warn'); return; } location.hash = '#/n/' + id; return; }
+  const title = (a.dataset.title || a.textContent).trim(); if (!title) return;
+  if (!(await confirmBox(`Create “${esc(title)}”?`, 'There’s no note with this title yet. Create it in this folder and link to it?', 'Create note', false))) return;
+  let target = noteByTitle(title)?.id;
+  if (!target) { const now = Date.now(), n = {id: uid(), folderId: ED.note.folderId, title, content: '', color: nextColor(), pinned: false, created: now, updated: now, changedAt: now, tags: [], attachments: []}; await saveNote(n); target = n.id; }
+  a.classList.remove('missing'); a.dataset.note = target; a.removeAttribute('data-title'); a.setAttribute('href', '#/n/' + target);
+  ED.isNew = false; markDirty(); await doSave(); await ED.saving;
+  location.hash = '#/n/' + target;
+}
+function renderBacklinks() {
+  const box = $('#edBacklinks'), id = ED.note?.id;
+  const refs = id ? [...S.index.values()].filter(e => !e.deletedAt && e.id !== id && (e.links || []).includes(id)).sort((a, b) => b.updated - a.updated) : [];
+  box.classList.toggle('hidden', !refs.length);
+  box.innerHTML = refs.length ? `<span class="bl-l">Linked from</span>${refs.map(e => `<button type="button" class="bl-it" data-bl="${e.id}">${esc(e.title || 'Untitled')}</button>`).join('')}` : '';
+}
+$('#edBacklinks').addEventListener('click', e => { const b = e.target.closest('[data-bl]'); if (b) location.hash = '#/n/' + b.dataset.bl; });
+
+/* outline: jump to a heading */
+$('#edOutline').onclick = e => {
+  const hs = [...ed.querySelectorAll('h1,h2')].filter(h => h.textContent.trim()), r = e.currentTarget.getBoundingClientRect();
+  if (!hs.length) { toast('Add a Heading 1 or 2 to get an outline'); return; }
+  showMenu(r.left - 120, r.bottom + 6, hs.map(h => ({icon: h.tagName === 'H1' ? '§' : '–', label: (h.tagName === 'H2' ? '  ' : '') + h.textContent.trim().slice(0, 70), action: () => {
+    h.scrollIntoView({block: 'start', behavior: 'smooth'});
+    h.animate([{background: 'rgba(255,214,0,.45)'}, {background: 'transparent'}], {duration: 1400, easing: 'ease-out'});
+  }})));
+};
+
+/* secret guard: spot credentials, offer to blur them (the text itself stays in your browser as written) */
+const SECRET_RULES = [
+  [/\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g, 'an AWS access key'],
+  [/-----BEGIN [A-Z ]*PRIVATE KEY-----/g, 'a private key'],
+  [/\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})/g, 'a GitHub token'],
+  [/\bxox[abprs]-[A-Za-z0-9-]{10,}/g, 'a Slack token'],
+  [/\bsk-[A-Za-z0-9_-]{20,}/g, 'an API key'],
+  [/\b(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret)\s*[:=]\s*["']?[^\s"'<]{4,}/gi, 'a password'],
+  [/\b[a-z][\w+.-]*:\/\/[^\s:/@]+:[^\s@/]+@/gi, 'a password inside a URL'],
+  [/^[^\s:#]+:(?:\d+|\*):[^\s:]+:[^\s:]+:\S+$/gm, 'a .pgpass line'],
+];
+function secretFindings(text) { const out = new Set(); for (const [re, label] of SECRET_RULES) { re.lastIndex = 0; if (re.test(text)) out.add(label); re.lastIndex = 0; } return [...out]; }
+function plainTextOf(root) {
+  const c = root.cloneNode(true);
+  c.querySelectorAll('.secret,.deco').forEach(x => x.remove());
+  c.querySelectorAll('p,div,h1,h2,h3,li,pre,tr,blockquote').forEach(el => el.append('\n'));
+  c.querySelectorAll('br').forEach(b => b.replaceWith('\n'));
+  return c.textContent;
+}
+const textOf = html => { const t = document.createElement('div'); t.innerHTML = html || ''; return plainTextOf(t); };
+function scanSecrets() {
+  const bar = $('#edSecret'), found = ED.note && !ED.secretOk ? secretFindings(plainTextOf(ed)) : [];
+  bar.classList.toggle('hidden', !found.length);
+  if (found.length) bar.innerHTML = `<span>⚠ This note seems to contain <b>${esc(found.join(', '))}</b>. Anyone looking at your screen can read it.</span><button type="button" class="btn" data-sec="mask">Blur it</button><button type="button" class="linkish" data-sec="ok">It’s fine</button>`;
+}
+function maskSecrets() {
+  const w = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('.secret,.deco,.tg-arrow,.co-ic') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  let n = 0;
+  for (const node of nodes) {
+    const ranges = [];
+    for (const [re] of SECRET_RULES) { re.lastIndex = 0; let m; while ((m = re.exec(node.data))) { ranges.push([m.index, m.index + m[0].length]); if (!m[0].length) re.lastIndex++; } re.lastIndex = 0; }
+    if (!ranges.length) continue;
+    ranges.sort((a, b) => a[0] - b[0]);
+    const merged = []; for (const r of ranges) { const l = merged[merged.length - 1]; if (l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]); else merged.push([...r]); }
+    for (const [a, b] of merged.reverse()) {
+      const r = document.createRange(); r.setStart(node, a); r.setEnd(node, b);
+      const sp = document.createElement('span'); sp.className = 'secret'; sp.title = 'Hidden — click to show';
+      r.surroundContents(sp); n++;
+    }
+  }
+  if (n) { markDirty(); toast(`${n} secret${n > 1 ? 's' : ''} blurred — click one to show it`); }
+  scanSecrets();
+}
+$('#edSecret').addEventListener('click', e => {
+  const b = e.target.closest('[data-sec]'); if (!b) return;
+  if (b.dataset.sec === 'mask') maskSecrets(); else { ED.secretOk = true; scanSecrets(); }
+});
+
+/* version history */
+async function versionDialog(id) {
+  const vs = (await DB.versionsOf(id)).sort((a, b) => b.savedAt - a.savedAt);
+  if (!vs.length) { toast('No earlier versions yet. They’re kept as you edit (one every 10 minutes) and before every Claude/API change.', '', 5500); return; }
+  await modal(`<h3>🕘 Version history</h3><p class="small">Earlier versions of this note, newest first. Restoring keeps the current text as a version too, so nothing is lost.</p>
+    <div class="vh">${vs.map((v, i) => `<div class="vh-item" data-md="${esc(htmlToMd(v.content).slice(0, 4000))}"><div class="vh-meta"><b>${esc(fmtDate(v.savedAt))}</b><small>${esc(v.title || 'Untitled')} · ${esc(v.reason || 'edit')} · ${fmtBytes(v.content.length)}</small></div><button type="button" class="btn" data-vprev="${i}">Preview</button><button type="button" class="btn primary" data-vres="${i}">Restore</button></div><div class="vh-prev ed hidden" data-vbox="${i}"></div>`).join('')}</div>
+    <div class="actions"><button class="btn" data-v="null">Close</button></div>`, {wide: true, onOpen: (m, close) => {
+      m.addEventListener('click', async ev => {
+        const p = ev.target.closest('[data-vprev]');
+        if (p) { const box = m.querySelector(`[data-vbox="${p.dataset.vprev}"]`); if (!box.innerHTML) box.innerHTML = sanitize(vs[p.dataset.vprev].content) || '<p><i>empty</i></p>'; box.classList.toggle('hidden'); p.textContent = box.classList.contains('hidden') ? 'Preview' : 'Hide'; return; }
+        const r = ev.target.closest('[data-vres]');
+        if (r) { const v = vs[r.dataset.vres]; close(); await apiQueue(() => updateNoteInternal(id, {title: v.title, html: v.content}, 'before restore')); render(); toast('Version restored ✓ — the text it replaced is in the history too', '', 4500); }
+      });
+    }});
+}
+
+/* ============================== Deep links: #/f/<folder> · #/n/<note> · #/new?folder=<id> ============================== */
+const ROUTE = {ready: false, busy: false, last: null};
+function wantHash() {
+  if (ED.note) return S.index.has(ED.note.id) ? '#/n/' + ED.note.id : '#/new' + (ED.note.folderId ? '?folder=' + ED.note.folderId : '');
+  if (S.query && !/^#\/(n|new)/.test(location.hash)) return null; // a search isn't a page of its own
+  return S.view.name === 'folder' && folderById(S.view.id) ? '#/f/' + S.view.id : '#/';
+}
+function syncHash(replace) {
+  if (!ROUTE.ready || ROUTE.busy) return;
+  const h = wantHash(), cur = location.hash || '#/';
+  if (!h || h === cur) return;
+  history[replace || cur.startsWith('#/new') ? 'replaceState' : 'pushState'](null, '', h);
+  ROUTE.last = h;
+}
+async function route() {
+  const h = location.hash || '#/';
+  if (!ROUTE.ready || h === ROUTE.last) return;
+  ROUTE.last = h; ROUTE.busy = true;
+  const clearSearch = () => { S.query = ''; $('#q').value = ''; };
+  try {
+    let m;
+    if ((m = h.match(/^#\/n\/([a-z0-9]+)/i))) {
+      const e = S.index.get(m[1]);
+      if (!e || e.deletedAt) { toast('That note isn’t in this browser (deleted, or made somewhere else).', 'warn', 4500); if (ED.note) await closeEditor(false); clearSearch(); S.view = {name: 'home'}; render(); }
+      else if (ED.note?.id !== e.id) { await leaveCurrentNote(); if (!ED.note) { clearSearch(); S.view = {name: 'folder', id: e.folderId}; render(); } await openNote(e.id); }
+    } else if ((m = h.match(/^#\/new(?:\?folder=([a-z0-9]+))?/i))) {
+      const f = folderById(m[1]);
+      if (!f) { toast('Open a folder first, then “+ New Note”.', 'warn'); if (ED.note) await closeEditor(false); S.view = {name: 'home'}; render(); }
+      else if (!(ED.note && ED.isNew && ED.note.folderId === f.id)) { if (ED.note) await closeEditor(false); clearSearch(); S.view = {name: 'folder', id: f.id}; render(); await newNote(f.id); }
+    } else {
+      m = h.match(/^#\/f\/([a-z0-9]+)/i);
+      const f = m && folderById(m[1]);
+      if (m && !f) toast('That folder isn’t here any more.', 'warn');
+      if (ED.note) await closeEditor(false);
+      clearSearch(); S.view = f ? {name: 'folder', id: f.id} : {name: 'home'}; render();
+    }
+  } finally { ROUTE.busy = false; }
+  syncHash(true);
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('popstate', route);
+
+/* ============================== Other tabs: stay in step when another JotUp tab saves ============================== */
+const TABS = 'BroadcastChannel' in window ? new BroadcastChannel('jotup') : null;
+let tabRenderT = 0;
+const tabRender = () => { clearTimeout(tabRenderT); tabRenderT = setTimeout(() => { if (!MODALS.length && !menuEl) render(); }, 120); };
+if (TABS) TABS.onmessage = async ({data}) => {
+  await BOOTED;
+  if (data?.t === 'app') { const a = await meta.get('appData'); if (a) { S.folders = a.folders || S.folders; S.tags = a.tags || S.tags; S.appData.updated = a.updated || S.appData.updated; } return tabRender(); }
+  if (data?.t !== 'note' || !data.id) return;
+  const [n, e] = await Promise.all([DB.get('notes', data.id), DB.get('index', data.id)]);
+  if (e) S.index.set(e.id, e); else S.index.delete(data.id);
+  if (n && ED.note?.id === n.id) {
+    if (!ED.dirty && !ED.timer) { // you're only reading it: show the new text now
+      Object.assign(ED.note, n); edTitle.value = n.title || ''; ed.innerHTML = sanitize(n.content) || '<p><br></p>';
+      hydrate(); updatePh(); renderEdTags(); scanSecrets(); setStatus('Updated from another tab ✓', 'ok');
+    } else toast('This note was also changed in another tab. Your version is kept when you save; the other one is in Version history.', 'warn', 6000);
+  }
+  tabRender();
+};
+
+/* ============================== Agent API: window.jotup ============================== */
+let bootDone; const BOOTED = new Promise(r => { bootDone = r; });
+let apiChain = Promise.resolve();
+const apiQueue = fn => { const p = apiChain.then(fn); apiChain = p.catch(() => {}); return p; }; // one write at a time: parallel calls never overwrite each other
+const splitPath = p => String(p ?? '').split(/\s*(?:\/|›)\s*/).map(x => x.trim()).filter(Boolean);
+const folderPath = f => fchain(f).map(x => x.name).join('/');
+const isoOf = ts => ts ? new Date(ts).toISOString() : null;
+const noteURL = id => location.origin + location.pathname + '#/n/' + id;
+const childNamed = (parent, name) => S.folders.find(x => (x.parentId || null) === parent && x.name.trim().toLowerCase() === name.toLowerCase());
+function folderAt(path) { let parent = null, f = null; for (const name of splitPath(path)) { f = childNamed(parent, name); if (!f) return null; parent = f.id; } return f; }
+async function ensureFolderPath(path) {
+  const parts = splitPath(path); if (!parts.length) throw new Error('jotup: "path" is empty — use e.g. "Work/Meetings"');
+  let parent = null, f = null;
+  for (const name of parts) { f = childNamed(parent, name) || await createFolder(name.slice(0, 80), parent ? folderById(parent).color : 'blue', parent); parent = f.id; }
+  return f;
+}
+async function apiFolder(o, create) {
+  if (o.folderId) { const f = folderById(o.folderId); if (!f) throw new Error(`jotup: no folder with id "${o.folderId}"`); return f; }
+  if (o.path != null && String(o.path).trim()) return create ? ensureFolderPath(o.path) : folderAt(o.path);
+  return null;
+}
+function cleanApiHTML(h) { const t = document.createElement('template'); t.innerHTML = sanitize(h); t.content.querySelectorAll('img').forEach(x => { if (!x.closest('figure.photo')) x.remove(); }); return t.innerHTML; }
+function apiBody(o) {
+  if (o == null) return null;
+  if (typeof o === 'string') return mdToHtml(o);
+  if (typeof o.html === 'string') return cleanApiHTML(o.html);
+  if (typeof o.markdown === 'string') return mdToHtml(o.markdown);
+  return null;
+}
+async function apiTags(tags) {
+  if (tags == null) return null;
+  const out = [];
+  for (const n of Array.isArray(tags) ? tags : String(tags).split(',')) { const t = await ensureTag(n); if (t && !out.includes(t.name)) out.push(t.name); }
+  return out;
+}
+async function needNote(id) {
+  id = String(id ?? '');
+  const n = ED.note?.id === id ? {...ED.note, title: edTitle.value.trim(), content: serialize()} : await DB.get('notes', id); // the open editor wins: it may have unsaved typing
+  if (!n || (n.deletedAt && ED.note?.id !== id)) throw new Error(`jotup: note "${id}" not found`);
+  return n;
+}
+const noteOut = n => { const f = folderById(n.folderId); return {id: n.id, title: n.title || '', path: f ? folderPath(f) : '', folderId: n.folderId, tags: n.tags || [], color: n.color, pinned: !!n.pinned, created: isoOf(n.created), updated: isoOf(n.updated), url: noteURL(n.id), html: n.content || '', markdown: htmlToMd(n.content || '')}; };
+const entryOut = e => { const f = folderById(e.folderId); return {id: e.id, title: e.title || '', path: f ? folderPath(f) : '', folderId: e.folderId, tags: e.tags || [], pinned: !!e.pinned, created: isoOf(e.created), updated: isoOf(e.updated), preview: (e.preview || '').slice(0, 200), url: noteURL(e.id)}; };
+async function apiCreateNote(o = {}) {
+  const f = await apiFolder(o, true) || childNamed(null, 'Inbox') || await createFolder('Inbox', 'gray');
+  const body = apiBody(o) ?? '', content = body && withTail(body), now = Date.now();
+  const note = {id: uid(), folderId: f.id, title: String(o.title ?? '').trim().slice(0, 200), content, color: /^#[0-9a-f]{6}$/i.test(o.color || '') ? o.color : nextColor(), pinned: !!o.pinned, created: now, updated: now, changedAt: now, tags: await apiTags(o.tags) || [], attachments: []};
+  await saveNote(note, {reason: 'created by API'});
+  render();
+  return {id: note.id, folderId: f.id, path: folderPath(f), url: noteURL(note.id), warnings: secretFindings(textOf(content) + '\n' + note.title)};
+}
+async function apiAppend(id, add) {
+  id = String(id ?? '');
+  const html = apiBody(add); if (!html) throw new Error('jotup.appendToNote(id, "markdown") — or pass {markdown} / {html}');
+  if (ED.note?.id === id) { // the note is open: show the addition at once; your unsaved typing stays and is saved with it
+    const t = document.createElement('template'); t.innerHTML = html;
+    if (!serialize()) ed.innerHTML = '';
+    ed.append(t.content); hydrate(); updatePh(); scanSecrets();
+    ED.isNew = false; ED.dirty = true; ED.saveReason = 'before API append';
+    if ((await doSave()) === undefined) throw new Error('jotup: the note could not be saved');
+  } else {
+    const n = await DB.get('notes', id); if (!n || n.deletedAt) throw new Error(`jotup: note "${id}" not found`);
+    n.content = (n.content || '').replace(/(<p><br><\/p>)+$/, '') + withTail(html); n.updated = Date.now();
+    await saveNote(n, {reason: 'before API append', force: true});
+  }
+  render();
+  return {id, warnings: secretFindings(textOf(html))};
+}
+async function updateNoteInternal(id, patch, reason) {
+  id = String(id ?? '');
+  if (!patch || typeof patch !== 'object') throw new Error('jotup.updateNote(id, {title, markdown | html, tags, color, pinned, path})');
+  const cur = await needNote(id);
+  const body = ('markdown' in patch || 'html' in patch) ? (apiBody(patch) ?? '') : null;
+  const tags = 'tags' in patch ? (await apiTags(patch.tags)) || [] : null;
+  const to = (patch.path || patch.folderId) ? await apiFolder(patch, true) : null;
+  const color = /^#[0-9a-f]{6}$/i.test(patch.color || '') ? patch.color : null;
+  const open = ED.note?.id === id;
+  if (open && (ED.dirty || ED.timer)) { await doSave(); await ED.saving; } // keep what you typed before applying the change
+  if (to && to.id !== cur.folderId && S.index.has(id)) await moveNote(id, to.id);
+  if (open) {
+    if ('title' in patch) edTitle.value = String(patch.title ?? '').trim().slice(0, 200);
+    if (body !== null) { ed.innerHTML = withTail(body) || '<p><br></p>'; hydrate(); updatePh(); scanSecrets(); }
+    if (tags) { ED.note.tags = tags; renderEdTags(); applyDailyMode(); }
+    if (color) { ED.note.color = color; const pp = $('#edPopup'); pp.style.setProperty('--cc', color); pp.dataset.pat = patOf(color); }
+    if ('pinned' in patch) ED.note.pinned = !!patch.pinned;
+    ED.note.changedAt = Date.now(); ED.isNew = false; ED.dirty = true; ED.saveReason = reason;
+    if ((await doSave()) === undefined) throw new Error('jotup: the note could not be saved');
+  } else {
+    const n = await DB.get('notes', id), now = Date.now();
+    if ('title' in patch) n.title = String(patch.title ?? '').trim().slice(0, 200);
+    if (body !== null) n.content = body && withTail(body);
+    if (tags) n.tags = tags; if (color) n.color = color; if ('pinned' in patch) n.pinned = !!patch.pinned;
+    if ('title' in patch || body !== null) n.updated = now; n.changedAt = now;
+    await saveNote(n, {reason, force: true});
+  }
+  render();
+  return {id, warnings: body ? secretFindings(textOf(body)) : []};
+}
+async function apiList(o = {}) {
+  let ids = null;
+  if (o.path || o.folderId) { const f = await apiFolder(o, false); if (!f) return []; ids = new Set([f.id, ...(o.includeSubfolders ? descendants(f.id).map(x => x.id) : [])]); }
+  return [...S.index.values()].filter(e => !e.deletedAt && (!ids || ids.has(e.folderId)) && (!o.tag || hasTag(e, o.tag)))
+    .sort((a, b) => b.updated - a.updated).slice(0, o.limit || 1000).map(entryOut);
+}
+async function apiVersions(id) {
+  return (await DB.versionsOf(String(id))).sort((a, b) => b.savedAt - a.savedAt)
+    .map(v => ({vid: v.vid, savedAt: isoOf(v.savedAt), title: v.title, reason: v.reason, markdown: htmlToMd(v.content)}));
+}
+async function importMdFile(fid) {
+  const file = await pickFile('.md,.markdown,.txt,text/markdown,text/plain'); if (!file) return;
+  let text = (await file.text()).replace(/^\uFEFF/, ''), title = file.name.replace(/\.(md|markdown|txt)$/i, ''), tags = [];
+  const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (fm) {
+    text = text.slice(fm[0].length);
+    const t = fm[1].match(/^title:\s*(.+)$/m); if (t) { try { title = JSON.parse(t[1]); } catch { title = t[1].trim(); } }
+    const tg = fm[1].match(/^tags:\s*(.+)$/m); if (tg) { try { tags = JSON.parse(tg[1]); } catch { tags = tg[1].replace(/[[\]]/g, '').split(','); } }
+  }
+  const h = text.match(/^\s*#\s+(.+)\r?\n?/); if (h) { title = h[1].trim(); text = text.slice(h[0].length); }
+  const r = await apiQueue(() => apiCreateNote({folderId: fid, title, markdown: text, tags}));
+  toast('Markdown imported ✓'); location.hash = '#/n/' + r.id;
+}
+window.jotup = Object.freeze({
+  version: 1,
+  ready: BOOTED.then(() => true),
+  createNote: o => BOOTED.then(() => apiQueue(() => apiCreateNote(o))),
+  appendToNote: (id, content) => BOOTED.then(() => apiQueue(() => apiAppend(id, content))),
+  updateNote: (id, patch) => BOOTED.then(() => apiQueue(() => updateNoteInternal(id, patch, 'before API update'))),
+  getNote: id => BOOTED.then(() => apiChain).then(() => needNote(id)).then(noteOut),
+  listNotes: (o = {}) => BOOTED.then(() => apiChain).then(() => apiList(o)),
+  search: (q, o = {}) => BOOTED.then(() => apiChain).then(() => searchEntries(q).slice(0, o.limit || 50).map(entryOut)),
+  listFolders: () => BOOTED.then(() => sortedFolders().map(f => ({id: f.id, name: f.name, path: folderPath(f), parentId: f.parentId || null, notes: [...S.index.values()].filter(e => !e.deletedAt && e.folderId === f.id).length}))),
+  listVersions: id => BOOTED.then(() => apiVersions(id)),
+  restoreVersion: (id, vid) => BOOTED.then(() => apiQueue(async () => { const v = (await DB.versionsOf(String(id))).find(x => x.vid === vid); if (!v) throw new Error(`jotup: version "${vid}" not found`); return updateNoteInternal(id, {title: v.title, html: v.content}, 'before restore'); })),
+  open: id => { location.hash = '#/n/' + id; },
+  help: () => 'jotup.createNote({path, title, markdown|html, tags}) · appendToNote(id, markdown|{html}) · updateNote(id, {title, markdown|html, tags, color, pinned, path}) · getNote(id) · listNotes({path, tag, includeSubfolders}) · search(q) · listFolders() · listVersions(id) · restoreVersion(id, vid) · open(id). Every write resolves after it is saved in IndexedDB.',
+});
+
+/* ============================== Export all: backup.json + Markdown files in one .zip ============================== */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipFiles(files) { // plain "stored" zip: no library needed
+  const enc = new TextEncoder(), parts = [], central = [], d = new Date();
+  const time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, time, 2], [12, date, 2], [14, crc, 4], [18, data.length, 4], [22, data.length, 4], [26, name.length, 2], [28, 0, 2]].forEach(([o, v, n]) => n === 4 ? lh.setUint32(o, v, true) : lh.setUint16(o, v, true));
+    parts.push(new Uint8Array(lh.buffer), name, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, time, 2], [14, date, 2], [16, crc, 4], [20, data.length, 4], [24, data.length, 4], [28, name.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, off, 4]].forEach(([o, v, n]) => n === 4 ? ch.setUint32(o, v, true) : ch.setUint16(o, v, true));
+    central.push(new Uint8Array(ch.buffer), name);
+    off += 30 + name.length + data.length;
+  }
+  const size = central.reduce((a, b) => a + b.length, 0), end = new DataView(new ArrayBuffer(22));
+  [[0, 0x06054b50, 4], [8, files.length, 2], [10, files.length, 2], [12, size, 4], [16, off, 4]].forEach(([o, v, n]) => n === 4 ? end.setUint32(o, v, true) : end.setUint16(o, v, true));
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], {type: 'application/zip'});
+}
+const noteMarkdownFile = n => ['---', `id: ${n.id}`, `title: ${JSON.stringify(n.title || '')}`, `tags: ${JSON.stringify(n.tags || [])}`, `created: ${isoOf(n.created)}`, `updated: ${isoOf(n.updated)}`, '---', '', `# ${n.title || 'Untitled'}`, '', htmlToMd(n.content || ''), ''].join('\n');
+async function buildExportZip() {
+  const data = await backupData(), used = new Set(), files = [{name: 'backup.json', text: JSON.stringify(data, null, 1)}];
+  for (const n of data.notes) {
+    if (n.deletedAt) continue;
+    const f = folderById(n.folderId), dir = f ? fchain(f).map(x => safeDirName(x.name)).join('/') : 'Unsorted';
+    const base = `${dir}/${safeDirName((n.title || 'Untitled').slice(0, 80))}`; let name = base + '.md', k = 2;
+    while (used.has(name.toLowerCase())) name = `${base} (${k++}).md`;
+    used.add(name.toLowerCase()); files.push({name, text: noteMarkdownFile(n)});
+  }
+  files.push({name: 'README.txt', text: `JotUp export · ${new Date().toString()}\n\nbackup.json — everything (notes, folders, tags, reminders). Restore it with Settings → Import backup.\nThe folders hold each note as a Markdown file, readable anywhere.\n`});
+  await markBackedUp();
+  return zipFiles(files);
+}
+async function unzipEntry(buf, want) {
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength), dec = new TextDecoder();
+  let e = buf.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('That .zip looks damaged.');
+  let p = dv.getUint32(e + 16, true);
+  for (let i = 0, n = dv.getUint16(e + 10, true); i < n; i++) {
+    const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const name = dec.decode(buf.subarray(p + 46, p + 46 + nl));
+    if (name === want || name.endsWith('/' + want)) {
+      const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), raw = buf.subarray(start, start + size);
+      if (method === 0) return raw;
+      if (method === 8) return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      throw new Error('This .zip uses a compression JotUp can’t read — unzip it and import backup.json.');
+    }
+    p += 46 + nl + xl + cl;
+  }
+  throw new Error('There’s no backup.json inside this .zip.');
+}
+async function readBackupFile(file) {
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const bytes = buf[0] === 0x50 && buf[1] === 0x4b ? await unzipEntry(buf, 'backup.json') : buf;
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+/* accessible names: icon-only controls (⋯, ✕, ↶, colour dots…) get their tooltip as a spoken label */
+function labelIconButtons(root) {
+  const sel = 'button,[role="button"],a[href]';
+  [...(root.matches?.(sel) ? [root] : []), ...(root.querySelectorAll?.(sel) || [])].forEach(b => {
+    if (b.hasAttribute('aria-label') || /[\p{L}\p{N}]/u.test(b.textContent)) return;
+    const t = b.getAttribute('title'); if (t) b.setAttribute('aria-label', t.split(' (')[0]);
+  });
+}
+labelIconButtons(document.body);
+new MutationObserver(muts => { for (const m of muts) for (const n of m.addedNodes) if (n.nodeType === 1) labelIconButtons(n); })
+  .observe(document.body, {childList: true, subtree: true});
 
 /* ============================== Recurring reminders ============================== */
 const REM = {list: [], sound: true, timer: null, uiTimer: null, pick: '10', title: document.title, shown: new Map()};
@@ -2741,6 +3417,14 @@ document.addEventListener('visibilitychange', () => {
   else if (S.connected && !ED.note && !S.syncing && Date.now() - S.lastSync > 30000) syncWithDisk();
 });
 async function boot() {
+  try { await bootInner(); }
+  finally {
+    bootDone();
+    ROUTE.ready = true;
+    if (/^#\/(n|f|new)/.test(location.hash)) route(); else syncHash(true);
+  }
+}
+async function bootInner() {
   try { await DB.open(); }
   catch (e) { document.body.innerHTML = '<p style="padding:40px;font:16px sans-serif">Paper Notes can’t open browser storage (IndexedDB). Are you in a private window? Please open this file in a normal Chrome or Edge window.</p>'; return; }
   try { navigator.storage?.persist?.().then(p => { S.persisted = p; }); } catch {}
@@ -2748,7 +3432,7 @@ async function boot() {
     [meta.get('appData'), DB.all('index'), meta.get('dir'), meta.get('appDirty'), meta.get('skipFolder'), meta.get('purgeQ'), meta.get('lastColor'), meta.get('sort'), meta.get('seenUnsupported')]);
   S.folders = appData?.folders || []; S.tags = Array.isArray(appData?.tags) ? appData.tags : []; S.appData.updated = appData?.updated || 0; S.appDirty = !!appDirty;
   entries.forEach(e => S.index.set(e.id, e));
-  S.purgeQ = purgeQ || []; S.lastColor = lastColor || null; S.sort = sort || 'updated';
+  S.purgeQ = purgeQ || []; S.lastColor = lastColor || null; S.sort = sort || 'updated'; S.lastBackup = (await meta.get('lastBackup')) || null;
   await repairOrphans();
   await initReminders();
   if (!S.fsSupported) { S.mode = 'cache'; render(); if (!seenUns) showWelcome('unsupported'); purgeOldTrash(); return; }
