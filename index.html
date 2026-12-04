@@ -1290,8 +1290,9 @@ const DB = {
         if (!has('versions')) d.createObjectStore('versions', {keyPath: 'vid'}).createIndex('noteId', 'noteId');
       };
       r.onblocked = () => dbBlockedNotice(); // another JotUp tab still has the old version open
-      r.onsuccess = () => { this.db = r.result; this.db.onversionchange = () => { this.db.close(); location.reload(); }; document.getElementById('dbBlocked')?.remove(); res(); };
-      r.onerror = () => rej(r.error);
+      const slow = setTimeout(dbBlockedNotice, 2500); // tabs queued behind that upgrade get no "blocked" event of their own: say why we're waiting
+      r.onsuccess = () => { clearTimeout(slow); this.db = r.result; this.db.onversionchange = () => { this.db.close(); location.reload(); }; document.getElementById('dbBlocked')?.remove(); res(); };
+      r.onerror = () => { clearTimeout(slow); rej(r.error); };
     });
   },
   run(stores, mode, fn) {
@@ -1313,7 +1314,7 @@ const DB = {
 function dbBlockedNotice() {
   if (document.getElementById('dbBlocked')) return;
   const d = document.createElement('div'); d.id = 'dbBlocked'; d.className = 'db-blocked'; d.setAttribute('role', 'alert');
-  d.textContent = 'JotUp is updating its storage. Please close or reload your other JotUp tabs to continue — your notes are safe.';
+  d.textContent = 'JotUp is updating its storage and is waiting for another JotUp tab that still runs the old version. Close your other JotUp tabs (or quit and reopen Brave) — this page then loads by itself. Your notes are safe.';
   document.body.prepend(d);
 }
 const meta = {get: k => DB.get('meta', k), set: (k, v) => DB.put('meta', v, k)};
