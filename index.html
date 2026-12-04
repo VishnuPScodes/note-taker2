@@ -2543,7 +2543,7 @@ async function exportMarkdown(id) {
 }
 
 /* ============================== Recurring reminders ============================== */
-const REM = {list: [], sound: true, timer: null, uiTimer: null, pick: '10', title: document.title};
+const REM = {list: [], sound: true, timer: null, uiTimer: null, pick: '10', title: document.title, shown: new Map()};
 const remDrawer = $('#remDrawer');
 const fmtIv = m => m >= 60 && m % 60 === 0 ? (m === 60 ? '1 hour' : `${m / 60} hours`) : `${m} min`;
 let audioCtx = null;
@@ -2587,8 +2587,15 @@ function remTick() {
 function fireReminder(r) {
   let sys = false;
   if ('Notification' in window && Notification.permission === 'granted') {
-    try { const n = new Notification('⏰ ' + r.message, {body: `Every ${fmtIv(r.minutes)} · Paper Notes`, tag: 'pn-rem-' + r.id, renotify: true}); n.onclick = () => { window.focus(); n.close(); }; sys = true; }
-    catch (e) { console.warn('Notification failed', e); }
+    try {
+      // A fresh tag on every ring: macOS treats a notification whose tag matches one still sitting in Notification Center
+      // as a silent update (no banner) and ignores `renotify`. Close the previous ring instead so they don't pile up.
+      REM.shown.get(r.id)?.close();
+      const n = new Notification('⏰ ' + r.message, {body: `Every ${fmtIv(r.minutes)} · Paper Notes`, tag: `pn-rem-${r.id}-${Date.now()}`});
+      n.onclick = () => { window.focus(); n.close(); };
+      n.onclose = () => { if (REM.shown.get(r.id) === n) REM.shown.delete(r.id); };
+      REM.shown.set(r.id, n); sys = true;
+    } catch (e) { console.warn('Notification failed', e); }
   }
   if (document.visibilityState === 'visible' || !sys) remAlert(r);
   if (document.visibilityState !== 'visible' && !sys) document.title = '⏰ ' + r.message;
