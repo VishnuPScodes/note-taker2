@@ -987,6 +987,54 @@ function sanitize(html, paste = false) {
   });
   return t.innerHTML;
 }
+// Plain-text tables (Claude's box drawing ┌─┬─┐ │ a │ b │, or Markdown | a | b |) → real tables.
+// Returns HTML for the whole pasted text, or null when it holds no table.
+function textTablesToHTML(txt) {
+  const lines = String(txt || '').replace(/\r\n?/g, '\n').replace(/\n+$/, '').split('\n');
+  const isBorder = l => /^[\s─-╿]+$/.test(l) && /[─━═]/.test(l);
+  const isBoxRow = l => /^\s*[│┃║]/.test(l);
+  const boxCells = l => l.trim().replace(/^[│┃║]/, '').replace(/[│┃║]$/, '').split(/[│┃║]/).map(c => c.trim());
+  const isMdRow = l => /^\s*\|.*\|\s*$/.test(l);
+  const isMdSep = l => /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(l);
+  const mdCells = l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+  // Rows from a run of │ lines. A line continues the row above when `merge` (rows are fenced by ├──┤ lines)
+  // or when its first cell is empty (a long cell wrapped onto the next line).
+  const boxRows = (seg, merge) => seg.reduce((rows, l) => {
+    const c = boxCells(l), last = rows[rows.length - 1];
+    if (last && (merge || c[0] === '')) c.forEach((v, k) => { last[k] = [last[k], v].filter(Boolean).join(' '); });
+    else rows.push(c);
+    return rows;
+  }, []);
+  const td = (tag, v) => `<${tag}>${v ? esc(v) : '<br>'}</${tag}>`;
+  const table = (head, rows) => {
+    const n = Math.max(head ? head.length : 0, ...rows.map(r => r.length)), pad = r => Array.from({length: n}, (_, k) => r[k] || '');
+    return '<table class="tbl">' + (head ? `<thead><tr>${pad(head).map(v => td('th', v)).join('')}</tr></thead>` : '')
+      + `<tbody>${rows.map(r => `<tr>${pad(r).map(v => td('td', v)).join('')}</tr>`).join('')}</tbody></table>`;
+  };
+  const out = []; let found = false;
+  for (let i = 0; i < lines.length;) {
+    const l = lines[i];
+    if (isBorder(l) || isBoxRow(l)) {
+      let j = i; while (j < lines.length && (isBorder(lines[j]) || isBoxRow(lines[j]))) j++;
+      const segs = [[]];
+      for (const x of lines.slice(i, j)) if (isBorder(x)) { if (segs[segs.length - 1].length) segs.push([]); } else segs[segs.length - 1].push(x);
+      if (!segs[segs.length - 1].length) segs.pop();
+      if (segs.length && Math.max(...segs.flat().map(x => boxCells(x).length)) >= 2) {
+        const head = segs.length > 1 ? boxRows(segs[0], true)[0] : null, body = segs.length > 1 ? segs.slice(1) : segs;
+        out.push(table(head, body.length > 1 ? body.map(s => boxRows(s, true)[0]) : boxRows(body[0], false)));
+        found = true; i = j; continue;
+      }
+    } else if (isMdRow(l) && i + 1 < lines.length && isMdSep(lines[i + 1])) {
+      let j = i + 2; while (j < lines.length && isMdRow(lines[j])) j++;
+      out.push(table(mdCells(l), lines.slice(i + 2, j).map(mdCells)));
+      found = true; i = j; continue;
+    }
+    out.push(l.trim() ? `<p>${esc(l)}</p>` : '<p><br></p>'); i++;
+  }
+  if (!found) return null;
+  if (out[out.length - 1].startsWith('<table')) out.push('<p><br></p>'); // somewhere to keep typing after the table
+  return out.join('');
+}
 function htmlHasContent(html) {
   if (!html) return false;
   if (/<(figure|hr|li|span class="dd)/i.test(html)) return true;
@@ -2399,7 +2447,9 @@ ed.addEventListener('paste', e => {
   if (items.length) { e.preventDefault(); insertImage(items[0]); return; }
   const html = e.clipboardData.getData('text/html'), txt = e.clipboardData.getData('text/plain');
   e.preventDefault();
-  if (html) exec('insertHTML', sanitize(html, true)); else exec('insertText', txt);
+  const tables = !/<table/i.test(html) && textTablesToHTML(txt); // a table drawn in text (e.g. copied from Claude) → real table
+  if (tables) exec('insertHTML', tables);
+  else if (html) exec('insertHTML', sanitize(html, true)); else exec('insertText', txt);
 });
 ed.addEventListener('drop', e => { const f = [...(e.dataTransfer?.files || [])].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); insertImage(f); } });
 ed.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== ed) hideSlash(); }, 150));
