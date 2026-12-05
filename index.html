@@ -789,6 +789,8 @@ button.tag:hover{transform:translateY(-1px)}
 .vh-meta small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vh-prev{margin:0 0 8px;padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.1);max-height:300px;overflow:auto;min-height:0!important;line-height:1.6}
 .last-backup.stale b{color:#b45309}
+.modal ol.steps{padding-left:20px;line-height:1.6}.modal ol.steps li{margin:6px 0}
+.modal code.flag{flex:1;min-width:0;padding:6px 9px;border-radius:7px;background:rgba(0,0,0,.06);font:13.5px var(--code,monospace);overflow-wrap:anywhere}
 .badge.stale::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#f59e0b;margin-left:7px;vertical-align:1px}
 [data-theme="dark"] .ed .mm-view{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 [data-theme="dark"] .ed a.note-link{color:#c4b5fd;background:rgba(167,139,250,.12);border-bottom-color:rgba(167,139,250,.45)}
@@ -2178,7 +2180,7 @@ async function openSettings() {
   const all = [...S.index.values()], live = all.filter(e => !e.deletedAt);
   const bytes = all.reduce((a, e) => a + (e.size || 0), 0);
   let est = ''; try { const q = await navigator.storage.estimate(); est = ` · browser cache uses ${fmtBytes(q.usage || 0)}`; } catch {}
-  const folderState = !S.fsSupported ? `<div class="kv" style="display:block">⚠ This browser can’t save notes to a folder on your computer, so they’re kept <b>in this browser only</b>. For folder storage open this app in <b>Chrome</b> or <b>Edge</b> on a computer. <b>Export backups regularly!</b></div>`
+  const folderState = !S.fsSupported ? `<div class="kv" style="display:block">Notes are kept <b>in this browser only</b> right now. Choose a folder to also save every note as a file on your computer (ideally inside iCloud Drive or Google Drive, so it’s backed up).</div>`
     : S.storedHandle ? `<div class="kv"><span>📁 <b>${esc(S.storedHandle.name)}</b></span><span class="badge ${S.connected ? 'ok' : 'warn'}">${S.connected ? 'Connected ✓' : 'Not connected'}</span></div>`
     : `<p>No notes folder chosen yet — notes are only in this browser.</p>`;
   const opts = sortEntries([...live]).slice(0, 1000).map(e => `<option value="${e.id}">${esc((e.title || 'Untitled').slice(0, 60))} — ${esc(folderById(e.folderId)?.name || '')}</option>`).join('');
@@ -2186,7 +2188,7 @@ async function openSettings() {
   modal(`<h3>⚙️ Settings</h3>
     <div><h4>Appearance</h4><div class="row"><div class="seg" id="sTheme">${[['system', '🖥 System'], ['light', '☀️ Light'], ['dark', '🌙 Dark']].map(([k, l]) => `<button data-theme-pick="${k}" class="${pref === k ? 'sel' : ''}">${l}</button>`).join('')}</div>
       <div class="seg" id="sMono">${[['0', '🎨 Colour'], ['1', '◐ Black & white']].map(([k, l]) => `<button data-mono-pick="${k}" class="${(getMono() ? '1' : '0') === k ? 'sel' : ''}">${l}</button>`).join('')}</div></div></div>
-    <div class="set-sec"><h4>Notes folder</h4>${folderState}<div class="row">${S.fsSupported ? `${S.storedHandle && !S.connected ? '<button class="btn primary" id="sRe">🔓 Reconnect</button>' : ''}<button class="btn" id="sChange">📁 ${S.storedHandle ? 'Change folder…' : 'Choose folder…'}</button>` : ''}</div></div>
+    <div class="set-sec"><h4>Notes folder</h4>${folderState}<div class="row">${S.fsSupported && S.storedHandle && !S.connected ? '<button class="btn primary" id="sRe">🔓 Reconnect</button>' : ''}<button class="btn ${S.storedHandle ? '' : 'primary'}" id="sChange">📁 ${S.storedHandle ? 'Change folder…' : 'Choose folder…'}</button></div></div>
     <div class="set-sec"><h4>Backup</h4><p class="small"><b>Export all</b> makes one .zip: <code>backup.json</code> (everything, for restoring) plus every note as a Markdown file in its folder. Images stay as files in each folder’s /attachments/.</p>
       <p class="small last-backup ${lastBackupStale() ? 'stale' : ''}">Last backup: <b>${S.lastBackup ? esc(fmtDate(S.lastBackup)) : 'never'}</b>${lastBackupStale() ? ' — time for a fresh one' : ''}</p>
       <div class="row"><button class="btn ${S.connected ? '' : 'primary big'}" id="sZip">⬇ Export all (.zip)</button><button class="btn" id="sExp">⬇ Backup (.json only)</button><button class="btn" id="sImp">⬆ Import backup…</button></div></div>
@@ -2196,7 +2198,7 @@ async function openSettings() {
       m.querySelector('#sMono').onclick = ev => { const b = ev.target.closest('[data-mono-pick]'); if (!b) return; setMono(b.dataset.monoPick === '1'); m.querySelectorAll('[data-mono-pick]').forEach(x => x.classList.toggle('sel', x === b)); };
       m.querySelector('#sTheme').onclick = ev => { const b = ev.target.closest('[data-theme-pick]'); if (!b) return; setTheme(b.dataset.themePick); m.querySelectorAll('[data-theme-pick]').forEach(x => x.classList.toggle('sel', x === b)); };
       m.querySelector('#sRe')?.addEventListener('click', () => { close(); reconnect(); });
-      m.querySelector('#sChange')?.addEventListener('click', () => { close(); chooseFolder(); });
+      m.querySelector('#sChange')?.addEventListener('click', () => { close(); S.fsSupported ? chooseFolder() : folderHelp(); });
       m.querySelector('#sExp').onclick = exportBackup;
       m.querySelector('#sZip').onclick = exportAll;
       m.querySelector('#sImp').onclick = () => { close(); importBackup(); };
@@ -2210,6 +2212,15 @@ async function backupData() {
 }
 async function markBackedUp() { S.lastBackup = Date.now(); await meta.set('lastBackup', S.lastBackup); updateBadge(); }
 const lastBackupStale = () => !S.lastBackup || Date.now() - S.lastBackup > 7 * DAY;
+function folderHelp() { // the browser has folder access switched off (Brave's default): show how to turn it on
+  const brave = !!navigator.brave, flag = 'brave://flags/#file-system-access-api';
+  modal(brave ? `<h3>📁 Save notes to a folder</h3><p>Brave keeps folder access switched off until you turn it on. It takes a minute:</p>
+    <ol class="steps"><li>Copy this, paste it into the address bar and press Enter:<div class="row"><code class="flag">${flag}</code><button class="btn" id="fhCopy">Copy</button></div></li>
+    <li>Set <b>File System Access API</b> to <b>Enabled</b>.</li><li>Quit Brave completely (<b>Cmd+Q</b>) and open it again.</li><li>Back here: <b>Settings → Choose folder…</b> Pick a folder, then click <b>Allow</b> when Brave asks.</li></ol>
+    <p class="small">Your notes already in the browser are copied into the folder when you choose it.</p><div class="actions"><button class="btn primary" data-v="null">Got it</button></div>`
+    : `<h3>📁 Save notes to a folder</h3><p>This browser can’t save to a folder on your computer. Open JotUp in <b>Chrome</b>, <b>Edge</b> or <b>Brave</b> (with folder access turned on) to choose one. Meanwhile, use <b>Settings → Export all</b> now and then.</p><div class="actions"><button class="btn primary" data-v="null">OK</button></div>`,
+    {onOpen: m => m.querySelector('#fhCopy')?.addEventListener('click', e => navigator.clipboard.writeText(flag).then(() => { e.target.textContent = 'Copied ✓'; }, () => toast('Select the text and press Cmd+C', 'warn')))});
+}
 async function exportBackup() {
   download(`paper-notes-backup-${ymd(Date.now())}.json`, JSON.stringify(await backupData(), null, 1), 'application/json');
   await markBackedUp(); toast('Backup downloaded ✓');
