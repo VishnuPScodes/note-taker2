@@ -973,6 +973,14 @@ input,select,textarea,button{font-family:inherit}
 :root:not([data-theme="mono"]) .ed ul.todo>li::before{top:7px}
 :root:not([data-theme="mono"]) #edTitle{font-family:var(--msans);font-size:42px;line-height:52px;font-weight:700;letter-spacing:-.011em}
 :root:not([data-theme="mono"]) .ed :is(h1,h2,h3){font-family:var(--msans);font-weight:700}
+/* ---------- reading focus: a soft darkening at both sides of the note, fading to clear in the middle ----------
+   Darkness follows |2x-1|^2.4 across the width (41 stops), so there is no edge to notice; a faint matte grain
+   on top dithers the fade so screens show no banding. It sits behind the text, which keeps its full contrast. */
+:root{--vig:.16}
+:root[data-theme="dark"]{--vig:.46}
+:root[data-theme="mono"]{--vig:.07}
+:root[data-theme="mono"][data-ink="dark"]{--vig:.5}
+.paper-wrap{background-image:var(--noise),linear-gradient(to right, rgb(0 0 0 / calc(var(--vig) * 1.0)) 0.0%, rgb(0 0 0 / calc(var(--vig) * 0.8842)) 2.5%, rgb(0 0 0 / calc(var(--vig) * 0.7766)) 5.0%, rgb(0 0 0 / calc(var(--vig) * 0.677)) 7.5%, rgb(0 0 0 / calc(var(--vig) * 0.5854)) 10.0%, rgb(0 0 0 / calc(var(--vig) * 0.5014)) 12.5%, rgb(0 0 0 / calc(var(--vig) * 0.4248)) 15.0%, rgb(0 0 0 / calc(var(--vig) * 0.3556)) 17.5%, rgb(0 0 0 / calc(var(--vig) * 0.2935)) 20.0%, rgb(0 0 0 / calc(var(--vig) * 0.2382)) 22.5%, rgb(0 0 0 / calc(var(--vig) * 0.1895)) 25.0%, rgb(0 0 0 / calc(var(--vig) * 0.1471)) 27.5%, rgb(0 0 0 / calc(var(--vig) * 0.1109)) 30.0%, rgb(0 0 0 / calc(var(--vig) * 0.0805)) 32.5%, rgb(0 0 0 / calc(var(--vig) * 0.0556)) 35.0%, rgb(0 0 0 / calc(var(--vig) * 0.0359)) 37.5%, rgb(0 0 0 / calc(var(--vig) * 0.021)) 40.0%, rgb(0 0 0 / calc(var(--vig) * 0.0105)) 42.5%, rgb(0 0 0 / calc(var(--vig) * 0.004)) 45.0%, rgb(0 0 0 / calc(var(--vig) * 0.0008)) 47.5%, rgb(0 0 0 / calc(var(--vig) * 0.0)) 50.0%, rgb(0 0 0 / calc(var(--vig) * 0.0008)) 52.5%, rgb(0 0 0 / calc(var(--vig) * 0.004)) 55.0%, rgb(0 0 0 / calc(var(--vig) * 0.0105)) 57.5%, rgb(0 0 0 / calc(var(--vig) * 0.021)) 60.0%, rgb(0 0 0 / calc(var(--vig) * 0.0359)) 62.5%, rgb(0 0 0 / calc(var(--vig) * 0.0556)) 65.0%, rgb(0 0 0 / calc(var(--vig) * 0.0805)) 67.5%, rgb(0 0 0 / calc(var(--vig) * 0.1109)) 70.0%, rgb(0 0 0 / calc(var(--vig) * 0.1471)) 72.5%, rgb(0 0 0 / calc(var(--vig) * 0.1895)) 75.0%, rgb(0 0 0 / calc(var(--vig) * 0.2382)) 77.5%, rgb(0 0 0 / calc(var(--vig) * 0.2935)) 80.0%, rgb(0 0 0 / calc(var(--vig) * 0.3556)) 82.5%, rgb(0 0 0 / calc(var(--vig) * 0.4248)) 85.0%, rgb(0 0 0 / calc(var(--vig) * 0.5014)) 87.5%, rgb(0 0 0 / calc(var(--vig) * 0.5854)) 90.0%, rgb(0 0 0 / calc(var(--vig) * 0.677)) 92.5%, rgb(0 0 0 / calc(var(--vig) * 0.7766)) 95.0%, rgb(0 0 0 / calc(var(--vig) * 0.8842)) 97.5%, rgb(0 0 0 / calc(var(--vig) * 1.0)) 100.0%);background-repeat:repeat,no-repeat;background-size:180px 180px,100% 100%}
 </style>
 </head>
 <body>
