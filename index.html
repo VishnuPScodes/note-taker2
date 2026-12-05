@@ -964,102 +964,15 @@ input,select,textarea,button{font-family:inherit}
 [data-theme="mono"] .rem-head h3{font-size:18px;letter-spacing:0}
 [data-theme="mono"] :is(.rem-item,.rem-alert){border:1px solid var(--rule2);border-radius:6px;box-shadow:none}
 [data-theme="mono"] .rem-chips button{border:1px solid var(--rule2);border-radius:5px}
-/* ---------- Medium-style reading page (light & dark colour themes) ----------
-   Source Serif 4 body at 20px on a 32px line in a 680px column, #242424 on white, sans title & headings,
-   quiet chrome, light code blocks. The note's colour stays on its card and on the colour dot. */
-:root{--read:'Source Serif Pro',Georgia,Cambria,'Times New Roman',Times,serif;--msans:'Helvetica Neue',Helvetica,Arial,sans-serif} /* Medium: source-serif-pro body; its paid Söhne falls back to Helvetica Neue */
-:root:not([data-theme="mono"]) .ed-popup{background:#fff;background-image:none;color:#242424;border-radius:14px}
-:root:not([data-theme="mono"]) .ed-popup.max{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0;box-shadow:none}
-:root:not([data-theme="mono"]) .ed-chrome{background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #f0f0f0}
-:root:not([data-theme="mono"]) .ed-top{max-width:1100px;padding:10px 24px}
-:root:not([data-theme="mono"]) .ed-status{font:400 14px/1.3 var(--font);color:#6b6b6b;text-align:left}
-:root:not([data-theme="mono"]) .light{background:#e3e3e3!important;box-shadow:none}
-:root:not([data-theme="mono"]) .lights:hover .light.red{background:#ff5f57!important}
-:root:not([data-theme="mono"]) .lights:hover .light.yellow{background:#febc2e!important}
-:root:not([data-theme="mono"]) .lights:hover .light.green{background:#28c840!important}
-:root:not([data-theme="mono"]) #edSave{border-radius:999px;background:#1a8917;border-color:#1a8917;color:#fff;padding:7px 18px;font:500 14px/1 var(--font)}
-:root:not([data-theme="mono"]) #edSave:hover{background:#156d12;border-color:#156d12}
-:root:not([data-theme="mono"]) .ed-top .icon-btn{color:#6b6b6b}
-:root:not([data-theme="mono"]) .toolbar{width:fit-content;max-width:100%;padding:0 24px 8px;gap:2px}
-:root:not([data-theme="mono"]) .toolbar button{background:transparent;color:#6b6b6b;height:30px;min-width:30px;border-radius:6px;font-size:14.5px}
-:root:not([data-theme="mono"]) .toolbar button:hover{background:#f2f2f2;color:#242424}
-:root:not([data-theme="mono"]) .toolbar button.on{background:#f2f2f2;color:#242424;box-shadow:none}
-:root:not([data-theme="mono"]) .toolbar .sep{background:#e6e6e6}
-:root:not([data-theme="mono"]) .paper{--lh:32px;max-width:808px;padding:0 64px calc(var(--lh)*3)}
-:root:not([data-theme="mono"]) .paper-head{padding:52px 0 6px;gap:12px}
-:root:not([data-theme="mono"]) #edTitle{font-family:var(--msans);font-size:42px;line-height:52px;font-weight:700;letter-spacing:-.011em;color:#242424}
-:root:not([data-theme="mono"]) #edTitle::placeholder{color:#b3b3b3}
-:root:not([data-theme="mono"]) .paper-date{order:2;font:400 14px/20px var(--font);color:#6b6b6b}
-:root:not([data-theme="mono"]) .ed-tags{margin:8px 0 30px}
-:root:not([data-theme="mono"]) .ed-tags .add-tag{background:#f2f2f2;border:0;color:#6b6b6b;height:28px;padding:0 13px;font:500 13px/1 var(--font)}
-:root:not([data-theme="mono"]) .ed{font-family:var(--read);font-size:20px;line-height:32px;letter-spacing:-.003em;color:#242424;font-weight:400;caret-color:#242424;font-feature-settings:normal}
-:root:not([data-theme="mono"]) .ed.ph::before{color:#b3b3b3}
-:root:not([data-theme="mono"]) .ed>p+p{margin-top:1.68em}
-:root:not([data-theme="mono"]) .ed>:is(ul,ol,blockquote,pre,table,.callout,.toggle,figure,.mm-view){margin-top:1.68em;margin-bottom:1.68em}
-:root:not([data-theme="mono"]) .ed :is(ul,ol){padding-left:30px}
-:root:not([data-theme="mono"]) .ed ul.todo{padding-left:2px}
-:root:not([data-theme="mono"]) .ed :is(ul:not(.todo),ol)>li+li{margin-top:1.14em}
-:root:not([data-theme="mono"]) .ed ul.todo>li+li{margin-top:.5em}
+/* ---------- Medium's fonts (fonts only; layout, window and colours unchanged) ----------
+   Text: Source Serif Pro 20px on a 32px line, -0.003em (as measured on medium.com).
+   Title and headings: Helvetica Neue, Medium's own fallback for its paid Söhne; title 42px/52px, -0.011em. */
+:root{--read:'Source Serif Pro',Georgia,Cambria,'Times New Roman',Times,serif;--msans:'Helvetica Neue',Helvetica,Arial,sans-serif}
+:root:not([data-theme="mono"]) .paper{--lh:32px}
+:root:not([data-theme="mono"]) .ed{font-family:var(--read);font-size:20px;letter-spacing:-.003em;font-feature-settings:normal}
 :root:not([data-theme="mono"]) .ed ul.todo>li::before{top:7px}
-:root:not([data-theme="mono"]) .ed :is(h1,h2,h3){font-family:var(--msans);color:#242424;font-weight:700}
-:root:not([data-theme="mono"]) .ed h1{font-size:30px;line-height:36px;letter-spacing:-.016em;margin:1.7em 0 .35em}
-:root:not([data-theme="mono"]) .ed h2{font-size:24px;line-height:30px;letter-spacing:-.016em;margin:1.95em 0 .3em}
-:root:not([data-theme="mono"]) .ed h3{font-size:20px;line-height:24px;letter-spacing:-.011em;margin:1.72em 0 .25em}
-:root:not([data-theme="mono"]) .ed>:first-child{margin-top:0}
-:root:not([data-theme="mono"]) .ed blockquote{border-left:3px solid #242424;padding-left:20px;margin-left:-23px;font-style:italic;color:#242424}
-:root:not([data-theme="mono"]) .ed a:not(.note-link):not(.file-att){color:inherit;text-decoration:underline;text-decoration-style:solid;text-decoration-thickness:1px;text-underline-offset:3px}
-:root:not([data-theme="mono"]) .ed code{font-family:var(--code);background:#f2f2f2;color:#242424;font-size:15.5px;padding:3px 5px;border-radius:4px}
-:root:not([data-theme="mono"]) .ed pre.codeblock{background:#f9f9f9;color:#242424;border:1px solid #ececec;border-radius:8px;font:15px/1.75 var(--code);padding:12px 20px 18px}
-:root:not([data-theme="mono"]) .ed pre.codeblock code{background:none;padding:0;font-size:inherit}
-:root:not([data-theme="mono"]) .ed .cb-bar button{color:#757575;background:transparent}
-:root:not([data-theme="mono"]) .ed .cb-bar button:hover{background:#ececec;color:#242424}
-:root:not([data-theme="mono"]) .ed table.tbl{font-family:var(--font);font-size:16px;line-height:1.5;background:#fff;border-color:#e6e6e6}
-:root:not([data-theme="mono"]) .ed .tbl th{background:#fafafa}
-:root:not([data-theme="mono"]) .ed hr{border:0;height:auto;background:none;overflow:visible;text-align:center;margin:1.8em 0}
-:root:not([data-theme="mono"]) .ed hr::before{content:"· · ·";color:#6b6b6b;font:400 28px/1 var(--read);letter-spacing:.6em}
-:root:not([data-theme="mono"]) .ed-backlinks,:root:not([data-theme="mono"]) .ed-secret{font-family:var(--font)}
-/* dark: the same page, inverted */
-:root[data-theme="dark"] .ed-popup{background:#121212;background-image:none;color:rgba(255,255,255,.86)}
-:root[data-theme="dark"] .ed-chrome{background:rgba(18,18,18,.95);border-bottom-color:#242424}
-:root[data-theme="dark"] .light{background:#3a3a3a!important}
-:root[data-theme="dark"] :is(.ed-status,.paper-date,.ed-top .icon-btn){color:#9a9a9a}
-:root[data-theme="dark"] .toolbar button{color:#a8a8a8}
-:root[data-theme="dark"] .toolbar button:hover,:root[data-theme="dark"] .toolbar button.on{background:#242424;color:#fff}
-:root[data-theme="dark"] .toolbar .sep{background:#2e2e2e}
-:root[data-theme="dark"] :is(#edTitle,.ed,.ed h1,.ed h2,.ed h3,.ed blockquote){color:#e5e5e5}
-:root[data-theme="dark"] .ed{caret-color:#fff}
-:root[data-theme="dark"] .ed blockquote{border-left-color:rgba(255,255,255,.8)}
-:root[data-theme="dark"] .ed code{background:#242424;color:#e6e6e6}
-:root[data-theme="dark"] .ed pre.codeblock{background:#1a1a1a;border-color:#2a2a2a;color:#e6e6e6}
-:root[data-theme="dark"] .ed .cb-bar button:hover{background:#2a2a2a;color:#fff}
-:root[data-theme="dark"] .ed table.tbl{background:transparent;border-color:#2e2e2e}
-:root[data-theme="dark"] .ed .tbl th{background:#1d1d1d}
-:root[data-theme="dark"] .ed-tags .add-tag{background:#242424;color:#a8a8a8}
-:root[data-theme="dark"] .ed hr::before{color:#9a9a9a}
-/* Medium's two signatures: a floating toolbar over selected text, and ⊕ on an empty line */
-.ftb{position:fixed;z-index:130;display:flex;align-items:center;gap:2px;padding:4px;border-radius:10px;background:#242424;box-shadow:0 10px 28px rgba(0,0,0,.28)}
-.ftb::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:#242424;transform:translateX(-50%) rotate(45deg)}
-.ftb.below::after{bottom:auto;top:-5px}
-.ftb button{position:relative;z-index:1;border:0;background:transparent;color:#fff;min-width:34px;height:32px;border-radius:7px;font:400 17px/1 var(--read);cursor:pointer}
-.ftb button:hover{background:rgba(255,255,255,.13)}
-.ftb button.on{color:#8fd19e}
-.ftb-sep{width:1px;height:20px;background:rgba(255,255,255,.22);margin:0 4px}
-.ed-plus{position:absolute;z-index:3;width:32px;height:32px;border-radius:50%;border:1px solid #bdbdbd;background:#fff;color:#6b6b6b;font:300 22px/1 var(--font);cursor:pointer;display:grid;place-items:center;padding:0 0 2px;transition:transform .18s,color .15s,border-color .15s}
-.ed-plus:hover{color:#242424;border-color:#242424;transform:rotate(90deg)}
-:root[data-theme="dark"] .ed-plus{background:#121212;border-color:#555;color:#aaa}
-:root[data-theme="dark"] .ed-plus:hover{border-color:#fff;color:#fff}
-[data-theme="mono"] .ftb{background:var(--ik);border-radius:6px;box-shadow:none}
-[data-theme="mono"] .ftb::after{background:var(--ik)}
-[data-theme="mono"] .ftb button{color:var(--pp);font-family:var(--term)}
-[data-theme="mono"] .ftb button.on{text-decoration:underline}
-[data-theme="mono"] .ftb-sep{background:var(--ik3)}
-[data-theme="mono"] .ed-plus{border-radius:4px;background:var(--pp);color:var(--ik3);border-color:var(--rule2);font-family:var(--term)}
-@media (max-width:680px){
-  :root:not([data-theme="mono"]) .paper{padding-left:20px;padding-right:20px}
-  :root:not([data-theme="mono"]) #edTitle{font-size:32px}
-  :root:not([data-theme="mono"]) .ed{font-size:18px;line-height:28px}
-  .ed-plus{display:none}
-}
+:root:not([data-theme="mono"]) #edTitle{font-family:var(--msans);font-size:42px;line-height:52px;font-weight:700;letter-spacing:-.011em}
+:root:not([data-theme="mono"]) .ed :is(h1,h2,h3){font-family:var(--msans);font-weight:700}
 </style>
 </head>
 <body>
@@ -2414,14 +2327,14 @@ function showEditor(note, isNew) {
   edTitle.value = note.title || '';
   ed.innerHTML = sanitize(note.content) || '<p><br></p>';
   hydrate();
-  renderMetaLine();
+  $('#edDate').textContent = dfLong.format(new Date(note.created));
   $('#edBack').title = 'Close (Esc) — your note is kept';
   const pp = $('#edPopup'); pp.style.setProperty('--cc', note.color); pp.dataset.pat = patOf(note.color); pp.classList.remove('closing');
   renderEdTags(); applyDailyMode();
   const e = S.index.get(note.id);
   setStatus(isNew ? 'New page' : e?.dirty ? (S.connected ? 'Waiting to save to folder…' : statusFor('local')[0]) : statusFor(S.connected ? 'disk' : 'local')[0], e?.dirty && !S.connected && S.mode === 'fs' ? 'warn' : '');
   edView.classList.remove('hidden', 'leaving');
-  if (!wasOpen) { pp.style.animation = 'none'; void pp.offsetWidth; pp.style.animation = ''; winApply(winClamp(winLoad() || {...winDefault(), max: true})); }
+  if (!wasOpen) { pp.style.animation = 'none'; void pp.offsetWidth; pp.style.animation = ''; winApply(winClamp(winLoad() || winDefault())); }
   $('#edScroll').scrollTop = 0; document.body.style.overflow = 'hidden';
   updatePh(); setSaveState('saved'); ED.secretOk = false; scanSecrets(); renderBacklinks(); syncHash();
   setTimeout(() => {
@@ -2535,7 +2448,7 @@ $('#edMore').onclick = e => {
 };
 
 /* window behaviour: drag by the top bar, resize from the corner, expand / restore */
-const WIN_KEY = 'pn-win2';
+const WIN_KEY = 'pn-win';
 function winLoad() { try { const g = JSON.parse(localStorage.getItem(WIN_KEY)); return g && g.w ? g : null; } catch { return null; } }
 function winSave(g) { try { localStorage.setItem(WIN_KEY, JSON.stringify(g)); } catch {} }
 function winDefault() { const w = Math.min(880, innerWidth - 48), h = Math.min(Math.round(innerHeight * .92), 980); return {x: Math.round((innerWidth - w) / 2), y: Math.max(8, Math.round((innerHeight - h) / 2)), w, h, max: false}; }
@@ -2782,7 +2695,7 @@ edTitle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'A
 ed.addEventListener('input', e => {
   updatePh();
   if (e.inputType === 'insertText' && e.data === ']') convertNoteLinkAtCaret();
-  clearTimeout(ED.secT); ED.secT = setTimeout(() => { scanSecrets(); renderMetaLine(); }, 500);
+  clearTimeout(ED.secT); ED.secT = setTimeout(scanSecrets, 500);
   const mm = closestInEd('pre.codeblock[data-lang="mermaid"]'); if (mm) queueMermaid(mm);
   if (S.slash) updateSlash(); else if (e.inputType === 'insertText' && e.data === '/') openSlash();
   markDirty();
@@ -3321,49 +3234,6 @@ if (TABS) TABS.onmessage = async ({data}) => {
   }
   tabRender();
 };
-
-
-/* Medium-style reading aids: "N min read", a floating toolbar over selected text, ⊕ on an empty line */
-function renderMetaLine() {
-  if (!ED.note) return;
-  const words = (ed.innerText.match(/\S+/g) || []).length;
-  $('#edDate').textContent = `${dfLong.format(new Date(ED.note.created))} · ${Math.max(1, Math.round(words / 238))} min read`;
-}
-const FTB = document.createElement('div');
-FTB.className = 'ftb hidden'; FTB.setAttribute('role', 'toolbar'); FTB.setAttribute('aria-label', 'Format selected text');
-FTB.innerHTML = [['bold', '<b>B</b>', 'Bold'], ['italic', '<i>i</i>', 'Italic'], ['link', '🔗', 'Link'], '|', ['h1', '<b>T</b>', 'Large heading'], ['h2', '<b style="font-size:.78em">T</b>', 'Small heading'], ['quote', '❝', 'Quote'], '|', ['hl-y', '🖍', 'Highlight'], ['code', '&lt;/&gt;', 'Inline code']]
-  .map(b => b === '|' ? '<span class="ftb-sep"></span>' : `<button type="button" data-ft="${b[0]}" title="${b[2]}" aria-label="${b[2]}">${b[1]}</button>`).join('');
-document.body.append(FTB);
-FTB.addEventListener('mousedown', e => e.preventDefault()); // keep the selection while clicking
-FTB.addEventListener('click', e => { const b = e.target.closest('[data-ft]'); if (b) { run(b.dataset.ft); setTimeout(placeFTB, 0); } });
-function placeFTB() {
-  const sel = getSelection();
-  if (!ED.note || MODALS.length || !sel.rangeCount || sel.isCollapsed || !ed.contains(sel.anchorNode) || closestInEd('pre')) { FTB.classList.add('hidden'); return; }
-  const r = sel.getRangeAt(0).getBoundingClientRect(); if (!r.width && !r.height) { FTB.classList.add('hidden'); return; }
-  FTB.classList.remove('hidden');
-  const w = FTB.offsetWidth, h = FTB.offsetHeight, above = r.top - h - 12;
-  FTB.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
-  FTB.style.top = (above > 8 ? above : r.bottom + 12) + 'px'; FTB.classList.toggle('below', above <= 8);
-  for (const [k, c] of [['bold', 'bold'], ['italic', 'italic']]) { let on = false; try { on = document.queryCommandState(c); } catch {} FTB.querySelector(`[data-ft="${k}"]`).classList.toggle('on', on); }
-}
-const PLUS = document.createElement('button');
-PLUS.type = 'button'; PLUS.className = 'ed-plus hidden'; PLUS.textContent = '+'; PLUS.title = 'Add a block — or type /'; PLUS.setAttribute('aria-label', 'Add a block');
-paper.append(PLUS);
-PLUS.addEventListener('mousedown', e => e.preventDefault());
-PLUS.addEventListener('click', () => { const b = PLUS._block; if (!b || !b.isConnected) return; placeCaret(b, true); exec('insertText', '/'); });
-function placePlus() {
-  const sel = getSelection(); let b = null;
-  if (ED.note && sel.rangeCount && sel.isCollapsed && ed.contains(sel.anchorNode)) { b = selNode(); while (b && b.parentElement !== ed) b = b.parentElement; }
-  const empty = !!b && b.tagName === 'P' && !b.textContent.trim() && !b.querySelector('img,figure,.dd');
-  PLUS.classList.toggle('hidden', !empty || !!S.slash);
-  if (!empty) return;
-  PLUS._block = b;
-  PLUS.style.top = (ed.offsetTop + b.offsetTop + (b.offsetHeight - 32) / 2) + 'px';
-  PLUS.style.left = (ed.offsetLeft - 48) + 'px';
-}
-document.addEventListener('selectionchange', () => { clearTimeout(FTB.t); FTB.t = setTimeout(() => { placeFTB(); placePlus(); }, 50); });
-ed.addEventListener('input', () => setTimeout(placePlus, 0));
-$('#edScroll').addEventListener('scroll', () => { if (!FTB.classList.contains('hidden')) placeFTB(); }, {passive: true});
 
 /* ============================== Agent API: window.jotup ============================== */
 let bootDone; const BOOTED = new Promise(r => { bootDone = r; });
