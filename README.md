@@ -2,7 +2,7 @@
 
 A personal notetaker in one self-contained `index.html` (HTML + CSS + vanilla JS, no build step, no login, no server). Live at https://jotup.vercel.app.
 
-- **Local-first.** Notes live in the browser's IndexedDB (`paper-notes`, version 2). In Chrome/Edge you can also choose a folder on your computer and every note is written there as a readable `.json` file (File System Access API). In browsers without it (Brave by default, Safari, Firefox) notes stay in the browser only: use **Settings → Export all** now and then. Nothing leaves the browser unless you turn folder sync on.
+- **Local-first.** Notes live in the browser's IndexedDB (`paper-notes`). In Chrome/Edge you can also choose a folder on your computer and every note is written there as a readable `.json` file (File System Access API). In browsers without it (Brave by default, Safari, Firefox) notes stay in the browser only: use **Settings → Export all** now and then. Nothing leaves the browser unless you turn folder sync on.
 - Notebook-style editor with `/` slash commands, to-dos, toggles, dropdowns, callouts, tables, code blocks (Copy button, language label), Mermaid diagrams, highlighter, `[[links]]` between notes with backlinks, and images saved to `/attachments/`.
 - Version history per note, a secret guard that offers to blur API keys and passwords, recurring reminders, and a Recently deleted bin (30 days).
 
@@ -69,7 +69,7 @@ Pasted Markdown (plain-text clipboard, as copied from Claude) and Markdown sent 
 - Settings shows the last backup time. In browser-only mode the header badge shows a dot when it's more than 7 days old.
 
 ## Storage
-IndexedDB `paper-notes` **v2**: `meta` (settings, folders, tags), `notes` (full notes), `index` (light entries for lists and search), `versions` (note history, newest 40 per note, keyed by `noteId`). Upgrading from v1 only adds `versions`; existing data is untouched. `localStorage` holds only theme and editor-window preferences.
+IndexedDB `paper-notes`: `meta` (settings, folders, tags, and each note's history under `ver:<noteId>`, newest 40), `notes` (full notes), `index` (light entries for lists and search). The app opens the database without asking for a new version, so it never upgrades it and an old open tab can never block a new one. `localStorage` holds only theme and editor-window preferences.
 
 ## What survives `sanitize()`
 Every note's HTML passes through `sanitize(html, paste)` when it is loaded, and again when HTML is pasted or sent to the API.

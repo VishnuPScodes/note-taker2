@@ -790,7 +790,6 @@ button.tag:hover{transform:translateY(-1px)}
 .vh-prev{margin:0 0 8px;padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.1);max-height:300px;overflow:auto;min-height:0!important;line-height:1.6}
 .last-backup.stale b{color:#b45309}
 .badge.stale::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#f59e0b;margin-left:7px;vertical-align:1px}
-.db-blocked{position:fixed;top:0;left:0;right:0;z-index:999;background:#fff4e5;color:#7a4a05;padding:10px 16px;font:15px/1.45 system-ui,sans-serif;text-align:center;border-bottom:1px solid #f5c07a}
 [data-theme="dark"] .ed .mm-view{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
 [data-theme="dark"] .ed a.note-link{color:#c4b5fd;background:rgba(167,139,250,.12);border-bottom-color:rgba(167,139,250,.45)}
 [data-theme="dark"] .ed a.note-link.missing{color:#fdba74;background:rgba(251,146,60,.1)}
@@ -1280,22 +1279,24 @@ function normNote(d, fallbackTs) {
 const DB = {
   db: null,
   open() {
-    return new Promise((res, rej) => {
-      const r = indexedDB.open('paper-notes', 2);
-      r.onupgradeneeded = () => { // v1: meta, notes, index · v2 adds versions (note history). Existing stores and data are kept as they are.
+    return this.ready = new Promise((res, rej) => {
+      const r = indexedDB.open('paper-notes'); // no version number: never upgrades, so other open tabs (old or new) are never asked to close
+      r.onupgradeneeded = () => { // only runs for a brand-new database
         const d = r.result, has = n => d.objectStoreNames.contains(n);
         if (!has('meta')) d.createObjectStore('meta');
         if (!has('notes')) d.createObjectStore('notes', {keyPath: 'id'});
         if (!has('index')) d.createObjectStore('index', {keyPath: 'id'});
-        if (!has('versions')) d.createObjectStore('versions', {keyPath: 'vid'}).createIndex('noteId', 'noteId');
       };
-      r.onblocked = () => dbBlockedNotice(); // another JotUp tab still has the old version open
-      const slow = setTimeout(dbBlockedNotice, 2500); // tabs queued behind that upgrade get no "blocked" event of their own: say why we're waiting
-      r.onsuccess = () => { clearTimeout(slow); this.db = r.result; this.db.onversionchange = () => { this.db.close(); location.reload(); }; document.getElementById('dbBlocked')?.remove(); res(); };
-      r.onerror = () => { clearTimeout(slow); rej(r.error); };
+      r.onsuccess = () => {
+        this.db = r.result;
+        this.db.onversionchange = () => { this.db.close(); this.db = null; this.open().catch(console.warn); }; // an older tab upgrading: step aside, then reconnect
+        res();
+      };
+      r.onerror = () => rej(r.error);
     });
   },
   run(stores, mode, fn) {
+    if (!this.db) return (this.ready || Promise.reject(new Error('IndexedDB is not open'))).then(() => this.run(stores, mode, fn));
     return new Promise((res, rej) => {
       const t = this.db.transaction(stores, mode); let out;
       const r = fn(t); if (r && 'onsuccess' in r) r.onsuccess = () => { out = r.result; };
@@ -1309,14 +1310,12 @@ const DB = {
   saveNote(note, entry) { return this.run(['notes', 'index'], 'readwrite', t => { if (note) t.objectStore('notes').put(note); t.objectStore('index').put(entry); }); },
   removeNote(id) { return this.run(['notes', 'index'], 'readwrite', t => { t.objectStore('notes').delete(id); t.objectStore('index').delete(id); }); },
   del(s, k) { return this.run(s, 'readwrite', t => t.objectStore(s).delete(k)); },
-  versionsOf(id) { return this.run('versions', 'readonly', t => t.objectStore('versions').index('noteId').getAll(id)).then(v => v || []); },
+  async versionsOf(id) {
+    const list = (await this.get('meta', 'ver:' + id)) || [];
+    if (this.db?.objectStoreNames.contains('versions')) { try { for (const v of (await this.run('versions', 'readonly', t => t.objectStore('versions').index('noteId').getAll(id))) || []) if (!list.some(x => x.vid === v.vid)) list.push(v); } catch {} }
+    return list;
+  },
 };
-function dbBlockedNotice() {
-  if (document.getElementById('dbBlocked')) return;
-  const d = document.createElement('div'); d.id = 'dbBlocked'; d.className = 'db-blocked'; d.setAttribute('role', 'alert');
-  d.textContent = 'JotUp is updating its storage and is waiting for another JotUp tab that still runs the old version. Close your other JotUp tabs (or quit and reopen Brave) — this page then loads by itself. Your notes are safe.';
-  document.body.prepend(d);
-}
 const meta = {get: k => DB.get('meta', k), set: (k, v) => DB.put('meta', v, k)};
 
 /* ============================== Disk (File System Access API) ============================== */
@@ -1611,11 +1610,10 @@ async function keepVersion(note, reason, force) {
   if (!old || (old.content === note.content && old.title === note.title) || !(old.content || old.title)) return;
   const list = await DB.versionsOf(note.id), last = list.reduce((a, v) => Math.max(a, v.savedAt || 0), 0);
   if (!force && list.length && Date.now() - last < VERS.gap) return;
-  await DB.put('versions', {vid: uid(), noteId: note.id, ts: old.updated || Date.now(), savedAt: Date.now(), title: old.title || '', content: old.content || '', reason: reason || 'edit'});
-  const extra = list.sort((a, b) => a.savedAt - b.savedAt).slice(0, Math.max(0, list.length + 1 - VERS.keep));
-  for (const v of extra) await DB.del('versions', v.vid);
+  list.push({vid: uid(), noteId: note.id, ts: old.updated || Date.now(), savedAt: Date.now(), title: old.title || '', content: old.content || '', reason: reason || 'edit'});
+  await meta.set('ver:' + note.id, list.sort((a, b) => a.savedAt - b.savedAt).slice(-VERS.keep));
 }
-async function dropVersions(id) { for (const v of await DB.versionsOf(id).catch(() => [])) await DB.del('versions', v.vid); }
+async function dropVersions(id) { await DB.del('meta', 'ver:' + id); }
 async function patchNote(id, patch) {
   const note = await DB.get('notes', id); if (!note) return;
   Object.assign(note, patch);
