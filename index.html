@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>(function(){var t='system',m='';try{t=localStorage.getItem('pn-theme')||'system';m=localStorage.getItem('pn-mono')||''}catch(e){}var d=t==='dark'||(t==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;r.setAttribute('data-theme',m==='1'?'mono':d?'dark':'light');r.setAttribute('data-ink',d?'dark':'light');if(m==='1'){var l=document.createElement('link');l.id='monoFonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap';document.head.appendChild(l)}})();</script>
+<script>(function(){var t='system',m='';try{t=localStorage.getItem('pn-theme')||'system';m=localStorage.getItem('pn-mono')||''}catch(e){}var d=t==='dark'||(t==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches),r=document.documentElement;r.setAttribute('data-theme',m==='1'?'mono':d?'dark':'light');r.setAttribute('data-ink',d?'dark':'light');if(m==='1'){var l=document.createElement('link');l.id='monoFonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap';document.head.appendChild(l)}})();</script>
 <title>Paper Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f1ea;--ink:#2d2a26;--muted:#7a7268;--line:#e4ddd0;--accent:#3b82f6;--danger:#e0533d;
@@ -967,7 +967,7 @@ input,select,textarea,button{font-family:inherit}
 /* ---------- Medium-style reading page (light & dark colour themes) ----------
    Source Serif 4 body at 20px on a 32px line in a 680px column, #242424 on white, sans title & headings,
    quiet chrome, light code blocks. The note's colour stays on its card and on the colour dot. */
-:root{--read:'Source Serif 4','Source Serif Pro',Charter,'Bitstream Charter',Georgia,Cambria,serif}
+:root{--read:'Source Serif Pro',Georgia,Cambria,'Times New Roman',Times,serif;--msans:'Helvetica Neue',Helvetica,Arial,sans-serif} /* Medium: source-serif-pro body; its paid Söhne falls back to Helvetica Neue */
 :root:not([data-theme="mono"]) .ed-popup{background:#fff;background-image:none;color:#242424;border-radius:14px}
 :root:not([data-theme="mono"]) .ed-popup.max{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0;box-shadow:none}
 :root:not([data-theme="mono"]) .ed-chrome{background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #f0f0f0}
@@ -987,23 +987,24 @@ input,select,textarea,button{font-family:inherit}
 :root:not([data-theme="mono"]) .toolbar .sep{background:#e6e6e6}
 :root:not([data-theme="mono"]) .paper{--lh:32px;max-width:808px;padding:0 64px calc(var(--lh)*3)}
 :root:not([data-theme="mono"]) .paper-head{padding:52px 0 6px;gap:12px}
-:root:not([data-theme="mono"]) #edTitle{font-family:var(--font);font-size:42px;line-height:1.24;font-weight:700;letter-spacing:-.016em;color:#242424}
+:root:not([data-theme="mono"]) #edTitle{font-family:var(--msans);font-size:42px;line-height:52px;font-weight:700;letter-spacing:-.011em;color:#242424}
 :root:not([data-theme="mono"]) #edTitle::placeholder{color:#b3b3b3}
 :root:not([data-theme="mono"]) .paper-date{order:2;font:400 14px/20px var(--font);color:#6b6b6b}
 :root:not([data-theme="mono"]) .ed-tags{margin:8px 0 30px}
 :root:not([data-theme="mono"]) .ed-tags .add-tag{background:#f2f2f2;border:0;color:#6b6b6b;height:28px;padding:0 13px;font:500 13px/1 var(--font)}
-:root:not([data-theme="mono"]) .ed{font-family:var(--read);font-size:20px;line-height:32px;letter-spacing:-.003em;color:#242424;font-optical-sizing:auto;caret-color:#242424}
+:root:not([data-theme="mono"]) .ed{font-family:var(--read);font-size:20px;line-height:32px;letter-spacing:-.003em;color:#242424;font-weight:400;caret-color:#242424;font-feature-settings:normal}
 :root:not([data-theme="mono"]) .ed.ph::before{color:#b3b3b3}
-:root:not([data-theme="mono"]) .ed>p+p{margin-top:.95em}
-:root:not([data-theme="mono"]) .ed>:is(ul,ol,blockquote,pre,table,.callout,.toggle,figure,.mm-view){margin-top:1.05em;margin-bottom:1.05em}
+:root:not([data-theme="mono"]) .ed>p+p{margin-top:1.68em}
+:root:not([data-theme="mono"]) .ed>:is(ul,ol,blockquote,pre,table,.callout,.toggle,figure,.mm-view){margin-top:1.68em;margin-bottom:1.68em}
 :root:not([data-theme="mono"]) .ed :is(ul,ol){padding-left:30px}
 :root:not([data-theme="mono"]) .ed ul.todo{padding-left:2px}
-:root:not([data-theme="mono"]) .ed li+li{margin-top:.45em}
+:root:not([data-theme="mono"]) .ed :is(ul:not(.todo),ol)>li+li{margin-top:1.14em}
+:root:not([data-theme="mono"]) .ed ul.todo>li+li{margin-top:.5em}
 :root:not([data-theme="mono"]) .ed ul.todo>li::before{top:7px}
-:root:not([data-theme="mono"]) .ed :is(h1,h2,h3){font-family:var(--font);color:#242424;font-weight:700;letter-spacing:-.014em}
-:root:not([data-theme="mono"]) .ed h1{font-size:30px;line-height:38px;margin:1.45em 0 .3em}
-:root:not([data-theme="mono"]) .ed h2{font-size:24px;line-height:30px;margin:1.4em 0 .25em}
-:root:not([data-theme="mono"]) .ed h3{font-size:20px;line-height:26px;margin:1.3em 0 .2em}
+:root:not([data-theme="mono"]) .ed :is(h1,h2,h3){font-family:var(--msans);color:#242424;font-weight:700}
+:root:not([data-theme="mono"]) .ed h1{font-size:30px;line-height:36px;letter-spacing:-.016em;margin:1.7em 0 .35em}
+:root:not([data-theme="mono"]) .ed h2{font-size:24px;line-height:30px;letter-spacing:-.016em;margin:1.95em 0 .3em}
+:root:not([data-theme="mono"]) .ed h3{font-size:20px;line-height:24px;letter-spacing:-.011em;margin:1.72em 0 .25em}
 :root:not([data-theme="mono"]) .ed>:first-child{margin-top:0}
 :root:not([data-theme="mono"]) .ed blockquote{border-left:3px solid #242424;padding-left:20px;margin-left:-23px;font-style:italic;color:#242424}
 :root:not([data-theme="mono"]) .ed a:not(.note-link):not(.file-att){color:inherit;text-decoration:underline;text-decoration-style:solid;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -1025,7 +1026,7 @@ input,select,textarea,button{font-family:inherit}
 :root[data-theme="dark"] .toolbar button{color:#a8a8a8}
 :root[data-theme="dark"] .toolbar button:hover,:root[data-theme="dark"] .toolbar button.on{background:#242424;color:#fff}
 :root[data-theme="dark"] .toolbar .sep{background:#2e2e2e}
-:root[data-theme="dark"] :is(#edTitle,.ed,.ed h1,.ed h2,.ed h3,.ed blockquote){color:rgba(255,255,255,.87)}
+:root[data-theme="dark"] :is(#edTitle,.ed,.ed h1,.ed h2,.ed h3,.ed blockquote){color:#e5e5e5}
 :root[data-theme="dark"] .ed{caret-color:#fff}
 :root[data-theme="dark"] .ed blockquote{border-left-color:rgba(255,255,255,.8)}
 :root[data-theme="dark"] .ed code{background:#242424;color:#e6e6e6}
@@ -1056,7 +1057,7 @@ input,select,textarea,button{font-family:inherit}
 @media (max-width:680px){
   :root:not([data-theme="mono"]) .paper{padding-left:20px;padding-right:20px}
   :root:not([data-theme="mono"]) #edTitle{font-size:32px}
-  :root:not([data-theme="mono"]) .ed{font-size:18px;line-height:29px}
+  :root:not([data-theme="mono"]) .ed{font-size:18px;line-height:28px}
   .ed-plus{display:none}
 }
 </style>
@@ -1842,7 +1843,7 @@ function hideWelcome() { $('#welcome').classList.add('hidden'); }
 
 /* ============================== Theme (light / dark / system) ============================== */
 const THEME_KEY = 'pn-theme', MONO_KEY = 'pn-mono', darkMQ = matchMedia('(prefers-color-scheme: dark)');
-const MONO_FONTS = 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap';
+const MONO_FONTS = 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap';
 function getMono() { try { return localStorage.getItem(MONO_KEY) === '1'; } catch { return false; } }
 const isMono = () => document.documentElement.getAttribute('data-theme') === 'mono';
 function loadMonoFonts() { if ($('#monoFonts')) return; const l = document.createElement('link'); l.id = 'monoFonts'; l.rel = 'stylesheet'; l.href = MONO_FONTS; document.head.append(l); }
